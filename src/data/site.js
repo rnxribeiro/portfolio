@@ -25,9 +25,12 @@ export const site = {
   hero: {
     // Selo acima do título (o "Agora" fica na pílula escura). Leva para a página de trajetória.
     badge: { tag: bi("Agora", "Now"), text: bi("Estagiando no SESI e cursando TI", "Interning at SESI & studying IT"), to: "/experience" },
-    // Título do hero. Marcações: ~texto~ = tom cinza · [texto] = selo verde · *texto* = itálico serifado · \n = quebra de linha
-    headline: bi("Construindo apps,\n~sites e~ [boas ideias].", "Building apps,\n~sites &~ [good ideas]."),
-    greeting: bi("Olá, eu sou o", "Hi, I'm"),
+    // Título do hero: "Oi, eu sou o" + nome em destaque. Marcações: [texto] = destaque com faíscas · ~texto~ = cinza · \n = quebra
+    headline: bi("Oi, eu sou o\n[Renan Ribeiro]", "Hi, I'm\n[Renan Ribeiro]"),
+    // Pílulas de tecnologia à direita do retrato (as com "*" ficam em destaque)
+    tags: ["React*", "TypeScript", "Node.js", "PostgreSQL*", "Next.js", "Tailwind CSS*"],
+    // Texto do selo circular que gira no canto do hero
+    ring: bi("bora conversar · bora conversar · ", "let's talk · let's talk · "),
     // linha de identidade logo abaixo do nome
     role: bi("Desenvolvedor de Software Jr.", "Jr. Software Developer"),
     tagline: bi(
@@ -40,11 +43,11 @@ export const site = {
     photoAlt: bi("Ilustração de Renan Ribeiro", "Illustration of Renan Ribeiro"),
   },
 
-  // "O que eu faço" (Home): três cards. icon: app | plug | database
+  // "O que eu faço" (Home): lista numerada em acordeão. tags = pílulas que aparecem no item aberto.
   services: [
-    { icon: "app", title: bi("Aplicações web", "Web apps"), text: bi("Interfaces rápidas e caprichadas com React e TypeScript, do layout ao deploy.", "Fast, polished interfaces with React and TypeScript, from layout to deploy.") },
-    { icon: "plug", title: bi("APIs e integrações", "APIs & integrations"), text: bi("Sistemas conversando entre si com Node.js e APIs REST.", "Systems talking to each other with Node.js and REST APIs.") },
-    { icon: "database", title: bi("Dados e arquitetura", "Data & architecture"), text: bi("Banco de dados bem modelado com PostgreSQL, pensando na estrutura antes do código.", "Well-modeled databases with PostgreSQL, thinking about structure before code.") },
+    { icon: "app", tags: ["React", "TypeScript", "Next.js", "Tailwind CSS"], title: bi("Aplicações web", "Web apps"), text: bi("Interfaces rápidas e caprichadas com React e TypeScript, do layout ao deploy.", "Fast, polished interfaces with React and TypeScript, from layout to deploy.") },
+    { icon: "plug", tags: ["Node.js", "APIs REST", bi("Integrações", "Integrations")], title: bi("APIs e integrações", "APIs & integrations"), text: bi("Sistemas conversando entre si com Node.js e APIs REST.", "Systems talking to each other with Node.js and REST APIs.") },
+    { icon: "database", tags: ["PostgreSQL", "Supabase", bi("Modelagem de dados", "Data modeling")], title: bi("Dados e arquitetura", "Data & architecture"), text: bi("Banco de dados bem modelado com PostgreSQL, pensando na estrutura antes do código.", "Well-modeled databases with PostgreSQL, thinking about structure before code.") },
   ],
 
   // Foto do card "Sobre mim" (Home) e da página Sobre. Troque a imagem em src/assets/images/renan-portrait.webp.

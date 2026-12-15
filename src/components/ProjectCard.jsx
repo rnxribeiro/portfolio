@@ -3,7 +3,7 @@ import SocialIcon from "./SocialIcon.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 
-// Card de projeto: número, título e seta no topo, barrinha, descrição, tecnologias, links e a imagem embaixo.
+// Card de projeto: imagem no topo; depois número e categoria, título, seta, descrição, tecnologias e links.
 // Projeto sem imagem → card escuro com o nome em tipografia gigante (nada de interface inventada).
 export default function ProjectCard({ project: p, index = 0, total = 1, delay = 0 }) {
   const { t, L } = useLang();
@@ -13,6 +13,13 @@ export default function ProjectCard({ project: p, index = 0, total = 1, delay = 
 
   return (
     <Reveal as="article" className={`pcard${p.image ? "" : " pcard--dark"}`} delay={delay}>
+      <div className={`pcard__media${p.imageInvert ? " is-inverted" : ""}`}>
+        {p.image ? (
+          <img src={p.image} alt={t("card.shot", { name: p.title })} loading="lazy" decoding="async" />
+        ) : (
+          <span className="pcard__type" aria-hidden="true">{p.title}</span>
+        )}
+      </div>
       <header className="pcard__head">
         <div>
           <p className="pcard__num">{pad(index + 1)}<span> / {pad(total)}</span> · {L(p.category)}</p>
@@ -24,7 +31,6 @@ export default function ProjectCard({ project: p, index = 0, total = 1, delay = 
           </a>
         )}
       </header>
-      <span className="pcard__bar" aria-hidden="true" />
       <p className="pcard__desc">{L(p.description)}</p>
 
       <div className="pcard__foot">
@@ -43,13 +49,6 @@ export default function ProjectCard({ project: p, index = 0, total = 1, delay = 
         </div>
       </div>
 
-      <div className={`pcard__media${p.imageInvert ? " is-inverted" : ""}`}>
-        {p.image ? (
-          <img src={p.image} alt={t("card.shot", { name: p.title })} loading="lazy" decoding="async" />
-        ) : (
-          <span className="pcard__type" aria-hidden="true">{p.title}</span>
-        )}
-      </div>
     </Reveal>
   );
 }
