@@ -27,25 +27,23 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Textos de conteúdo nos arquivos de `src/data/`: use `bi("português", "english")`. Uma string simples vale para os dois idiomas (nomes de produtos, marcas etc.).
 - Para adicionar um terceiro idioma: inclua o código em `LANGS` (`LanguageContext.jsx`), um bloco em `ui.js` e a opção em `LangSwitch.jsx`.
 
-## Visual (layout em folha + estética dark minimalism)
-- Layout: o site fica numa "folha" com seções em blocos — hero centralizado com avatar, adesivo do nome e selo "Agora", faixa de logos da stack, "Sobre mim" (foto + card), "O que eu faço", projetos em grid, trajetória, GitHub, convite de contato e rodapé em colunas.
-- Estética: paleta zinc (fundo `#09090B`, cards `#18181B` / `#202023`, bordas `#29292D`, texto `#F4F4F5` / `#929298`, detalhes `#A1A1AA`), bordas finas no lugar de sombras, cantos de 10–14px nos cards, Inter em pesos leves e nenhuma cor vibrante.
-- Tokens no começo de `src/styles/index.css`; a camada "estética nova" no fim do arquivo ajusta o que os tokens sozinhos não cobrem.
-- Imagens de projetos ficam em preto e branco (cor discreta no hover). `imageInvert: true` em `src/data/projects.js` inverte imagens de fundo branco para combinar com o card escuro.
+## Visual
+- Layout: navbar em pílula escura; hero com o selo "Agora", o título com o nome em destaque, o retrato recortado (`src/assets/images/renan-cutout.webp`) sobre um semicírculo, redes e stack à esquerda, frase e tecnologias à direita, botões sobre a base da foto e um selo circular que gira; faixa escura em loop (`Marquee.jsx`); "O que eu faço" em acordeão (`Services.jsx`); "Sobre mim" numa faixa escura; projetos, trajetória, GitHub, convite de contato e rodapé em card.
+- Cores: preto, cinza e branco, com um único destaque âmbar (`--accent` para preenchimentos e `--accent-ink` para texto). Tokens no começo de `src/styles/index.css`.
+- Fontes: **Sora** nos títulos e **Inter** no texto.
+- Textos do hero em `site.hero` (`badge`, `headline`, `role`, `tagline`, `tags` — as com `*` ficam em destaque — e `ring`); serviços em `site.services` (com `tags`); palavras da faixa em loop em `stack.strip`.
 
 ### Títulos com marcações
-Títulos e o hero aceitam marcações leves (componente `src/components/Rich.jsx`), em `src/data/` e `src/i18n/ui.js`:
-- `~texto~` → tom cinza (título em dois tons)
-- `[texto]` → palavra em destaque, num selo com borda fina
-- `*texto*` → itálico leve
+Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `src/data/` e `src/i18n/ui.js`:
+- `[texto]` → destaque na cor âmbar, com faíscas desenhadas no canto
+- `*texto*` → palavra na cor de destaque
+- `~texto~` → tom cinza
 - `\n` → quebra de linha
 
-Exemplo (`site.hero.headline`): `"Construindo apps,\n~sites e~ [boas ideias]."`
-
-## Tema (escuro é o padrão, claro opcional)
-- O tema **escuro** é o padrão. O botão de sol/lua alterna para o **claro** e salva a escolha no navegador (chave `rnx:theme-v2`).
+## Tema (claro é o padrão, escuro opcional)
+- O tema **claro** é o padrão. O botão de lua/sol alterna para o **escuro** e salva a escolha no navegador (chave `rnx:theme-v2`).
 - A troca usa uma transição suave (View Transitions API, com fallback de cores); com `prefers-reduced-motion`, ela é instantânea.
-- Cores ficam em variáveis CSS: `:root` (escuro) e `:root[data-theme="light"]` (claro) no começo de `src/styles/index.css`. O atributo `data-theme` vem de um script em `index.html`, que roda antes do React para evitar "flash".
+- Cores ficam em variáveis CSS: `:root` (claro) e `:root[data-theme="dark"]` (escuro) no começo de `src/styles/index.css`. O atributo `data-theme` vem de um script em `index.html`, que roda antes do React para evitar "flash".
 
 ## Contato
 - No fim da Home e da página Sobre há um convite (`ContactCTA`) com o título de `site.contact.cta`.
@@ -57,7 +55,6 @@ Exemplo (`site.hero.headline`): `"Construindo apps,\n~sites e~ [boas ideias]."`
 
 ## Animações
 - O componente `src/components/Reveal.jsx` faz o conteúdo aparecer (sobe 16px saindo de um leve desfoque) quando entra na tela.
-- A faixa de stack abaixo do hero (`StackStrip.jsx`) destaca uma ferramenta por vez; a lista fica em `stack.strip` (`src/data/stack.js`) e os logos em `src/components/ToolIcon.jsx` (pacote `simple-icons`). Use `<Reveal as="section" delay={90}>…</Reveal>`; `delay` (ms) escalona itens de uma lista.
 - O topo de cada página entra em sequência com a classe `.intro` + `style={{ "--d": "200ms" }}`.
 - A duração e a curva ficam em `@keyframes rise` em `src/styles/index.css`.
 - Com "reduzir movimento" ativo no sistema, o conteúdo aparece direto, sem animação.
