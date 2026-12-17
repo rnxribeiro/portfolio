@@ -32,14 +32,14 @@ export default function Systems() {
             <pattern id="dgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" className="diagram__grid" /></pattern>
           </defs>
           <rect width="1000" height="520" fill="url(#dgrid)" />
-          {systems.edges.map(([a, b, kind]) => (
-            <g key={`${a}-${b}`} className={`edge${kind ? ` edge--${kind}` : ""}`}>
-              <path d={path(byId[a], byId[b])} className="edge__base" />
+          {systems.edges.map(([a, b, kind], i) => (
+            <g key={`${a}-${b}`} className={`edge${kind ? ` edge--${kind}` : ""}`} style={{ "--i": i }}>
+              <path d={path(byId[a], byId[b])} className={`edge__base${kind ? "" : " edge__base--draw"}`} pathLength={kind ? undefined : 1} />
               {!kind && <path d={path(byId[a], byId[b])} className="edge__flow" />}
             </g>
           ))}
-          {systems.nodes.map((n) => (
-            <g key={n.id} className={`node node--${n.accent}`} transform={`translate(${n.x - W / 2} ${n.y - H / 2})`}>
+          {systems.nodes.map((n, i) => (
+            <g key={n.id} className={`node node--${n.accent}`} style={{ "--i": i }} transform={`translate(${n.x - W / 2} ${n.y - H / 2})`}>
               <rect width={W} height={H} rx="6" className="node__box" />
               <rect width="3" height={H - 24} x="0" y="12" className="node__bar" />
               <text x="20" y="32" className="node__title">{L(n.title)}</text>
@@ -50,7 +50,7 @@ export default function Systems() {
         </svg>
         <ol className="diagram__list">
           {systems.nodes.map((n, i) => (
-            <li key={n.id} className={`node-row node-row--${n.accent}`}>
+            <li key={n.id} className={`node-row node-row--${n.accent}`} style={{ "--i": i }}>
               <span className="node-row__i">{String(i + 1).padStart(2, "0")}</span>
               <span className="node-row__t">{L(n.title)}</span>
               <span className="node-row__s">{L(n.tech)}</span>

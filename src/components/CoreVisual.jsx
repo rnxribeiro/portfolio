@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 // Núcleo geométrico do hero, desenhado em canvas 2D com uma projeção 3D simples (sem bibliotecas):
 // um icosaedro em wireframe, um octaedro interno girando no sentido oposto e três órbitas de partículas.
 // Linhas em azul frio, alguns vértices em dourado; a opacidade acompanha a profundidade.
-// O cursor inclina a cena de leve. Pausa fora da tela; com "reduzir movimento" desenha um quadro estático.
+// O cursor inclina a cena de leve; o scroll dá um impulso de giro e abre as órbitas. Pausa fora da tela; com "reduzir movimento" desenha um quadro estático.
 // Decorativo (aria-hidden): o conteúdo do hero está no texto ao lado.
 
 const PHI = (1 + Math.sqrt(5)) / 2;
@@ -49,6 +49,7 @@ export default function CoreVisual() {
 
     let W = 0, H = 0, dpr = 1, raf = 0, visible = true, t0 = performance.now();
     let tx = 0, ty = 0, mx = 0, my = 0;
+    let spin = 0, spinAcc = 0, burst = 0, lastY = window.scrollY;
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
@@ -66,16 +67,20 @@ export default function CoreVisual() {
       if (!W) return;
       const t = (now - t0) / 1000;
       mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+      // impulso do scroll (decai) e abertura das órbitas conforme o hero sai da tela
+      spinAcc += spin; spin *= 0.93;
+      if (!reduce) burst += (Math.min(1, window.scrollY / (window.innerHeight * 0.9)) - burst) * 0.08;
       const ax = -0.35 + my * 0.25 + (reduce ? 0 : Math.sin(t * 0.2) * 0.06);
-      const ay = (reduce ? 0.6 : t * 0.18) + mx * 0.35;
-      const scale = Math.min(W, H) * 0.27;
+      const ay = (reduce ? 0.6 : t * 0.18) + mx * 0.35 + spinAcc;
+      const scale = Math.min(W, H) * 0.27 * (1 + burst * 0.12);
+      const energy = Math.min(1, Math.abs(spin) * 25);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
       // brilho do núcleo
       const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, scale * 1.6);
-      g.addColorStop(0, `rgba(${BLUE},0.16)`);
+      g.addColorStop(0, `rgba(${BLUE},${0.16 + energy * 0.12})`);
       g.addColorStop(0.45, `rgba(${BLUE},0.05)`);
       g.addColorStop(1, `rgba(${BLUE},0)`);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -84,7 +89,8 @@ export default function CoreVisual() {
       for (const ring of rings) {
         for (let i = 0; i < ring.n; i++) {
           const a = (i / ring.n) * Math.PI * 2 + (reduce ? 0 : t * ring.speed) + ring.phase;
-          let p = [Math.cos(a) * ring.r, 0, Math.sin(a) * ring.r];
+          const rr = ring.r * (1 + burst * 0.35);
+          let p = [Math.cos(a) * rr, 0, Math.sin(a) * rr];
           p = rotate(p, ring.tilt, 0);
           p = rotate(p, ax, ay * 0.6);
           const [px, py, pz] = project(p, scale);
@@ -107,7 +113,7 @@ export default function CoreVisual() {
       const iv = ICO_V.map((v) => project(rotate(v, ax, ay), scale));
       for (const [a, b] of ICO_E) {
         const z = (iv[a][2] + iv[b][2]) / 2;
-        ctx.strokeStyle = `rgba(${BLUE},${0.12 + (z + 1) * 0.3})`;
+        ctx.strokeStyle = `rgba(${BLUE},${0.12 + (z + 1) * 0.3 + energy * 0.2})`;
         ctx.beginPath(); ctx.moveTo(iv[a][0], iv[a][1]); ctx.lineTo(iv[b][0], iv[b][1]); ctx.stroke();
       }
       iv.forEach(([x, y, z], i) => {
@@ -127,15 +133,23 @@ export default function CoreVisual() {
       ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
     };
 
+    const onScroll = () => {
+      const y = window.scrollY;
+      spin = Math.max(-0.06, Math.min(0.06, spin + (y - lastY) * 0.0008));
+      lastY = y;
+    };
+
     const ro = new ResizeObserver(resize); ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
     io.observe(canvas);
     if (fine && !reduce) window.addEventListener("pointermove", onMove, { passive: true });
+    if (!reduce) window.addEventListener("scroll", onScroll, { passive: true });
     resize(); start();
 
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

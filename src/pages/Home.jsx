@@ -15,6 +15,8 @@ import GithubActivity from "../components/GithubActivity.jsx";
 import ContactSection from "../components/ContactSection.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Rich from "../components/Rich.jsx";
+import Decode from "../components/Decode.jsx";
+import ScrollHud from "../components/ScrollHud.jsx";
 
 export default function Home() {
   const { t, L } = useLang();
@@ -28,8 +30,17 @@ export default function Home() {
   };
   const more = (to, key) => <Link to={to} className="link-cta">{t(key)} <ArrowUpRight size={15} aria-hidden="true" /></Link>;
 
+  const hud = [
+    { id: "works", label: t("home.worksLabel") },
+    { id: "stack", label: t("home.stackLabel") },
+    { id: "systems", label: t("home.systemsLabel") },
+    { id: "about", label: t("home.aboutLabel") },
+    { id: "contact", label: t("nav.contact") },
+  ];
+
   return (
     <>
+      <ScrollHud items={hud} />
       <Hero onNext={toWorks} />
 
       {/* 01 — PROJETOS */}
@@ -66,7 +77,7 @@ export default function Home() {
       {/* 04 — SOBRE */}
       <section className="section section--deep" id="about" aria-labelledby="about-title">
         <div className="container profile">
-          <Reveal className="profile__photo">
+          <Reveal className="profile__photo" data-parallax>
             <img src={site.portrait.src} alt={t("links.avatarAlt")} loading="lazy" decoding="async" width="645" height="909" />
             <span className="profile__corner profile__corner--tl" aria-hidden="true" />
             <span className="profile__corner profile__corner--br" aria-hidden="true" />
@@ -74,14 +85,14 @@ export default function Home() {
           </Reveal>
           <div className="profile__body">
             <Reveal>
-              <p className="shead__label"><span className="shead__index">04</span><span>{t("home.aboutLabel")}</span><span className="shead__rule" aria-hidden="true" /></p>
+              <p className="shead__label"><span className="shead__index">04</span><span><Decode text={t("home.aboutLabel")} /></span><span className="shead__rule" aria-hidden="true" /></p>
               <h2 id="about-title" className="h2"><Rich text={t("home.aboutTitle")} /></h2>
               <p className="profile__lead">{L(site.about.intro)}</p>
               <p className="profile__text">{L(site.about.preview)}</p>
             </Reveal>
             <Reveal as="ol" className="timeline" delay={100}>
-              {experience.map((e) => (
-                <li key={e.location}>
+              {experience.map((e, i) => (
+                <li key={e.location} style={{ "--i": i }}>
                   <span className="timeline__period">{L(e.period)}</span>
                   <span className="timeline__role">{L(e.role)}</span>
                   <span className="timeline__org">{e.location}</span>

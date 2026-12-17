@@ -60,7 +60,10 @@ Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `s
 - O componente `src/components/Reveal.jsx` faz o conteúdo aparecer (sobe 18px com fade) quando entra na tela.
 - O topo de cada página entra em sequência com a classe `.intro` + `style={{ "--d": "200ms" }}`.
 - A duração e a curva ficam em `@keyframes rise` em `src/styles/index.css`.
-- Com "reduzir movimento" ativo no sistema, o conteúdo aparece direto, sem animação.
+- Animações de scroll em estilo HUD (`src/components/ScrollFx.jsx` + bloco "HUD · animações de scroll" no CSS): o hero sai com parallax (texto sobe, núcleo recua girando, grade deita), cada seção acende uma varredura de luz na borda, rótulos decodificam (`Decode.jsx`), títulos sobem linha a linha, previews dos projetos são revelados por uma linha de varredura com mira nos cantos, módulos do arsenal "ligam" em sequência, o diagrama desenha as conexões antes do fluxo e o retrato é revelado com os cantos travando.
+- Parallax: qualquer elemento com `data-parallax` recebe `--sp` (-1…1) conforme a posição na tela.
+- Na Home, em telas largas, uma leitura lateral (`ScrollHud.jsx`) mostra a porcentagem rolada e a seção atual.
+- Com "reduzir movimento" ativo no sistema (ou sem JavaScript), nada disso roda e o conteúdo aparece direto.
 
 ## Imagens
 - A foto (`src/assets/images/renan-portrait.webp`, em `site.portrait`) aparece em preto e branco, com marcas de canto, na seção Sobre da Home e na página Sobre.
