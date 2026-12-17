@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f3f3f1" />
+    <meta name="theme-color" content="#08090b" />
     <meta name="description" content="Portfólio de Renan Ribeiro, desenvolvedor de software. Projetos com React, TypeScript, Node.js e PostgreSQL, trajetória e contato." />
     <meta name="author" content="Renan Ribeiro" />
     <meta name="robots" content="index, follow" />
@@ -27,12 +27,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
-      // Tema claro é o padrão; só vira escuro se a pessoa tiver escolhido isso antes. Roda antes do React (sem "flash").
       try {
         var d = document.documentElement;
-        var dark = localStorage.getItem("rnx:theme-v2") === "dark";
-        d.dataset.theme = dark ? "dark" : "light";
-        document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#0e0e0e" : "#f3f3f1");
         if (localStorage.getItem("rnx:lang") === "en-US") d.lang = "en-US";
       } catch (e) {}
     </script>

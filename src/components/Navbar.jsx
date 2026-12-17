@@ -1,50 +1,42 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import LangSwitch from "./LangSwitch.jsx";
-import ThemeToggle from "./ThemeToggle.jsx";
 
 const links = [
-  { to: "/", key: "nav.home" },
-  { to: "/about", key: "nav.about" },
   { to: "/projects", key: "nav.projects" },
-  { to: "/experience", key: "nav.experience" },
-  { to: "/github", key: "nav.github" },
+  { to: "/#stack", key: "nav.stack", hash: true },
+  { to: "/about", key: "nav.about" },
+  { to: "/contact", key: "nav.contact" },
 ];
 
-// Navbar em pílula flutuante (centralizada). Um pontinho desliza até o link ativo.
-// Ao rolar, a pílula ganha sombra. No mobile, os links abrem num painel logo abaixo.
+// Navbar: assinatura RNX, quatro links e o idioma. Transparente no topo; ao rolar ganha fundo escuro com blur
+// discreto. Uma linha fina na base mostra o progresso de leitura da página. No celular, os links abrem num painel.
 export default function Navbar() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [dot, setDot] = useState(null);
-  const { pathname } = useLocation();
-  const listRef = useRef(null);
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // posição do pontinho do link ativo (muda com a rota, o idioma e o tamanho da tela)
-  useLayoutEffect(() => {
-    const measure = () => {
-      const a = listRef.current?.querySelector('a[aria-current="page"]');
-      setDot(a ? a.offsetLeft + a.offsetWidth / 2 : null);
+    const root = document.documentElement;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 8);
+      const max = root.scrollHeight - window.innerHeight;
+      root.style.setProperty("--progress", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
     };
-    measure();
-    window.addEventListener("resize", measure);
-    document.fonts?.ready.then(measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [pathname, lang]);
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, [pathname]);
 
-  useEffect(() => setOpen(false), [pathname]);
-
+  useEffect(() => setOpen(false), [pathname, hash]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
@@ -52,41 +44,31 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const isActive = (l) => (l.hash ? pathname === "/" && hash === "#stack" : pathname.startsWith(l.to));
+  const item = (l, children) => (
+    <NavLink key={l.key} to={l.to} className={() => (isActive(l) ? "is-active" : undefined)} aria-current={isActive(l) ? "page" : undefined}>{children}</NavLink>
+  );
+
   return (
-    <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
-      <div className="nav__bar">
+    <header className={`nav${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <div className="nav__bar container">
         <Link to="/" className="nav__brand" aria-label={t("a11y.brand")}>
-          {site.brand.toLowerCase()}<span aria-hidden="true">.</span>
+          {site.brand}<span className="nav__brand-mark" aria-hidden="true" />
         </Link>
-
-        <nav className="nav__links" aria-label={t("a11y.mainNav")} ref={listRef}>
-          {links.map((l) => <NavLink key={l.key} to={l.to} end={l.to === "/"}>{t(l.key)}</NavLink>)}
-          {dot !== null && <span className="nav__dot" aria-hidden="true" style={{ "--x": `${dot}px` }} />}
+        <nav className="nav__links" aria-label={t("a11y.mainNav")}>
+          {links.map((l, i) => item(l, <><span className="nav__i" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}</>))}
         </nav>
-
         <div className="nav__tools">
           <LangSwitch />
-          <ThemeToggle />
-          <Link to="/contact" className="btn btn--dark btn--sm nav__cta">{t("nav.talk")}</Link>
-          <button
-            type="button"
-            className="icon-btn nav__toggle"
-            aria-label={open ? t("a11y.closeMenu") : t("a11y.openMenu")}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
-          >
+          <button type="button" className="icon-btn nav__toggle" aria-label={open ? t("a11y.closeMenu") : t("a11y.openMenu")} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
             {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
-
+      <span className="nav__progress" aria-hidden="true" />
       <nav id="mobile-menu" className="nav__sheet" aria-label={t("a11y.mobileNav")} inert={!open}>
-        {[...links, { to: "/contact", key: "nav.contact" }].map((l) => (
-          <NavLink key={l.key} to={l.to} end={l.to === "/"}>
-            {t(l.key)} <ArrowUpRight size={16} aria-hidden="true" />
-          </NavLink>
-        ))}
+        {links.map((l, i) => item(l, <><span className="nav__i">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}<ArrowUpRight size={16} aria-hidden="true" /></>))}
+        <div className="nav__sheet-lang"><LangSwitch /></div>
       </nav>
     </header>
   );

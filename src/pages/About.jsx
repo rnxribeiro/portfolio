@@ -1,17 +1,18 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Reveal from "../components/Reveal.jsx";
 import Rich from "../components/Rich.jsx";
-import StackGroups from "../components/StackGroups.jsx";
-import SectionHeader from "../components/SectionHeader.jsx";
-import ContactCTA from "../components/ContactCTA.jsx";
+import SectionHead from "../components/SectionHead.jsx";
+import Arsenal from "../components/Arsenal.jsx";
+import ExperienceList from "../components/ExperienceList.jsx";
+import ContactSection from "../components/ContactSection.jsx";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { useDocumentMeta } from "../hooks/useDocumentMeta.js";
 import { seo } from "../data/seo.js";
 
-// /about — abertura com texto e retrato; os blocos (trajetória, conhecimentos, foco, objetivos) em cards;
-// ferramentas em bento; e o convite de contato.
+// /about — narrativa editorial: abertura com retrato e fatos, os quatro capítulos (trajetória, conhecimentos,
+// foco atual, objetivos), a trajetória profissional, o arsenal técnico e o contato.
 export default function About() {
   const { t, L } = useLang();
   useDocumentMeta({ title: L(seo.about.title), description: L(seo.about.description) });
@@ -20,42 +21,35 @@ export default function About() {
   return (
     <div className="page">
       <section className="section section--first" aria-labelledby="about-h">
-        <div className="container about about--page">
-          <div className="about__copy">
-            <span className="pill intro" style={d(80)}>{t("about.tag")}</span>
-            <h1 id="about-h" className="h1 intro" style={d(160)}><Rich text={t("about.headlineRich")} /></h1>
-            <p className="lead intro" style={d(260)}>{L(site.about.intro)}</p>
-            <dl className="facts facts--cards intro" style={d(340)}>
-              {site.facts.map((f) => (
-                <div key={f.id}>
-                  <dt>{L(f.label)}</dt>
-                  <dd>{L(f.value)}</dd>
-                </div>
-              ))}
+        <div className="container profile profile--page">
+          <div className="profile__body">
+            <p className="shead__label intro" style={d(60)}><span className="shead__index">RNX</span><span>{t("nav.about")}</span><span className="shead__rule" aria-hidden="true" /></p>
+            <h1 id="about-h" className="h1 intro" style={d(140)}><Rich text={t("home.aboutTitle")} /></h1>
+            <p className="profile__lead intro" style={d(220)}>{L(site.about.intro)}</p>
+            <dl className="facts intro" style={d(300)}>
+              {site.facts.map((f) => <div key={f.id}><dt>{L(f.label)}</dt><dd>{L(f.value)}</dd></div>)}
             </dl>
-            <div className="about__actions intro" style={d(420)}>
-              <Link to="/projects" className="btn btn--dark">{t("hero.viewProjects")} <ArrowUpRight size={15} aria-hidden="true" /></Link>
-              {site.cv && <a className="btn" href={site.cv} download>{t("hero.cv")} <Download size={15} aria-hidden="true" /></a>}
+            <div className="profile__actions intro" style={d(380)}>
+              <Link to="/projects" className="btn btn--primary">{t("hero.explore")} <ArrowRight size={16} aria-hidden="true" /></Link>
+              {site.cv && <a className="btn btn--line" href={site.cv} download>{t("hero.cv")}</a>}
             </div>
           </div>
-          <div className="portrait intro" style={d(200)}>
-            <img src={site.portrait.src} alt={t("links.avatarAlt")} fetchPriority="high" />
-            <span className="portrait__chip"><span className="dot" aria-hidden="true" />{L(site.portrait.place)}</span>
-            <span className="portrait__name">
-              <strong>{site.name}</strong>
-              <span>{L(site.hero.role)}</span>
-            </span>
+          <div className="profile__photo intro" style={d(200)}>
+            <img src={site.portrait.src} alt={t("links.avatarAlt")} width="645" height="909" fetchPriority="high" />
+            <span className="profile__corner profile__corner--tl" aria-hidden="true" />
+            <span className="profile__corner profile__corner--br" aria-hidden="true" />
+            <span className="profile__tag" aria-hidden="true">{L(site.portrait.place).toUpperCase()}</span>
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="about-more">
+      <section className="section section--deep" aria-labelledby="about-more">
         <div className="container">
-          <SectionHeader id="about-more" tag={t("about.details")} title={t("about.moreRich")} />
+          <SectionHead id="about-more" index="01" label={t("about.details")} title={t("about.moreRich")} />
           <ol className="chapters">
             {site.about.sections.map((s, n) => (
               <Reveal as="li" className="chapter" key={s.title["en-US"]} delay={(n % 2) * 90}>
-                <p className="chapter__num">{String(n + 1).padStart(2, "0")} <span>/ {String(site.about.sections.length).padStart(2, "0")}</span></p>
+                <p className="chapter__num">{String(n + 1).padStart(2, "0")}</p>
                 <h3>{L(s.title)}</h3>
                 {L(s.text).split("\n").map((line, i) => <p key={i}>{line}</p>)}
               </Reveal>
@@ -64,14 +58,21 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="about-tools">
+      <section className="section" aria-labelledby="about-exp">
         <div className="container">
-          <SectionHeader id="about-tools" tag={t("about.toolsTag")} title={t("about.toolsRich")} />
-          <StackGroups />
+          <SectionHead id="about-exp" index="02" label={t("home.expLabel")} title={t("exp.rich")} sub={t("home.expSub")} />
+          <ExperienceList />
         </div>
       </section>
 
-      <ContactCTA />
+      <section className="section section--deep" aria-labelledby="about-tools">
+        <div className="container">
+          <SectionHead id="about-tools" index="03" label={t("home.stackLabel")} title={t("home.stackTitle")} />
+          <Arsenal />
+        </div>
+      </section>
+
+      <ContactSection />
     </div>
   );
 }

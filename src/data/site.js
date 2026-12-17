@@ -4,7 +4,6 @@
 // Campos com "TODO" são placeholders que aguardam seu conteúdo real.
 // ──────────────────────────────────────────────────────────────
 import { bi } from "../i18n/bi.js";
-import heroPhoto from "../assets/images/renan-avatar.webp";
 import portrait from "../assets/images/renan-portrait.webp";
 
 export const site = {
@@ -16,34 +15,31 @@ export const site = {
   // Tela de carregamento (RNX + barra fina) que aparece ao abrir o site.
   // enabled: false desliga | minMs: tempo mínimo na tela | maxMs: limite caso o carregamento demore
   // excludePaths: rotas que não mostram a tela
-  splash: { enabled: true, minMs: 1000, maxMs: 3000, excludePaths: [] },
+  splash: { enabled: true, minMs: 650, maxMs: 2200, excludePaths: [] },
 
   // Currículo em PDF: coloque o arquivo em /public (ex.: "/curriculo-renan.pdf") e preencha aqui.
   // Enquanto estiver vazio, o botão "Ver currículo" do hero fica inativo.
   cv: "/curriculo-renan-ribeiro.pdf",
 
   hero: {
-    // Selo acima do título (o "Agora" fica na pílula escura). Leva para a página de trajetória.
-    badge: { tag: bi("Agora", "Now"), text: bi("Estagiando no SESI e cursando TI", "Interning at SESI & studying IT"), to: "/experience" },
-    // Título do hero: "Oi, eu sou o" + nome em destaque. Marcações: [texto] = destaque com faíscas · ~texto~ = cinza · \n = quebra
-    headline: bi("Oi, eu sou o\n[Renan Ribeiro]", "Hi, I'm\n[Renan Ribeiro]"),
-    // Pílulas de tecnologia à direita do retrato (as com "*" ficam em destaque)
-    tags: ["React*", "TypeScript", "Node.js", "PostgreSQL*", "Next.js", "Tailwind CSS*"],
-    // Texto do selo circular que gira no canto do hero
-    ring: bi("bora conversar · bora conversar · ", "let's talk · let's talk · "),
-    // linha de identidade logo abaixo do nome
+    // Identificador pequeno acima do título (monospace)
+    label: "RNX / SOFTWARE ENGINEERING",
+    // Título. Marcações: [texto] = dourado · *texto* = dourado · ~texto~ = cinza · \n = quebra de linha
+    headline: bi("Engenharia que transforma\nideias em ~experiências digitais.~", "Engineering ideas\ninto ~digital experiences.~"),
+    sub: bi(
+      "Construo software bem pensado, sistemas escaláveis e experiências digitais com precisão, criatividade e propósito.",
+      "Building thoughtful software, scalable systems and digital experiences with precision, creativity and purpose."
+    ),
+    // Linha "Agora" (situação atual, real) mostrada no painel técnico do hero
+    now: bi("Estagiando no SESI · cursando TI na UNIVESP", "Interning at SESI · studying IT at UNIVESP"),
     role: bi("Desenvolvedor de Software Jr.", "Jr. Software Developer"),
     tagline: bi(
-      "Oi! Sou o Renan, dev em São Paulo. Curto pegar uma ideia solta e transformar em algo que funciona de verdade.",
-      "Hey! I'm Renan, a dev from São Paulo. I like taking a loose idea and turning it into something that actually works."
+      "Curto pegar uma ideia solta e transformar em algo que funciona de verdade.",
+      "I like taking a loose idea and turning it into something that actually works."
     ),
-    // Avatar em traço (line art) do Renan, igual nos temas claro e escuro (traço preto, preenchimento branco,
-    // fundo transparente). Para trocar, substitua src/assets/images/renan-avatar.webp ou aponte outro aqui. Com photo: null o espaço fica reservado.
-    photo: heroPhoto,
-    photoAlt: bi("Ilustração de Renan Ribeiro", "Illustration of Renan Ribeiro"),
   },
 
-  // "O que eu faço" (Home): lista numerada em acordeão. tags = pílulas que aparecem no item aberto.
+  // Princípios de engenharia (seção "Sistemas & arquitetura" da Home). tags = tecnologias de cada camada.
   services: [
     { icon: "app", tags: ["React", "TypeScript", "Next.js", "Tailwind CSS"], title: bi("Aplicações web", "Web apps"), text: bi("Interfaces rápidas e caprichadas com React e TypeScript, do layout ao deploy.", "Fast, polished interfaces with React and TypeScript, from layout to deploy.") },
     { icon: "plug", tags: ["Node.js", "APIs REST", bi("Integrações", "Integrations")], title: bi("APIs e integrações", "APIs & integrations"), text: bi("Sistemas conversando entre si com Node.js e APIs REST.", "Systems talking to each other with Node.js and REST APIs.") },
@@ -91,7 +87,7 @@ export const site = {
     email: "rnxribeiro@gmail.com",
     headline: bi("Vamos conversar.", "Let's talk."),
     // Título do convite de contato (fim da Home e da página Sobre). Mesmas marcações do hero.
-    cta: bi("Tem uma ideia?\n~Bora tirar do papel.~", "Got an idea?\n~Let's make it real.~"),
+    cta: bi("Vamos construir algo\n[notável.]", "Let's build something\n[remarkable.]"),
     text: bi("Projeto, vaga, colaboração ou só um papo: me chama que eu respondo.", "A project, a job, a collab or just a chat: drop me a line and I'll reply."),
     subject: bi("Contato pelo site RNX", "Message from the RNX site"),
   },

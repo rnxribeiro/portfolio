@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Splash from "./components/Splash.jsx";
+import Spotlight from "./components/Spotlight.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Projects from "./pages/Projects.jsx";
@@ -36,7 +37,7 @@ export default function App() {
       <a className="skip-link" href="#main">{t("a11y.skip")}</a>
       <Splash />
       <ScrollManager />
-      {/* a "folha": o site inteiro fica num painel arredondado sobre o fundo, com linhas-guia nas laterais */}
+      <Spotlight />
       <div className="sheet">
         <Navbar />
         <main id="main">{routes}</main>

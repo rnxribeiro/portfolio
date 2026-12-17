@@ -12,8 +12,9 @@ npm run build    # produção (pasta dist/)
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `src/data/site.js` | nome, selo e título do hero, tagline, foto, "O que eu faço" (`services`), caminho do currículo (`cv`), textos do About, e-mail e convite de contato |
-| `src/data/stack.js` | ferramentas por grupo (página Sobre) e `strip`: os logos da faixa abaixo do hero |
+| `src/data/site.js` | nome, textos do hero, foto, princípios de engenharia (`services`), caminho do currículo (`cv`), textos do About, e-mail e convite de contato |
+| `src/data/stack.js` | ferramentas por grupo (Arsenal técnico na Home e na página Sobre) |
+| `src/data/systems.js` | camadas e conexões do diagrama de arquitetura |
 | `src/data/experience.js` | "Trajetória" em cards. A Home mostra a versão resumida (`highlights`, com ✓) e a página `/experience` mostra a completa (`details`). Cada item tem `location` e aceita `tags` |
 | `src/data/projects.js` | projetos (`featured` → Home; `imageInvert` inverte imagens de fundo branco no card) |
 | `src/data/socials.js` | redes sociais (`placeholder: true` = link ainda não definido) |
@@ -28,40 +29,41 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Para adicionar um terceiro idioma: inclua o código em `LANGS` (`LanguageContext.jsx`), um bloco em `ui.js` e a opção em `LangSwitch.jsx`.
 
 ## Visual
-- Layout: navbar em pílula escura; hero com o selo "Agora", o título com o nome em destaque, o retrato recortado (`src/assets/images/renan-cutout.webp`) sobre um semicírculo, redes e stack à esquerda, frase e tecnologias à direita, botões sobre a base da foto e um selo circular que gira; faixa escura em loop (`Marquee.jsx`); "O que eu faço" em acordeão (`Services.jsx`); "Sobre mim" numa faixa escura; projetos, trajetória, GitHub, convite de contato e rodapé em card.
-- Cores: preto, cinza e branco, com um único destaque âmbar (`--accent` para preenchimentos e `--accent-ink` para texto). Tokens no começo de `src/styles/index.css`.
-- Fontes: **Sora** nos títulos e **Inter** no texto.
-- Textos do hero em `site.hero` (`badge`, `headline`, `role`, `tagline`, `tags` — as com `*` ficam em destaque — e `ring`); serviços em `site.services` (com `tags`); palavras da faixa em loop em `stack.strip`.
+- Direção: noir técnico — grafite profundo, tipografia precisa, linhas finas e luz controlada. Só tema escuro.
+- Paleta (tokens no começo de `src/styles/index.css`): fundo `#08090B`, fundo secundário `#101216`, superfícies `#171A20`, texto `#F2F2F2` / `#8A8F98`, linhas `#252830`, dourado discreto `#B7A16A` (assinatura, índices, destaques) e azul frio `#7CA9D8` (detalhes técnicos, fluxo do diagrama, heatmap).
+- Fontes: **Inter** no texto e títulos, **IBM Plex Mono** em rótulos técnicos, índices e metadados.
+- Home, em ordem:
+  1. Hero (`Hero.jsx`): rótulo `RNX / SOFTWARE ENGINEERING`, título, texto, dois botões e o núcleo geométrico em canvas 2D (`CoreVisual.jsx`, sem Three.js; pausa fora da tela e fica estático com "reduzir movimento"). Embaixo, uma régua com dados reais (agora, base, hora local de São Paulo, função).
+  2. Trabalhos selecionados (`Works.jsx` + `ProjectCard.jsx`): o primeiro projeto em destaque e os demais em par assimétrico, cada preview numa "janela" com o domínio real.
+  3. Arsenal técnico (`Arsenal.jsx`, dados em `stack.js`): ícones monocromáticos, sem níveis ou porcentagens; abaixo, a atividade pública no GitHub.
+  4. Sistemas & arquitetura (`Systems.jsx`, dados em `src/data/systems.js`): diagrama SVG das camadas usadas nos projetos (no celular vira lista) e os princípios de `site.services`.
+  5. Sobre (retrato, texto, trajetória resumida) e Contato (`ContactSection.jsx`).
+- Cabeçalhos de seção: `SectionHead.jsx` (índice, rótulo em mono, título, subtítulo e ação opcional).
+- Microinterações: progresso de leitura na navbar, luz sutil seguindo o cursor (`Spotlight.jsx`, só com mouse), brilho no preview dos projetos, reveal ao rolar.
+- Textos do hero em `site.hero` (`label`, `headline`, `sub`, `now`, `role`).
 
 ### Títulos com marcações
 Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `src/data/` e `src/i18n/ui.js`:
-- `[texto]` → destaque na cor âmbar, com faíscas desenhadas no canto
-- `*texto*` → palavra na cor de destaque
-- `~texto~` → tom cinza
+- `[texto]` → palavra-chave com sublinhado fino dourado
+- `*texto*` → palavra em dourado
+- `~texto~` → tom cinza (segunda metade de um título em dois tons)
 - `\n` → quebra de linha
 
-## Tema (claro é o padrão, escuro opcional)
-- O tema **claro** é o padrão. O botão de lua/sol alterna para o **escuro** e salva a escolha no navegador (chave `rnx:theme-v2`).
-- A troca usa uma transição suave (View Transitions API, com fallback de cores); com `prefers-reduced-motion`, ela é instantânea.
-- Cores ficam em variáveis CSS: `:root` (claro) e `:root[data-theme="dark"]` (escuro) no começo de `src/styles/index.css`. O atributo `data-theme` vem de um script em `index.html`, que roda antes do React para evitar "flash".
-
 ## Contato
-- No fim da Home e da página Sobre há um convite (`ContactCTA`) com o título de `site.contact.cta`.
-- Os botões (`ContactCard`): **Mandar e-mail** (abre o app de e-mail), **Copiar e-mail**, LinkedIn e GitHub. A página `/contact` mostra também o endereço em destaque e todas as redes. O e-mail vem de `site.contact.email`; os links, de `src/data/socials.js`.
+- No fim da Home e da página Sobre, e na página `/contact`, fica `ContactSection.jsx`: título de `site.contact.cta`, o e-mail em destaque (abre o app de e-mail) com botão de copiar e as redes reais em linhas. O e-mail vem de `site.contact.email`; os links, de `src/data/socials.js`.
 
 ## Tela de carregamento
-- Ao abrir o site aparece uma tela simples ("rnx." e uma barra fina) que some com um fade quando as fontes e imagens terminam de carregar, depois de no mínimo ~1s. Não aparece de novo ao trocar de página, nem para quem ativou "reduzir movimento" no sistema.
+- Ao abrir o site aparece uma tela curta ("RNX" e uma barra fina dourada) que some com um fade quando as fontes e imagens terminam de carregar, depois de no mínimo ~0,65s. Não aparece de novo ao trocar de página, nem para quem ativou "reduzir movimento" no sistema.
 - Configuração em `site.splash` (`src/data/site.js`): `enabled`, `minMs`, `maxMs` e `excludePaths`. O componente é `src/components/Splash.jsx`.
 
 ## Animações
-- O componente `src/components/Reveal.jsx` faz o conteúdo aparecer (sobe 16px saindo de um leve desfoque) quando entra na tela.
+- O componente `src/components/Reveal.jsx` faz o conteúdo aparecer (sobe 18px com fade) quando entra na tela.
 - O topo de cada página entra em sequência com a classe `.intro` + `style={{ "--d": "200ms" }}`.
 - A duração e a curva ficam em `@keyframes rise` em `src/styles/index.css`.
 - Com "reduzir movimento" ativo no sistema, o conteúdo aparece direto, sem animação.
 
 ## Imagens
-- O avatar em traço do hero (`src/assets/images/renan-avatar.webp`) aparece num círculo branco com o adesivo do nome, igual nos temas claro e escuro.
-- A foto (`src/assets/images/renan-portrait.webp`, em `site.portrait`) aparece no card "Sobre mim" da Home e na página Sobre.
+- A foto (`src/assets/images/renan-portrait.webp`, em `site.portrait`) aparece em preto e branco, com marcas de canto, na seção Sobre da Home e na página Sobre.
 
 Coloque os arquivos em `src/assets/{images,projects}`, importe no arquivo de dados
 (`import shot from "../assets/projects/meu-projeto.webp"`) e use no campo `image`. Sem imagem, o card mostra um placeholder.

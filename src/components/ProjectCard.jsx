@@ -3,52 +3,59 @@ import SocialIcon from "./SocialIcon.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 
-// Card de projeto: imagem no topo; depois número e categoria, título, seta, descrição, tecnologias e links.
-// Projeto sem imagem → card escuro com o nome em tipografia gigante (nada de interface inventada).
-export default function ProjectCard({ project: p, index = 0, total = 1, delay = 0 }) {
+const host = (url) => { try { return new URL(url).host; } catch { return ""; } };
+
+// Projeto apresentado como estudo de engenharia: preview dentro de uma "janela" de produto
+// (barra técnica com o domínio real ou "build local"), índice, categoria, nome, descrição, stack e links.
+// variant: "feature" (horizontal, destaque) | "stack" (vertical). O preview acompanha o cursor com uma luz sutil.
+export default function ProjectCard({ project: p, index = 0, total = 1, variant = "stack", delay = 0 }) {
   const { t, L } = useLang();
   const ext = { target: "_blank", rel: "noopener noreferrer" };
   const pad = (n) => String(n).padStart(2, "0");
-  const main = p.link || p.github;
+  const domain = host(p.link) || host(p.github) || t("card.localBuild");
+
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--px", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--py", `${e.clientY - r.top}px`);
+  };
 
   return (
-    <Reveal as="article" className={`pcard${p.image ? "" : " pcard--dark"}`} delay={delay}>
-      <div className={`pcard__media${p.imageInvert ? " is-inverted" : ""}`}>
-        {p.image ? (
-          <img src={p.image} alt={t("card.shot", { name: p.title })} loading="lazy" decoding="async" />
-        ) : (
-          <span className="pcard__type" aria-hidden="true">{p.title}</span>
-        )}
-      </div>
-      <header className="pcard__head">
-        <div>
-          <p className="pcard__num">{pad(index + 1)}<span> / {pad(total)}</span> · {L(p.category)}</p>
-          <h3 className="pcard__title">{p.title}</h3>
+    <Reveal as="article" className={`work work--${variant}`} delay={delay}>
+      <div className="work__frame" onPointerMove={onMove}>
+        <div className="work__bar" aria-hidden="true">
+          <span className="work__dots"><i /><i /><i /></span>
+          <span className="work__url">{domain}</span>
+          <span className="work__idx">{pad(index + 1)}/{pad(total)}</span>
         </div>
-        {main && (
-          <a className="pcard__go" href={main} aria-label={p.link ? t("card.view", { name: p.title }) : t("card.code", { name: p.title })} {...ext}>
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        )}
-      </header>
-      <p className="pcard__desc">{L(p.description)}</p>
-
-      <div className="pcard__foot">
-        <ul className="chips" aria-label={t("card.stack")}>
-          {p.technologies.map((tech) => <li key={tech} className="chip">{tech}</li>)}
-        </ul>
-        <div className="pcard__links">
-          {p.github && (
-            <a href={p.github} {...ext}><SocialIcon name="github" size={13} /> {t("card.codeLabel")}<span className="sr-only"> {t("links.external")}</span></a>
-          )}
-          {p.link ? (
-            <a href={p.link} {...ext}>{t("card.demo")} <ArrowUpRight size={13} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>
+        <div className={`work__media${p.imageInvert ? " is-inverted" : ""}`}>
+          {p.image ? (
+            <img src={p.image} alt={t("card.shot", { name: p.title })} loading="lazy" decoding="async" />
           ) : (
-            <span className="is-off">{t("common.comingSoon")}</span>
+            <span className="work__placeholder" aria-hidden="true">{p.title}</span>
           )}
+          <span className="work__glow" aria-hidden="true" />
         </div>
       </div>
 
+      <div className="work__info">
+        <p className="work__meta"><span className="work__num">{pad(index + 1)}</span><span>{L(p.category)}</span></p>
+        <h3 className="work__title">{p.title}</h3>
+        <p className="work__desc">{L(p.description)}</p>
+        <ul className="work__stack" aria-label={t("card.stack")}>
+          {p.technologies.map((tech) => <li key={tech}>{tech}</li>)}
+        </ul>
+        <div className="work__links">
+          {p.link ? (
+            <a className="link-cta" href={p.link} {...ext}>{t("card.live")} <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>
+          ) : (
+            <span className="work__soon">{t("card.inProgress")}</span>
+          )}
+          {p.github && (
+            <a className="link-cta link-cta--quiet" href={p.github} {...ext}><SocialIcon name="github" size={14} /> GitHub<span className="sr-only"> {t("links.external")}</span></a>
+          )}
+        </div>
+      </div>
     </Reveal>
   );
 }
