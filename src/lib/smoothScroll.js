@@ -1,0 +1,37 @@
+import Lenis from "lenis";
+
+// Scroll suave com inércia ("slow scroll"), via Lenis. Só com mouse/trackpad em telas com ponteiro fino:
+// no toque o celular mantém a rolagem nativa. Com "reduzir movimento" ativo, fica desligado.
+// As animações de scroll (ScrollFx, ScrollHud, navbar) continuam ouvindo o evento nativo de scroll.
+let lenis = null;
+
+export function initSmoothScroll() {
+  if (lenis || typeof window === "undefined") return lenis;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (reduce || !fine) return null;
+  lenis = new Lenis({
+    lerp: 0.075,          // quanto menor, mais "lento" e macio
+    wheelMultiplier: 0.9,
+    autoRaf: true,
+  });
+  return lenis;
+}
+
+// Rola até um elemento/posição usando o Lenis quando ativo (senão, o scroll nativo).
+export function scrollToTarget(target, { immediate = false } = {}) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (lenis) {
+    // o Lenis já respeita o scroll-padding-top do <html> (altura da navbar), como o scroll nativo
+    lenis.scrollTo(target, { immediate, force: true });
+    return;
+  }
+  const behavior = immediate || reduce ? "instant" : "smooth";
+  if (typeof target === "number") window.scrollTo({ top: target, left: 0, behavior });
+  else target?.scrollIntoView({ behavior, block: "start" });
+}
+
+export function pauseSmoothScroll(paused) {
+  if (!lenis) return;
+  if (paused) lenis.stop(); else lenis.start();
+}

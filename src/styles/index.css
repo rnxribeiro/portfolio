@@ -681,6 +681,12 @@ html.is-loading :is(.core, .profile__photo, .hero__title) * { animation-play-sta
   .hud__label { writing-mode: vertical-rl; min-height: 160px; color: var(--text-2); text-transform: uppercase; white-space: nowrap; }
 }
 
+/* scroll suave (Lenis, src/lib/smoothScroll.js) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
 /* ─── responsivo ─── */
 @media (max-width: 1080px) {
   .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }

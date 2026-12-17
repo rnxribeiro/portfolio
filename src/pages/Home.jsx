@@ -6,6 +6,7 @@ import { experience } from "../data/experience.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { useDocumentMeta } from "../hooks/useDocumentMeta.js";
 import { seo } from "../data/seo.js";
+import { scrollToTarget } from "../lib/smoothScroll.js";
 import Hero from "../components/Hero.jsx";
 import SectionHead from "../components/SectionHead.jsx";
 import Works from "../components/Works.jsx";
@@ -25,8 +26,7 @@ export default function Home() {
 
   const toWorks = (e) => {
     e.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("works")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    scrollToTarget(document.getElementById("works"));
   };
   const more = (to, key) => <Link to={to} className="link-cta">{t(key)} <ArrowUpRight size={15} aria-hidden="true" /></Link>;
 

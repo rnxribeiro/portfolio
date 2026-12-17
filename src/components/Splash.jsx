@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import { pauseSmoothScroll } from "../lib/smoothScroll.js";
 
 // Tela de carregamento: aparece uma vez a cada abertura do site (não nas trocas de página).
 // Some quando passou o tempo mínimo E as fontes/imagens terminaram de carregar (com limite máximo).
@@ -24,7 +25,8 @@ export default function Splash() {
     if (phase !== "show") return;
     const root = document.documentElement;
     root.classList.add("is-loading");
-    return () => root.classList.remove("is-loading");
+    pauseSmoothScroll(true);
+    return () => { root.classList.remove("is-loading"); pauseSmoothScroll(false); };
   }, [phase]);
 
   useEffect(() => {

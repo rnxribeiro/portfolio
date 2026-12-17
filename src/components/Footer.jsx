@@ -3,6 +3,7 @@ import { ArrowUp } from "lucide-react";
 import { site } from "../data/site.js";
 import { socials, heroSocials } from "../data/socials.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import { scrollToTarget } from "../lib/smoothScroll.js";
 
 const pages = [
   { to: "/projects", key: "nav.projects" },
@@ -17,8 +18,7 @@ export default function Footer() {
   const { t } = useLang();
   const links = socials.filter((s) => heroSocials.includes(s.name) && !s.placeholder);
   const toTop = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    scrollToTarget(0);
   };
   return (
     <footer className="footer">

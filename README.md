@@ -61,6 +61,7 @@ Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `s
 - O topo de cada página entra em sequência com a classe `.intro` + `style={{ "--d": "200ms" }}`.
 - A duração e a curva ficam em `@keyframes rise` em `src/styles/index.css`.
 - Animações de scroll em estilo HUD (`src/components/ScrollFx.jsx` + bloco "HUD · animações de scroll" no CSS): o hero sai com parallax (texto sobe, núcleo recua girando, grade deita), cada seção acende uma varredura de luz na borda, rótulos decodificam (`Decode.jsx`), títulos sobem linha a linha, previews dos projetos são revelados por uma linha de varredura com mira nos cantos, módulos do arsenal "ligam" em sequência, o diagrama desenha as conexões antes do fluxo e o retrato é revelado com os cantos travando.
+- Scroll suave com inércia (Lenis, `src/lib/smoothScroll.js`): só com mouse/trackpad; no toque a rolagem é nativa. A "lentidão" se ajusta em `lerp` (menor = mais macio). Áreas com rolagem própria levam `data-lenis-prevent`.
 - Parallax: qualquer elemento com `data-parallax` recebe `--sp` (-1…1) conforme a posição na tela.
 - Na Home, em telas largas, uma leitura lateral (`ScrollHud.jsx`) mostra a porcentagem rolada e a seção atual.
 - Com "reduzir movimento" ativo no sistema (ou sem JavaScript), nada disso roda e o conteúdo aparece direto.
