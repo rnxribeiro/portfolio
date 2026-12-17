@@ -64,7 +64,7 @@ export default function GithubActivity({ showRepos = true, showGrid = true, week
 
       {showGrid && (
         <Reveal className="heat">
-          <div className="heat__scroll" ref={scrollRef} tabIndex={0} role="region" aria-label={t("gh.gridLabel")}>
+          <div className="heat__scroll" ref={scrollRef} data-lenis-prevent tabIndex={0} role="region" aria-label={t("gh.gridLabel")}>
             <div className="heat__grid" role="img" aria-label={t("gh.gridLabel")}>
               {cells.map((c, i) => (
                 <span key={c.key} className="heat__cell" data-l={level(c.n)} title={`${c.key}: ${c.n}`} style={{ "--c": Math.floor(i / 7) }} />
