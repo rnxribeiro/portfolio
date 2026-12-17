@@ -11,7 +11,7 @@ const copy = {
   home: bi("Voltar ao início", "Back to home"),
 };
 
-// 404 — número gigante em tom suave, com o "0" do meio virando um selo verde. Não é indexada (noindex).
+// 404 — número gigante em tom suave, em monospace, com o "0" do meio em dourado. Não é indexada (noindex).
 export default function NotFound() {
   const { L } = useLang();
   useDocumentMeta({ title: L(seo.notFound.title), description: L(seo.notFound.description), noindex: true });
@@ -25,7 +25,7 @@ export default function NotFound() {
           <h1 id="nf-title" className="h2 intro" style={d(180)}>{L(copy.title)}</h1>
           <p className="lead intro" style={d(260)}>{L(copy.text)}</p>
           <div className="intro" style={d(340)}>
-            <Link to="/" className="btn btn--dark"><ArrowLeft size={15} aria-hidden="true" /> {L(copy.home)}</Link>
+            <Link to="/" className="btn btn--primary"><ArrowLeft size={15} aria-hidden="true" /> {L(copy.home)}</Link>
           </div>
         </div>
       </section>

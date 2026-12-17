@@ -1,7 +1,7 @@
 // Texto com marcações leves, usado nos títulos (dados em src/data e src/i18n/ui.js):
 //   *texto* → palavra na cor de destaque
 //   ~texto~ → tom suave (cinza), para a segunda metade de um título em dois tons
-//   [texto] → destaque com faíscas desenhadas ao lado (nome no hero, títulos de seção)
+//   [texto] → destaque com sublinhado fino dourado (palavra-chave dos títulos)
 //   \n      → quebra de linha
 const TOKEN = /(\*[^*]+\*|~[^~]+~|\[[^\]]+\])/g;
 

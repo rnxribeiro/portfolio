@@ -1,89 +1,58 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { site } from "../data/site.js";
-import { socials, heroSocials } from "../data/socials.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Rich from "./Rich.jsx";
-import SocialIcon from "./SocialIcon.jsx";
-import ToolIcon from "./ToolIcon.jsx";
-import cutout from "../assets/images/renan-cutout.webp";
+import CoreVisual from "./CoreVisual.jsx";
 
-const links = socials.filter((s) => heroSocials.includes(s.name) && !s.placeholder);
-const stackIcons = ["React", "TypeScript", "Node.js", "PostgreSQL"];
+// Relógio de São Paulo (dado real, atualizado a cada segundo) para o painel técnico do hero.
+function useSaoPauloTime() {
+  const fmt = () => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
+  const [now, setNow] = useState(fmt);
+  useEffect(() => { const id = setInterval(() => setNow(fmt()), 1000); return () => clearInterval(id); }, []);
+  return now;
+}
 
-// Hero: selo "Agora", título com o nome em destaque, cargo, retrato recortado sobre um semicírculo,
-// redes e stack à esquerda, frase e tecnologias à direita, botões sobre a base da foto
-// e um selo circular que gira (link para o contato).
+// Hero: composição assimétrica. À esquerda, identificador, título, texto e ações; à direita, o núcleo geométrico
+// dentro de um quadro técnico (marcas de canto, eixos e coordenadas). Embaixo, uma régua com dados reais.
 export default function Hero({ onNext }) {
   const { t, L } = useLang();
   const h = site.hero;
+  const time = useSaoPauloTime();
   const d = (ms) => ({ "--d": `${ms}ms` });
-  const ring = L(h.ring).toUpperCase();
 
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <div className="hero__grid-bg" aria-hidden="true" />
       <div className="container hero__inner">
-        <Link to={h.badge.to} className="badge intro" style={d(80)}>
-          <span className="badge__tag">{L(h.badge.tag)}</span>
-          {L(h.badge.text)}
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
-
-        <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
-        <p className="hero__role intro" style={d(240)}>{L(h.role)} · {L(site.portrait.place)}</p>
-
-        <Link to="/contact" className="ring intro" style={d(500)}>
-          <span className="sr-only">{t("hero.chat")}</span>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <defs><path id="ring-path" d="M 50 50 m -37 0 a 37 37 0 1 1 74 0 a 37 37 0 1 1 -74 0" /></defs>
-            <text><textPath href="#ring-path" textLength="230" lengthAdjust="spacing">{ring}</textPath></text>
-          </svg>
-          <span className="ring__btn"><ArrowUpRight size={18} aria-hidden="true" /></span>
-        </Link>
-
-        <div className="hero__stage">
-          <div className="hero__side hero__side--left intro" style={d(420)}>
-            <p className="hero__label">{t("hero.follow")}</p>
-            <ul className="hero__socials">
-              {links.map((s) => (
-                <li key={s.name}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} ${t("links.external")}`}>
-                    <SocialIcon name={s.icon} size={15} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="hero__stack">
-              <span className="hero__stack-icons" aria-hidden="true">
-                {stackIcons.map((n) => <span key={n}><ToolIcon name={n} size={15} /></span>)}
-              </span>
-              <p><strong>{t("hero.stack")}</strong><span>{t("hero.stackSub")}</span></p>
-            </div>
-          </div>
-
-          <figure className="hero__figure intro" style={d(300)}>
-            <span className="hero__arc" aria-hidden="true" />
-            <img src={cutout} alt={t("links.avatarAlt")} width="608" height="765" fetchPriority="high" />
-          </figure>
-
-          <div className="hero__side hero__side--right intro" style={d(520)}>
-            <Quote className="hero__quote-icon" size={26} aria-hidden="true" />
-            <p className="hero__quote">{L(h.tagline)}</p>
-            <ul className="hero__tags" aria-label={t("card.stack")}>
-              {h.tags.map((tag) => {
-                const hot = tag.endsWith("*");
-                return <li key={tag} className={hot ? "is-hot" : undefined}>{hot ? tag.slice(0, -1) : tag}</li>;
-              })}
-            </ul>
-          </div>
-
-          <div className="hero__cta intro" style={d(620)}>
-            <a className="btn btn--accent" href="#projects" onClick={onNext}>
-              {t("hero.viewProjects")} <span className="btn__icon"><ArrowRight size={14} aria-hidden="true" /></span>
-            </a>
-            <Link className="btn btn--ghost" to="/contact">{t("hero.chat")}</Link>
+        <div className="hero__copy">
+          <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{h.label}</p>
+          <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
+          <p className="hero__sub intro" style={d(260)}>{L(h.sub)}</p>
+          <div className="hero__cta intro" style={d(360)}>
+            <a className="btn btn--primary" href="#works" onClick={onNext}>{t("hero.explore")} <ArrowDownRight size={16} aria-hidden="true" /></a>
+            <Link className="btn btn--line" to="/about">{t("hero.aboutMe")} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
+
+        <div className="core intro" style={d(220)} aria-hidden="true">
+          <span className="core__corner core__corner--tl" /><span className="core__corner core__corner--tr" />
+          <span className="core__corner core__corner--bl" /><span className="core__corner core__corner--br" />
+          <span className="core__axis core__axis--x" /><span className="core__axis core__axis--y" />
+          <span className="core__tag core__tag--tl">CORE · RNX/26</span>
+          <span className="core__tag core__tag--br">23.55°S · 46.63°W</span>
+          <CoreVisual />
+        </div>
+      </div>
+
+      <div className="container">
+        <dl className="hero__ruler intro" style={d(480)}>
+          <div><dt>{t("hero.rulerNow")}</dt><dd>{L(h.now)}</dd></div>
+          <div><dt>{t("hero.rulerBase")}</dt><dd>São Paulo · BR</dd></div>
+          <div><dt>{t("hero.rulerTime")}</dt><dd><time>{time}</time> UTC−3</dd></div>
+          <div><dt>{t("hero.rulerRole")}</dt><dd>{L(h.role)}</dd></div>
+        </dl>
       </div>
     </section>
   );
