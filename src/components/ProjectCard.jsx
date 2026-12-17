@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import SocialIcon from "./SocialIcon.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
+import Decode from "./Decode.jsx";
 
 const host = (url) => { try { return new URL(url).host; } catch { return ""; } };
 
@@ -25,10 +26,10 @@ export default function ProjectCard({ project: p, index = 0, total = 1, variant 
       <div className="work__frame" onPointerMove={onMove}>
         <div className="work__bar" aria-hidden="true">
           <span className="work__dots"><i /><i /><i /></span>
-          <span className="work__url">{domain}</span>
+          <span className="work__url"><Decode text={domain} duration={900} /></span>
           <span className="work__idx">{pad(index + 1)}/{pad(total)}</span>
         </div>
-        <div className={`work__media${p.imageInvert ? " is-inverted" : ""}`}>
+        <div className={`work__media${p.imageInvert ? " is-inverted" : ""}`} data-parallax>
           {p.image ? (
             <img src={p.image} alt={t("card.shot", { name: p.title })} loading="lazy" decoding="async" />
           ) : (

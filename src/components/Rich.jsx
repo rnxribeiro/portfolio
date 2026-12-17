@@ -19,7 +19,7 @@ function inline(line, key) {
 export default function Rich({ text }) {
   const lines = String(text ?? "").split("\n");
   return lines.map((line, i) => (
-    <span key={i}>
+    <span key={i} className="rt-line" style={{ "--ln": i }}>
       {inline(line, i)}
       {i < lines.length - 1 && <br />}
     </span>

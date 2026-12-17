@@ -6,6 +6,7 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 import Rich from "./Rich.jsx";
 import SocialIcon from "./SocialIcon.jsx";
+import Decode from "./Decode.jsx";
 
 const channels = socials.filter((s) => !s.placeholder && s.name !== "Email");
 
@@ -32,11 +33,11 @@ export default function ContactSection({ page = false }) {
   };
 
   return (
-    <section className={`contact${page ? " contact--page" : ""}`} id="contact" aria-labelledby="contact-title">
+    <section className={`contact${page ? " contact--page" : ""}`} id="contact" data-parallax aria-labelledby="contact-title">
       <div className="contact__light" aria-hidden="true" />
       <div className="container">
         <Reveal>
-          <p className="shead__label"><span className="shead__index">05</span><span>{t("nav.contact")}</span><span className="shead__rule" aria-hidden="true" /></p>
+          <p className="shead__label"><span className="shead__index">05</span><span><Decode text={t("nav.contact")} /></span><span className="shead__rule" aria-hidden="true" /></p>
           <Tag id="contact-title" className="contact__title"><Rich text={L(site.contact.cta)} /></Tag>
           <p className="contact__text">{L(site.contact.text)}</p>
         </Reveal>
@@ -52,7 +53,7 @@ export default function ContactSection({ page = false }) {
 
         <Reveal as="ul" className="channels" delay={180}>
           {channels.map((s, i) => (
-            <li key={s.name}>
+            <li key={s.name} style={{ "--i": i }}>
               <a href={s.url} target="_blank" rel="noopener noreferrer">
                 <span className="channels__i">{String(i + 1).padStart(2, "0")}</span>
                 <SocialIcon name={s.icon} size={16} />

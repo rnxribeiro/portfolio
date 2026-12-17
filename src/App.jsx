@@ -4,6 +4,7 @@ import Footer from "./components/Footer.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Splash from "./components/Splash.jsx";
 import Spotlight from "./components/Spotlight.jsx";
+import ScrollFx from "./components/ScrollFx.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Projects from "./pages/Projects.jsx";
@@ -38,6 +39,7 @@ export default function App() {
       <Splash />
       <ScrollManager />
       <Spotlight />
+      <ScrollFx />
       <div className="sheet">
         <Navbar />
         <main id="main">{routes}</main>

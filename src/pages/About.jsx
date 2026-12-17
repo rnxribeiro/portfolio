@@ -34,7 +34,7 @@ export default function About() {
               {site.cv && <a className="btn btn--line" href={site.cv} download>{t("hero.cv")}</a>}
             </div>
           </div>
-          <div className="profile__photo intro" style={d(200)}>
+          <div className="profile__photo intro" style={d(200)} data-parallax>
             <img src={site.portrait.src} alt={t("links.avatarAlt")} width="645" height="909" fetchPriority="high" />
             <span className="profile__corner profile__corner--tl" aria-hidden="true" />
             <span className="profile__corner profile__corner--br" aria-hidden="true" />
