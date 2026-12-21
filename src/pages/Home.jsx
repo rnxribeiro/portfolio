@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { projects } from "../data/projects.js";
@@ -6,7 +5,8 @@ import { experience } from "../data/experience.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { useDocumentMeta } from "../hooks/useDocumentMeta.js";
 import { seo } from "../data/seo.js";
-import { scrollToTarget } from "../lib/smoothScroll.js";
+import { githubConfig } from "../data/github.js";
+import SectionLink from "../components/SectionLink.jsx";
 import Hero from "../components/Hero.jsx";
 import SectionHead from "../components/SectionHead.jsx";
 import Works from "../components/Works.jsx";
@@ -22,13 +22,8 @@ import ScrollHud from "../components/ScrollHud.jsx";
 export default function Home() {
   const { t, L } = useLang();
   useDocumentMeta({ title: L(seo.home.title), description: L(seo.home.description) });
-  const featured = projects.filter((p) => p.featured);
-
-  const toWorks = (e) => {
-    e.preventDefault();
-    scrollToTarget(document.getElementById("works"));
-  };
-  const more = (to, key) => <Link to={to} className="link-cta">{t(key)} <ArrowUpRight size={15} aria-hidden="true" /></Link>;
+  // site de uma página só: todos os projetos aparecem aqui (não há mais a página /projects)
+  const ghUrl = `https://github.com/${githubConfig.username}`;
 
   const hud = [
     { id: "about", label: t("home.aboutLabel") },
@@ -41,7 +36,7 @@ export default function Home() {
   return (
     <>
       <ScrollHud items={hud} />
-      <Hero onNext={toWorks} />
+      <Hero />
 
       {/* 01 — SOBRE */}
       <section className="section section--deep" id="about" aria-labelledby="about-title">
@@ -69,7 +64,7 @@ export default function Home() {
               ))}
             </Reveal>
             <Reveal className="profile__actions" delay={160}>
-              <Link to="/about" className="btn btn--primary">{t("common.learnMore")} <ArrowRight size={16} aria-hidden="true" /></Link>
+              <SectionLink id="contact" className="btn btn--primary">{t("hero.chat")} <ArrowRight size={16} aria-hidden="true" /></SectionLink>
               {site.cv && <a className="btn btn--line" href={site.cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
             </Reveal>
           </div>
@@ -79,8 +74,8 @@ export default function Home() {
       {/* 02 — PROJETOS */}
       <section className="section" id="works" aria-labelledby="works-title">
         <div className="container">
-          <SectionHead id="works-title" index="02" label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} action={more("/projects", "home.viewAllProjects")} />
-          <Works items={featured} />
+          <SectionHead id="works-title" index="02" label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} />
+          <Works items={projects} />
         </div>
       </section>
 
@@ -92,7 +87,7 @@ export default function Home() {
           <Reveal className="activity">
             <div className="activity__head">
               <p className="mono-label"><span className="mono-label__dot" aria-hidden="true" />{t("home.activity")}</p>
-              {more("/github", "home.githubMore")}
+              <a href={ghUrl} className="link-cta" target="_blank" rel="noopener noreferrer">github.com/{githubConfig.username} <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>
             </div>
             <GithubActivity weeks={52} showRepos={false} />
           </Reveal>

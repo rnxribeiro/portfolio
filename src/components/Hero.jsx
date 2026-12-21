@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Rich from "./Rich.jsx";
 import CoreVisual from "./CoreVisual.jsx";
+import SectionLink from "./SectionLink.jsx";
 
 // Relógio de São Paulo (dado real, atualizado a cada segundo) para o painel técnico do hero.
 function useSaoPauloTime() {
@@ -16,7 +16,7 @@ function useSaoPauloTime() {
 
 // Hero: composição assimétrica. À esquerda, identificador, título, texto e ações; à direita, o núcleo geométrico
 // dentro de um quadro técnico (marcas de canto, eixos e coordenadas). Embaixo, uma régua com dados reais.
-export default function Hero({ onNext }) {
+export default function Hero() {
   const { t, L } = useLang();
   const h = site.hero;
   const time = useSaoPauloTime();
@@ -31,8 +31,8 @@ export default function Hero({ onNext }) {
           <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
           <p className="hero__sub intro" style={d(260)}>{L(h.sub)}</p>
           <div className="hero__cta intro" style={d(360)}>
-            <a className="btn btn--primary" href="#works" onClick={onNext}>{t("hero.explore")} <ArrowDownRight size={16} aria-hidden="true" /></a>
-            <Link className="btn btn--line" to="/about">{t("hero.aboutMe")} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <SectionLink className="btn btn--primary" id="works">{t("hero.explore")} <ArrowDownRight size={16} aria-hidden="true" /></SectionLink>
+            <SectionLink className="btn btn--line" id="about">{t("hero.aboutMe")} <ArrowRight size={16} aria-hidden="true" /></SectionLink>
           </div>
         </div>
 
