@@ -31,10 +31,10 @@ export default function Home() {
   const more = (to, key) => <Link to={to} className="link-cta">{t(key)} <ArrowUpRight size={15} aria-hidden="true" /></Link>;
 
   const hud = [
+    { id: "about", label: t("home.aboutLabel") },
     { id: "works", label: t("home.worksLabel") },
     { id: "stack", label: t("home.stackLabel") },
     { id: "systems", label: t("home.systemsLabel") },
-    { id: "about", label: t("home.aboutLabel") },
     { id: "contact", label: t("nav.contact") },
   ];
 
@@ -43,38 +43,7 @@ export default function Home() {
       <ScrollHud items={hud} />
       <Hero onNext={toWorks} />
 
-      {/* 01 — PROJETOS */}
-      <section className="section" id="works" aria-labelledby="works-title">
-        <div className="container">
-          <SectionHead id="works-title" index="01" label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} action={more("/projects", "home.viewAllProjects")} />
-          <Works items={featured} />
-        </div>
-      </section>
-
-      {/* 02 — ARSENAL TÉCNICO + atividade no GitHub */}
-      <section className="section section--deep" id="stack" aria-labelledby="stack-title">
-        <div className="container">
-          <SectionHead id="stack-title" index="02" label={t("home.stackLabel")} title={t("home.stackTitle")} sub={t("home.stackSub")} />
-          <Arsenal />
-          <Reveal className="activity">
-            <div className="activity__head">
-              <p className="mono-label"><span className="mono-label__dot" aria-hidden="true" />{t("home.activity")}</p>
-              {more("/github", "home.githubMore")}
-            </div>
-            <GithubActivity weeks={52} showRepos={false} />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 03 — SISTEMAS & ARQUITETURA */}
-      <section className="section" id="systems" aria-labelledby="systems-title">
-        <div className="container">
-          <SectionHead id="systems-title" index="03" label={t("home.systemsLabel")} title={t("home.systemsTitle")} sub={t("home.systemsSub")} />
-          <Systems />
-        </div>
-      </section>
-
-      {/* 04 — SOBRE */}
+      {/* 01 — SOBRE */}
       <section className="section section--deep" id="about" aria-labelledby="about-title">
         <div className="container profile">
           <Reveal className="profile__photo" data-parallax>
@@ -85,7 +54,7 @@ export default function Home() {
           </Reveal>
           <div className="profile__body">
             <Reveal>
-              <p className="shead__label"><span className="shead__index">04</span><span><Decode text={t("home.aboutLabel")} /></span><span className="shead__rule" aria-hidden="true" /></p>
+              <p className="shead__label"><span className="shead__index">01</span><span><Decode text={t("home.aboutLabel")} /></span><span className="shead__rule" aria-hidden="true" /></p>
               <h2 id="about-title" className="h2"><Rich text={t("home.aboutTitle")} /></h2>
               <p className="profile__lead">{L(site.about.intro)}</p>
               <p className="profile__text">{L(site.about.preview)}</p>
@@ -104,6 +73,37 @@ export default function Home() {
               {site.cv && <a className="btn btn--line" href={site.cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* 02 — PROJETOS */}
+      <section className="section" id="works" aria-labelledby="works-title">
+        <div className="container">
+          <SectionHead id="works-title" index="02" label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} action={more("/projects", "home.viewAllProjects")} />
+          <Works items={featured} />
+        </div>
+      </section>
+
+      {/* 03 — ARSENAL TÉCNICO + atividade no GitHub */}
+      <section className="section section--deep" id="stack" aria-labelledby="stack-title">
+        <div className="container">
+          <SectionHead id="stack-title" index="03" label={t("home.stackLabel")} title={t("home.stackTitle")} sub={t("home.stackSub")} />
+          <Arsenal />
+          <Reveal className="activity">
+            <div className="activity__head">
+              <p className="mono-label"><span className="mono-label__dot" aria-hidden="true" />{t("home.activity")}</p>
+              {more("/github", "home.githubMore")}
+            </div>
+            <GithubActivity weeks={52} showRepos={false} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 04 — SISTEMAS & ARQUITETURA */}
+      <section className="section" id="systems" aria-labelledby="systems-title">
+        <div className="container">
+          <SectionHead id="systems-title" index="04" label={t("home.systemsLabel")} title={t("home.systemsTitle")} sub={t("home.systemsSub")} />
+          <Systems />
         </div>
       </section>
 
