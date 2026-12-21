@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
@@ -19,21 +19,27 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const bar = useRef(null);
 
   useEffect(() => {
+    // desempenho: a altura da página é medida só quando ela muda (ResizeObserver), nunca a cada frame,
+    // e o progresso vai direto no transform da barra (nada de variável no :root, que recalcularia a página toda)
     const root = document.documentElement;
-    let raf = 0;
+    let raf = 0, max = 1;
+    const measure = () => { max = Math.max(1, root.scrollHeight - window.innerHeight); onScroll(); };
     const update = () => {
       raf = 0;
-      setScrolled(window.scrollY > 8);
-      const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--progress", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, y / max).toFixed(4)})`;
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    window.addEventListener("resize", measure);
+    return () => { ro.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", measure); cancelAnimationFrame(raf); };
   }, [pathname]);
 
   useEffect(() => setOpen(false), [pathname, hash]);
@@ -65,7 +71,7 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      <span className="nav__progress" aria-hidden="true" />
+      <span className="nav__progress" ref={bar} aria-hidden="true" />
       <nav id="mobile-menu" className="nav__sheet" aria-label={t("a11y.mobileNav")} inert={!open}>
         {links.map((l, i) => item(l, <><span className="nav__i">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}<ArrowUpRight size={16} aria-hidden="true" /></>))}
         <div className="nav__sheet-lang"><LangSwitch /></div>

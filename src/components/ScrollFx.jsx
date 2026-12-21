@@ -24,18 +24,21 @@ export default function ScrollFx() {
     const hero = document.querySelector(".hero");
     let raf = 0;
 
+    // desempenho: primeiro todas as leituras (getBoundingClientRect), depois todas as escritas — intercalar as
+    // duas força o navegador a recalcular o layout a cada elemento. Só escreve quando o valor muda.
+    let heroH = hero ? hero.offsetHeight : 0;
+    const last = new WeakMap();
+    const write = (el, prop, v) => { if (last.get(el) !== v) { last.set(el, v); el.style.setProperty(prop, v); } };
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
+      const reads = [];
       live.forEach((el) => {
         const r = el.getBoundingClientRect();
-        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-        el.style.setProperty("--sp", Math.max(-1, Math.min(1, p)).toFixed(3));
+        reads.push([el, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)]);
       });
-      if (hero) {
-        const h = hero.offsetHeight || vh;
-        hero.style.setProperty("--hp", Math.max(0, Math.min(1, window.scrollY / h)).toFixed(3));
-      }
+      reads.forEach(([el, p]) => write(el, "--sp", Math.max(-1, Math.min(1, p)).toFixed(3)));
+      if (hero) write(hero, "--hp", Math.max(0, Math.min(1, window.scrollY / (heroH || vh))).toFixed(3));
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
 
@@ -51,11 +54,12 @@ export default function ScrollFx() {
     document.querySelectorAll("main .section, main .contact").forEach((el) => seen.observe(el));
 
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const onResize = () => { heroH = hero ? hero.offsetHeight : 0; schedule(); };
+    window.addEventListener("resize", onResize);
     update();
     return () => {
       io.disconnect(); seen.disconnect(); cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", onResize);
     };
   }, [pathname]);
 

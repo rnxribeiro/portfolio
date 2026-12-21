@@ -9,24 +9,30 @@ export default function ScrollHud({ items }) {
   const key = items.map((i) => i.id).join(",");
 
   useEffect(() => {
-    let raf = 0;
+    // desempenho: as posições das seções e a altura da página são medidas só quando o layout muda
+    // (ResizeObserver); durante o scroll só se compara com window.scrollY, sem ler o layout.
+    let raf = 0, tops = [], max = 1;
+    const measure = () => {
+      const y = window.scrollY;
+      tops = items.map((it) => { const el = document.getElementById(it.id); return el ? el.getBoundingClientRect().top + y : Infinity; });
+      max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      onScroll();
+    };
     const update = () => {
       raf = 0;
-      const line = window.innerHeight * 0.45;
+      const line = window.scrollY + window.innerHeight * 0.45;
       let a = -1;
-      items.forEach((it, i) => {
-        const el = document.getElementById(it.id);
-        if (el && el.getBoundingClientRect().top <= line) a = i;
-      });
+      tops.forEach((top, i) => { if (top <= line) a = i; });
       setActive(a);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setPct(max > 0 ? Math.round((window.scrollY / max) * 100) : 0);
+      setPct(Math.round(Math.min(1, window.scrollY / max) * 100));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+    window.addEventListener("resize", measure);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", measure); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
