@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import LangSwitch from "./LangSwitch.jsx";
+import { scrollToTarget } from "../lib/smoothScroll.js";
 
 const links = [
   { to: "/about", key: "nav.about" },
@@ -51,8 +52,19 @@ export default function Navbar() {
   }, [open]);
 
   const isActive = (l) => (l.hash ? pathname === "/" && hash === "#stack" : pathname.startsWith(l.to));
+  // link com #hash na própria Home: rola até a seção mesmo se o endereço já tiver esse #hash
+  // (o React Router não dispara nada quando o destino é igual ao endereço atual)
+  const onHash = (e, l) => {
+    const id = l.to.split("#")[1];
+    if (!l.hash || pathname !== "/" || hash !== `#${id}`) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    setOpen(false);
+    scrollToTarget(el);
+  };
   const item = (l, children) => (
-    <NavLink key={l.key} to={l.to} className={() => (isActive(l) ? "is-active" : undefined)} aria-current={isActive(l) ? "page" : undefined}>{children}</NavLink>
+    <NavLink key={l.key} to={l.to} onClick={(e) => onHash(e, l)} className={() => (isActive(l) ? "is-active" : undefined)} aria-current={isActive(l) ? "page" : undefined}>{children}</NavLink>
   );
 
   return (
