@@ -1,8 +1,9 @@
 import { useLang } from "../i18n/LanguageContext.jsx";
+import Flag from "./Flag.jsx";
 
 const options = [
-  { code: "pt-BR", short: "PT", labelKey: "a11y.langPt" },
-  { code: "en-US", short: "EN", labelKey: "a11y.langEn" },
+  { code: "pt-BR", short: "PT", flag: "BR", labelKey: "a11y.langPt" },
+  { code: "en-US", short: "EN", flag: "US", labelKey: "a11y.langEn" },
 ];
 
 export default function LangSwitch() {
@@ -17,7 +18,7 @@ export default function LangSwitch() {
           aria-pressed={lang === o.code}
           onClick={() => setLang(o.code)}
         >
-          {o.short}<span className="sr-only"> — {t(o.labelKey)}</span>
+          <Flag code={o.flag} />{o.short}<span className="sr-only"> — {t(o.labelKey)}</span>
         </button>
       ))}
     </div>

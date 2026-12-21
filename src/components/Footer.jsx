@@ -6,8 +6,8 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 import { scrollToTarget } from "../lib/smoothScroll.js";
 
 const pages = [
-  { to: "/projects", key: "nav.projects" },
   { to: "/about", key: "nav.about" },
+  { to: "/projects", key: "nav.projects" },
   { to: "/experience", key: "nav.experience" },
   { to: "/github", key: "nav.github" },
   { to: "/contact", key: "nav.contact" },
