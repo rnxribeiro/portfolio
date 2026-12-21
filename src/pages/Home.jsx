@@ -101,7 +101,7 @@ export default function Home() {
             </Reveal>
             <Reveal className="profile__actions" delay={160}>
               <Link to="/about" className="btn btn--primary">{t("common.learnMore")} <ArrowRight size={16} aria-hidden="true" /></Link>
-              {site.cv && <a className="btn btn--line" href={site.cv} download>{t("hero.cv")}</a>}
+              {site.cv && <a className="btn btn--line" href={site.cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
             </Reveal>
           </div>
         </div>
