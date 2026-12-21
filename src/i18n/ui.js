@@ -43,7 +43,7 @@ export const ui = {
     "gh.note": "Atividade pública recente (a API aberta cobre cerca de 90 dias).",
     "gh.less": "Menos", "gh.more": "Mais", "gh.featured": "Repositórios em destaque", "gh.viewOn": "Ver no GitHub",
 
-    "nav.talk": "Bora conversar", "hero.chat": "Bora conversar", "hero.cv": "Baixar CV",
+    "nav.talk": "Bora conversar", "hero.chat": "Bora conversar", "hero.cv": "Baixar CV", "nav.cv": "Currículo",
     "home.aboutTag": "Sobre mim", "home.aboutTitle": "Curiosidade técnica, construída com [método].", "home.whoIs": "Quem é o [Renan Ribeiro]?", "hero.stack": "Stack do dia a dia", "hero.stackSub": "Ferramentas que uso para construir", "hero.follow": "Me siga em", "home.allServices": "Ver projetos",
     "home.servicesTag": "O que eu faço", "home.servicesTitle": "Como eu transformo [ideias em produto]", "home.servicesSub": "Um pouco de cada camada, com carinho em todas.",
     "home.projectsTag": "Projetos", "home.projectsTitle": "Coisas que eu *construí*.",
@@ -110,7 +110,7 @@ export const ui = {
     "gh.note": "Recent public activity (the open API covers about 90 days).",
     "gh.less": "Less", "gh.more": "More", "gh.featured": "Featured repositories", "gh.viewOn": "View on GitHub",
 
-    "nav.talk": "Let's talk", "hero.chat": "Let's talk", "hero.cv": "Download CV",
+    "nav.talk": "Let's talk", "hero.chat": "Let's talk", "hero.cv": "Download CV", "nav.cv": "Résumé",
     "home.aboutTag": "About me", "home.aboutTitle": "Technical curiosity, built with [method].", "home.whoIs": "Who is [Renan Ribeiro]?", "hero.stack": "Everyday stack", "hero.stackSub": "Tools I build with", "hero.follow": "Follow me on", "home.allServices": "View projects",
     "home.servicesTag": "What I do", "home.servicesTitle": "How I turn [ideas into products]", "home.servicesSub": "A bit of every layer, with care in all of them.",
     "home.projectsTag": "Projects", "home.projectsTitle": "Things I've *built*.",
