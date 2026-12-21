@@ -180,12 +180,15 @@ main { flex: 1; }
 
 .lang-switch { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--radius); padding: 2px; }
 .lang-switch button {
+  display: inline-flex; align-items: center; gap: 7px;
   min-width: 34px; height: 30px; padding: 0 8px; border-radius: 2px;
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-2);
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .lang-switch button:hover { color: var(--text); }
 .lang-switch button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+.flag { flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); opacity: 0.55; filter: saturate(0.6); transition: opacity 0.2s var(--ease), filter 0.2s var(--ease); }
+.lang-switch button:hover .flag, .lang-switch button[aria-pressed="true"] .flag { opacity: 1; filter: none; }
 
 /* ─── hero ─── */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav-h) + 40px); padding-bottom: 40px; overflow: hidden; }
