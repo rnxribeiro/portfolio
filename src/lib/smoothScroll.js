@@ -11,8 +11,8 @@ export function initSmoothScroll() {
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (reduce || !fine) return null;
   lenis = new Lenis({
-    lerp: 0.075,          // quanto menor, mais "lento" e macio
-    wheelMultiplier: 0.9,
+    lerp: 0.1,            // quanto menor, mais "lento" e macio (0.075 ficava pesado demais)
+    wheelMultiplier: 1,
     autoRaf: true,
   });
   return lenis;
