@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Reveal from "../components/Reveal.jsx";
 import Rich from "../components/Rich.jsx";
 import SectionHead from "../components/SectionHead.jsx";
@@ -31,7 +31,7 @@ export default function About() {
             </dl>
             <div className="profile__actions intro" style={d(380)}>
               <Link to="/projects" className="btn btn--primary">{t("hero.explore")} <ArrowRight size={16} aria-hidden="true" /></Link>
-              {site.cv && <a className="btn btn--line" href={site.cv} download>{t("hero.cv")}</a>}
+              {site.cv && <a className="btn btn--line" href={site.cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
             </div>
           </div>
           <div className="profile__photo intro" style={d(200)} data-parallax>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, ArrowUpRight, Download } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import LangSwitch from "./LangSwitch.jsx";
@@ -67,8 +67,8 @@ export default function Navbar() {
         <div className="nav__tools">
           <LangSwitch />
           {site.cv && (
-            <a className="btn btn--line btn--sm nav__cv" href={site.cv} download>
-              {t("nav.cv")} <Download size={14} aria-hidden="true" />
+            <a className="btn btn--line btn--sm nav__cv" href={site.cv} target="_blank" rel="noopener noreferrer">
+              {t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span>
             </a>
           )}
           <button type="button" className="icon-btn nav__toggle" aria-label={open ? t("a11y.closeMenu") : t("a11y.openMenu")} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
@@ -81,7 +81,7 @@ export default function Navbar() {
         {links.map((l, i) => item(l, <><span className="nav__i">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}<ArrowUpRight size={16} aria-hidden="true" /></>))}
         <div className="nav__sheet-lang">
           <LangSwitch />
-          {site.cv && <a className="btn btn--line btn--sm" href={site.cv} download>{t("nav.cv")} <Download size={14} aria-hidden="true" /></a>}
+          {site.cv && <a className="btn btn--line btn--sm" href={site.cv} target="_blank" rel="noopener noreferrer">{t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
         </div>
       </nav>
     </header>
