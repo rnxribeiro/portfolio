@@ -1,19 +1,19 @@
-import { Link } from "react-router-dom";
+import SectionLink from "./SectionLink.jsx";
 import { ArrowUp } from "lucide-react";
 import { site } from "../data/site.js";
 import { socials, heroSocials } from "../data/socials.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { scrollToTarget } from "../lib/smoothScroll.js";
 
-const pages = [
-  { to: "/about", key: "nav.about" },
-  { to: "/projects", key: "nav.projects" },
-  { to: "/experience", key: "nav.experience" },
-  { to: "/github", key: "nav.github" },
-  { to: "/contact", key: "nav.contact" },
+const sections = [
+  { id: "about", key: "nav.about" },
+  { id: "works", key: "nav.projects" },
+  { id: "stack", key: "nav.stack" },
+  { id: "systems", key: "nav.systems" },
+  { id: "contact", key: "nav.contact" },
 ];
 
-// Rodapé minimalista: assinatura, páginas, redes e uma linha final com copyright e "voltar ao topo".
+// Rodapé minimalista: assinatura, seções da página, redes e uma linha final com copyright e "voltar ao topo".
 export default function Footer() {
   const { t } = useLang();
   const links = socials.filter((s) => heroSocials.includes(s.name) && !s.placeholder);
@@ -25,12 +25,12 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <Link to="/" className="nav__brand" aria-label={t("a11y.brand")}>{site.brand}<span className="nav__brand-mark" aria-hidden="true" /></Link>
+            <SectionLink className="nav__brand" aria-label={t("a11y.brand")}>{site.brand}<span className="nav__brand-mark" aria-hidden="true" /></SectionLink>
             <p>{t("footer.tagline")}</p>
           </div>
           <nav className="footer__col" aria-label={t("footer.pages")}>
             <p className="footer__title">{t("footer.pages")}</p>
-            <ul>{pages.map((p) => <li key={p.key}><Link to={p.to}>{t(p.key)}</Link></li>)}</ul>
+            <ul>{sections.map((p) => <li key={p.id}><SectionLink id={p.id}>{t(p.key)}</SectionLink></li>)}</ul>
           </nav>
           <nav className="footer__col" aria-label={t("a11y.external")}>
             <p className="footer__title">{t("footer.social")}</p>

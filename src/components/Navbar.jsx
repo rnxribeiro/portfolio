@@ -1,24 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import LangSwitch from "./LangSwitch.jsx";
-import { scrollToTarget } from "../lib/smoothScroll.js";
+import SectionLink from "./SectionLink.jsx";
 
 const links = [
-  { to: "/about", key: "nav.about" },
-  { to: "/projects", key: "nav.projects" },
-  { to: "/#stack", key: "nav.stack", hash: true },
-  { to: "/contact", key: "nav.contact" },
+  { id: "about", key: "nav.about" },
+  { id: "works", key: "nav.projects" },
+  { id: "stack", key: "nav.stack" },
+  { id: "contact", key: "nav.contact" },
 ];
 
-// Navbar: assinatura RNX, quatro links e o idioma. Transparente no topo; ao rolar ganha fundo escuro com blur
+// Navbar: assinatura RNX, quatro links para as seções da página (site de uma página só), idioma e currículo.
+// O link ativo segue a seção que está na tela (scroll spy). Transparente no topo; ao rolar ganha fundo escuro com blur
 // discreto. Uma linha fina na base mostra o progresso de leitura da página. No celular, os links abrem num painel.
 export default function Navbar() {
   const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const { pathname, hash } = useLocation();
   const bar = useRef(null);
 
@@ -26,12 +28,21 @@ export default function Navbar() {
     // desempenho: a altura da página é medida só quando ela muda (ResizeObserver), nunca a cada frame,
     // e o progresso vai direto no transform da barra (nada de variável no :root, que recalcularia a página toda)
     const root = document.documentElement;
-    let raf = 0, max = 1;
-    const measure = () => { max = Math.max(1, root.scrollHeight - window.innerHeight); onScroll(); };
+    let raf = 0, max = 1, tops = [];
+    const measure = () => {
+      max = Math.max(1, root.scrollHeight - window.innerHeight);
+      const y0 = window.scrollY;
+      tops = links.map((l) => { const el = document.getElementById(l.id); return el ? el.getBoundingClientRect().top + y0 : Infinity; });
+      onScroll();
+    };
     const update = () => {
       raf = 0;
       const y = window.scrollY;
       setScrolled(y > 8);
+      const line = y + window.innerHeight * 0.4;
+      let a = "";
+      tops.forEach((top, i) => { if (top <= line) a = links[i].id; });
+      setActive(y >= max - 4 ? links[links.length - 1].id : a);
       if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, y / max).toFixed(4)})`;
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -51,28 +62,16 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (l) => (l.hash ? pathname === "/" && hash === "#stack" : pathname.startsWith(l.to));
-  // link com #hash na própria Home: rola até a seção mesmo se o endereço já tiver esse #hash
-  // (o React Router não dispara nada quando o destino é igual ao endereço atual)
-  const onHash = (e, l) => {
-    const id = l.to.split("#")[1];
-    if (!l.hash || pathname !== "/" || hash !== `#${id}`) return;
-    const el = document.getElementById(id);
-    if (!el) return;
-    e.preventDefault();
-    setOpen(false);
-    scrollToTarget(el);
-  };
   const item = (l, children) => (
-    <NavLink key={l.key} to={l.to} onClick={(e) => onHash(e, l)} className={() => (isActive(l) ? "is-active" : undefined)} aria-current={isActive(l) ? "page" : undefined}>{children}</NavLink>
+    <SectionLink key={l.id} id={l.id} onNavigate={() => setOpen(false)} className={active === l.id ? "is-active" : undefined} aria-current={active === l.id ? "location" : undefined}>{children}</SectionLink>
   );
 
   return (
     <header className={`nav${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="nav__bar container">
-        <Link to="/" className="nav__brand" aria-label={t("a11y.brand")}>
+        <SectionLink className="nav__brand" aria-label={t("a11y.brand")} onNavigate={() => setOpen(false)}>
           {site.brand}<span className="nav__brand-mark" aria-hidden="true" />
-        </Link>
+        </SectionLink>
         <nav className="nav__links" aria-label={t("a11y.mainNav")}>
           {links.map((l, i) => item(l, <><span className="nav__i" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}</>))}
         </nav>

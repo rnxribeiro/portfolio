@@ -13,10 +13,10 @@ npm run build    # produção (pasta dist/)
 | Arquivo | Conteúdo |
 | --- | --- |
 | `src/data/site.js` | nome, textos do hero, foto, princípios de engenharia (`services`), caminho do currículo (`cv`), textos do About, e-mail e convite de contato |
-| `src/data/stack.js` | ferramentas por grupo (Arsenal técnico na Home e na página Sobre) |
+| `src/data/stack.js` | ferramentas por grupo (Arsenal técnico) |
 | `src/data/systems.js` | camadas e conexões do diagrama de arquitetura |
-| `src/data/experience.js` | "Trajetória" em cards. A Home mostra a versão resumida (`highlights`, com ✓) e a página `/experience` mostra a completa (`details`). Cada item tem `location` e aceita `tags` |
-| `src/data/projects.js` | projetos (`featured` → Home; `imageInvert` inverte imagens de fundo branco no card) |
+| `src/data/experience.js` | trajetória (período, cargo e local) mostrada na seção Sobre |
+| `src/data/projects.js` | projetos, todos exibidos na seção Projetos (`imageInvert` inverte imagens de fundo branco no card) |
 | `src/data/socials.js` | redes sociais (`placeholder: true` = link ainda não definido) |
 | `src/data/github.js` | usuário e repositórios em destaque |
 
@@ -27,6 +27,12 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Textos da interface (menus, botões, rótulos): `src/i18n/ui.js` (um bloco por idioma).
 - Textos de conteúdo nos arquivos de `src/data/`: use `bi("português", "english")`. Uma string simples vale para os dois idiomas (nomes de produtos, marcas etc.).
 - Para adicionar um terceiro idioma: inclua o código em `LANGS` (`LanguageContext.jsx`), um bloco em `ui.js` e a opção em `LangSwitch.jsx`.
+
+## Uma página só
+- O site é uma página única: Hero, Sobre (`#about`), Projetos (`#works`), Stack (`#stack`), Sistemas (`#systems`) e Contato (`#contact`).
+- Links para seções usam `SectionLink.jsx`: na Home rolam até a seção (com o scroll suave) e atualizam o `#`; fora dela (página 404) navegam para `/#seção`.
+- O link ativo da navbar segue a seção que está na tela.
+- Os endereços das antigas páginas (`/about`, `/experience`, `/projects`, `/github`, `/contact`) redirecionam para a seção equivalente: redirect permanente no `vercel.json` e, no próprio app, rotas com `<Navigate>`.
 
 ## Visual
 - Direção: noir técnico — grafite profundo, tipografia precisa, linhas finas e luz controlada. Só tema escuro.
@@ -50,7 +56,7 @@ Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `s
 - `\n` → quebra de linha
 
 ## Contato
-- No fim da Home e da página Sobre, e na página `/contact`, fica `ContactSection.jsx`: título de `site.contact.cta`, o e-mail em destaque (abre o app de e-mail) com botão de copiar e as redes reais em linhas. O e-mail vem de `site.contact.email`; os links, de `src/data/socials.js`.
+- No fim da página fica `ContactSection.jsx`: título de `site.contact.cta`, o e-mail em destaque (abre o app de e-mail) com botão de copiar e as redes reais em linhas. O e-mail vem de `site.contact.email`; os links, de `src/data/socials.js`.
 
 ## Tela de carregamento
 - Ao abrir o site aparece uma tela curta ("RNX" e uma barra fina dourada) que some com um fade quando as fontes e imagens terminam de carregar, depois de no mínimo ~0,65s. Não aparece de novo ao trocar de página, nem para quem ativou "reduzir movimento" no sistema.
@@ -67,7 +73,7 @@ Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `s
 - Com "reduzir movimento" ativo no sistema (ou sem JavaScript), nada disso roda e o conteúdo aparece direto.
 
 ## Imagens
-- A foto (`src/assets/images/renan-portrait.webp`, em `site.portrait`) aparece em preto e branco, com marcas de canto, na seção Sobre da Home e na página Sobre.
+- A foto (`src/assets/images/renan-portrait.webp`, em `site.portrait`) aparece em preto e branco, com marcas de canto, na seção Sobre.
 
 Coloque os arquivos em `src/assets/{images,projects}`, importe no arquivo de dados
 (`import shot from "../assets/projects/meu-projeto.webp"`) e use no campo `image`. Sem imagem, o card mostra um placeholder.
