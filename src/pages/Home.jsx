@@ -18,6 +18,8 @@ import Reveal from "../components/Reveal.jsx";
 import Rich from "../components/Rich.jsx";
 import Decode from "../components/Decode.jsx";
 import ScrollHud from "../components/ScrollHud.jsx";
+import Marquee from "../components/Marquee.jsx";
+import IntroCard from "../components/IntroCard.jsx";
 
 export default function Home() {
   const { t, L } = useLang();
@@ -37,6 +39,8 @@ export default function Home() {
     <>
       <ScrollHud items={hud} />
       <Hero />
+      <div className="container"><Marquee /></div>
+      <IntroCard />
 
       {/* 01 — SOBRE */}
       <section className="section section--deep" id="about" aria-labelledby="about-title">

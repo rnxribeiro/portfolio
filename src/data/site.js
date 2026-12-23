@@ -23,7 +23,7 @@ export const site = {
 
   hero: {
     // Identificador pequeno acima do título (monospace)
-    label: "RNX / SOFTWARE ENGINEERING",
+    label: "Software Engineering",
     // Título. Marcações: [texto] = dourado · *texto* = dourado · ~texto~ = cinza · \n = quebra de linha
     headline: bi("Engenharia que transforma\nideias em ~experiências digitais.~", "Engineering ideas\ninto ~digital experiences.~"),
     sub: bi(

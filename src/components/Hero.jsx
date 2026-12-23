@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="hero__grid-bg" aria-hidden="true" />
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{h.label}</p>
+          <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{site.name} · {h.label}</p>
           <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
           <p className="hero__sub intro" style={d(260)}>{L(h.sub)}</p>
           <div className="hero__cta intro" style={d(360)}>
@@ -36,23 +36,13 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="core intro" style={d(220)} aria-hidden="true">
-          <span className="core__corner core__corner--tl" /><span className="core__corner core__corner--tr" />
-          <span className="core__corner core__corner--bl" /><span className="core__corner core__corner--br" />
-          <span className="core__axis core__axis--x" /><span className="core__axis core__axis--y" />
-          <span className="core__tag core__tag--tl">CORE · RNX/26</span>
-          <span className="core__tag core__tag--br">23.55°S · 46.63°W</span>
+        <div className="core chrome intro" style={d(220)} aria-hidden="true">
           <CoreVisual />
+          <div className="core__caption">
+            <span className="core__name">RNX Core</span>
+            <span className="core__meta">São Paulo · <time>{time}</time> UTC−3</span>
+          </div>
         </div>
-      </div>
-
-      <div className="container">
-        <dl className="hero__ruler intro" style={d(480)}>
-          <div><dt>{t("hero.rulerNow")}</dt><dd>{L(h.now)}</dd></div>
-          <div><dt>{t("hero.rulerBase")}</dt><dd>São Paulo · BR</dd></div>
-          <div><dt>{t("hero.rulerTime")}</dt><dd><time>{time}</time> UTC−3</dd></div>
-          <div><dt>{t("hero.rulerRole")}</dt><dd>{L(h.role)}</dd></div>
-        </dl>
       </div>
     </section>
   );
