@@ -5,6 +5,7 @@ import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import LangSwitch from "./LangSwitch.jsx";
 import SectionLink from "./SectionLink.jsx";
+import { githubConfig } from "../data/github.js";
 
 const links = [
   { id: "about", key: "nav.about" },
@@ -69,16 +70,17 @@ export default function Navbar() {
   return (
     <header className={`nav${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="nav__bar container">
-        <SectionLink className="nav__brand" aria-label={t("a11y.brand")} onNavigate={() => setOpen(false)}>
-          {site.brand}<span className="nav__brand-mark" aria-hidden="true" />
+        <SectionLink className="nav__brand" onNavigate={() => setOpen(false)}>
+          <img className="nav__avatar" src={site.portrait.src} alt="" width="28" height="28" decoding="async" />
+          <span className="nav__handle">@{githubConfig.username}</span>
         </SectionLink>
         <nav className="nav__links" aria-label={t("a11y.mainNav")}>
-          {links.map((l, i) => item(l, <><span className="nav__i" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}</>))}
+          {links.map((l) => item(l, t(l.key)))}
         </nav>
         <div className="nav__tools">
           <LangSwitch />
           {site.cv && (
-            <a className="btn btn--line btn--sm nav__cv" href={site.cv} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--primary btn--sm nav__cv" href={site.cv} target="_blank" rel="noopener noreferrer">
               {t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span>
             </a>
           )}
