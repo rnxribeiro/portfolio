@@ -28,6 +28,7 @@ export default function Hero() {
       <div className="container hero__inner">
         <div className="hero__copy">
           <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{h.label}</p>
+          <p className="hero__name intro" style={d(120)}>{site.name}</p>
           <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
           <p className="hero__sub intro" style={d(260)}>{L(h.sub)}</p>
           <div className="hero__cta intro" style={d(360)}>
