@@ -37,7 +37,7 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 ## Visual
 - Direção: noir técnico — grafite profundo, tipografia precisa, linhas finas e luz controlada. Só tema escuro.
 - Paleta (tokens no começo de `src/styles/index.css`): fundo `#08090B`, fundo secundário `#101216`, superfícies `#171A20`, texto `#F2F2F2` / `#8A8F98`, linhas `#252830`, dourado discreto `#B7A16A` (assinatura, índices, destaques) e azul frio `#7CA9D8` (detalhes técnicos, fluxo do diagrama, heatmap).
-- Fontes: **Outfit** no texto e títulos, **IBM Plex Mono** em rótulos técnicos, índices e metadados.
+- Fontes: **Outfit** no texto e títulos, **Instrument Serif** (itálico) nos destaques dos títulos, **IBM Plex Mono** em rótulos técnicos, índices e metadados.
 - Home, em ordem:
   1. Hero (`Hero.jsx`): rótulo `RNX / SOFTWARE ENGINEERING`, título, texto, dois botões e o núcleo geométrico em canvas 2D (`CoreVisual.jsx`, sem Three.js; pausa fora da tela e fica estático com "reduzir movimento"). Embaixo, uma régua com dados reais (agora, base, hora local de São Paulo, função).
   2. Trabalhos selecionados (`Works.jsx` + `ProjectCard.jsx`): o primeiro projeto em destaque e os demais em par assimétrico, cada preview numa "janela" com o domínio real.
