@@ -1,6 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import SectionLink from "./SectionLink.jsx";
 import Rich from "./Rich.jsx";
+import Reveal from "./Reveal.jsx";
 import { site } from "../data/site.js";
 import { socials, heroSocials } from "../data/socials.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
@@ -22,7 +23,7 @@ export default function Footer() {
     <footer className="footer" data-snake>
       <div className="container">
         <div className="footer__top">
-          <p className="footer__sign"><Rich text={t("footer.sign")} /></p>
+          <Reveal as="p" className="footer__sign"><Rich text={t("footer.sign")} words /></Reveal>
           <nav className="footer__col" aria-label={t("footer.pages")}>
             <p className="kicker">{t("footer.menu")}</p>
             <ul>{sections.map((p) => <li key={p.id}><SectionLink id={p.id}>{t(p.key)}</SectionLink></li>)}</ul>
@@ -35,10 +36,10 @@ export default function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="footer__name" aria-hidden="true">{site.name}<span className="dot">.</span></p>
+        <Reveal as="p" className="footer__name" aria-hidden="true">{[...site.name].map((ch, i) => <span key={i} className="ch" style={{ "--c": i }}>{ch === " " ? "\u00a0" : ch}</span>)}<span className="ch dot" style={{ "--c": site.name.length }}>.</span></Reveal>
         <div className="footer__bottom">
           <span>© {site.year} {site.name} · {t("footer.rights")}</span>
-          <button type="button" className="footer__top-btn" onClick={() => scrollToTarget(0)}>{t("common.backToTop")} <ArrowUp size={13} aria-hidden="true" /></button>
+          <button type="button" className="footer__top-btn" onClick={() => scrollToTarget(0)} aria-label={t("common.backToTop")}><ArrowUp size={16} aria-hidden="true" /></button>
         </div>
       </div>
     </footer>

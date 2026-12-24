@@ -1,24 +1,43 @@
+import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import SectionLink from "./SectionLink.jsx";
+import Rich from "./Rich.jsx";
 
-// Hero: só o nome, bem grande, a função (com o "&" em laranja) e duas ações. Embaixo, um convite para rolar.
+const reduced = () => typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Hero com abertura: "Bem-vindo!" aparece saindo do desfoque, some do mesmo jeito e no lugar entra o nome,
+// palavra por palavra; depois a função, os botões e as linhas-guia. Ao fim, avisa a linha laranja (classe
+// "intro-done" no <html>) para começar a ser desenhada. Com "reduzir movimento", tudo aparece direto.
 export default function Hero() {
   const { t, L } = useLang();
+  const [phase, setPhase] = useState(() => (reduced() ? "done" : "welcome"));
   const [a, b] = L(site.hero.roleLine).split("&");
-  const d = (ms) => ({ "--d": `${ms}ms` });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (phase === "done") { root.classList.add("intro-done"); window.dispatchEvent(new Event("scroll")); return; }
+    const t1 = setTimeout(() => setPhase("name"), 1500);
+    const t2 = setTimeout(() => setPhase("done"), 2900);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [phase]);
+
   return (
-    <section className="hero" aria-labelledby="hero-title" data-snake>
-      <div className="container hero__in">
-        <h1 id="hero-title" className="hero__title intro" style={d(100)}>{site.name}<span className="dot" aria-hidden="true">.</span></h1>
-        <p className="hero__role intro" style={d(220)}>{a}{b !== undefined && <><span className="amp">&amp;</span>{b}</>}</p>
-        <div className="hero__cta intro" style={d(320)}>
+    <section className={`hero is-${phase}`} aria-labelledby="hero-title" data-snake>
+      <div className="container hero__in" data-exit>
+        <p className="hero__welcome" aria-hidden="true">{t("splash.welcome")}</p>
+        <span className="guide guide--v" aria-hidden="true" />
+        <span className="guide guide--h" aria-hidden="true" />
+        <span className="guide guide--h2" aria-hidden="true" />
+        <h1 id="hero-title" className="hero__title"><Rich text={`${site.name}`} words /><span className="dot" aria-hidden="true">.</span></h1>
+        <p className="hero__role">{a}{b !== undefined && <><span className="amp">&amp;</span>{b}</>}</p>
+        <div className="hero__cta">
           <SectionLink className="btn btn--dark" id="works">{t("works.title")}</SectionLink>
           <SectionLink className="btn btn--light" id="contact">{t("hero.chat")}</SectionLink>
         </div>
       </div>
-      <SectionLink className="hero__scroll intro" style={d(600)} id="about">{t("hero.scroll")} <ArrowDown size={13} aria-hidden="true" /></SectionLink>
+      <SectionLink className="hero__scroll" id="about">{t("hero.scroll")} <ArrowDown size={13} aria-hidden="true" /></SectionLink>
     </section>
   );
 }

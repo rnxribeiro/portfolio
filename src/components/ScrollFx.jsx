@@ -1,13 +1,12 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-// Motor das animações ligadas ao scroll. Liga a classe .fx no <html> (o CSS só esconde/anima elementos com ela,
-// então sem JS ou com "reduzir movimento" tudo aparece normal) e, a cada frame de scroll, grava:
-//  --sp → posição do elemento [data-parallax] em relação ao centro da tela (-1 em baixo … 1 em cima), só dos visíveis
-//  --hp → quanto do hero já foi rolado (0 … 1)
-// Também marca cada seção com .fx-seen na primeira vez que ela entra na tela (varredura de luz na borda).
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
 
+// Efeitos ligados à rolagem:
+// - [data-exit]: ao sair pelo topo da tela, o bloco cresce um pouco, desfoca e some (como no hero).
+// - [data-parallax]: recebe --sp (-1…1) conforme a posição na tela.
+// Só mexe em elementos visíveis e só escreve quando o valor muda. Desligado com "reduzir movimento".
 export default function ScrollFx() {
   const { pathname } = useLocation();
 
@@ -15,51 +14,47 @@ export default function ScrollFx() {
     if (reduced()) return;
     const root = document.documentElement;
     root.classList.add("fx");
-    return () => root.classList.remove("fx");
-  }, []);
-
-  useEffect(() => {
-    if (reduced()) return;
     const live = new Set();
-    const hero = document.querySelector(".hero");
+    const last = new WeakMap();
     let raf = 0;
 
-    // desempenho: primeiro todas as leituras (getBoundingClientRect), depois todas as escritas — intercalar as
-    // duas força o navegador a recalcular o layout a cada elemento. Só escreve quando o valor muda.
-    let heroH = hero ? hero.offsetHeight : 0;
-    const last = new WeakMap();
-    const write = (el, prop, v) => { if (last.get(el) !== v) { last.set(el, v); el.style.setProperty(prop, v); } };
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
       const reads = [];
-      live.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        reads.push([el, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)]);
+      live.forEach((el) => reads.push([el, el.getBoundingClientRect()]));
+      reads.forEach(([el, r]) => {
+        if (el.hasAttribute("data-exit")) {
+          const start = vh * 0.5;
+          const p = Math.max(0, Math.min(1, (start - r.bottom) / start));
+          const v = p.toFixed(3);
+          if (last.get(el) === v) return;
+          last.set(el, v);
+          if (p <= 0) { el.style.transform = ""; el.style.filter = ""; el.style.opacity = ""; return; }
+          el.style.transform = `scale(${(1 + p * 0.14).toFixed(4)})`;
+          el.style.filter = `blur(${(p * 12).toFixed(2)}px)`;
+          el.style.opacity = (1 - p * 0.95).toFixed(3);
+        } else {
+          const v = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2))).toFixed(3);
+          if (last.get(el) !== v) { last.set(el, v); el.style.setProperty("--sp", v); }
+        }
       });
-      reads.forEach(([el, p]) => write(el, "--sp", Math.max(-1, Math.min(1, p)).toFixed(3)));
-      if (hero) write(hero, "--hp", Math.max(0, Math.min(1, window.scrollY / (heroH || vh))).toFixed(3));
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
       schedule();
-    }, { rootMargin: "15% 0px" });
-    document.querySelectorAll("[data-parallax]").forEach((el) => io.observe(el));
-
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("fx-seen"); seen.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll("main .section, main .contact").forEach((el) => seen.observe(el));
+    }, { rootMargin: "20% 0px" });
+    document.querySelectorAll("[data-parallax], [data-exit]").forEach((el) => io.observe(el));
 
     window.addEventListener("scroll", schedule, { passive: true });
-    const onResize = () => { heroH = hero ? hero.offsetHeight : 0; schedule(); };
-    window.addEventListener("resize", onResize);
+    window.addEventListener("resize", schedule);
     update();
     return () => {
-      io.disconnect(); seen.disconnect(); cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", onResize);
+      io.disconnect(); cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule);
+      root.classList.remove("fx");
     };
   }, [pathname]);
 

@@ -22,8 +22,12 @@ export default function SnakeLine() {
       const W = host.clientWidth, H = host.scrollHeight;
       const base = host.getBoundingClientRect().top;
       const small = W < 700;
-      const R = small ? 28 : 72;
-      const inset = small ? 9 : Math.max(26, (W - 1200) / 2 - 10);
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; // cresce em telas ultrawide
+      const R = (small ? 28 : 72) * rem;
+      const box = document.querySelector("main .container");
+      const cs = box && getComputedStyle(box);
+      const content = box ? box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) : W;
+      const inset = small ? 9 : Math.max(26, (W - content) / 2 - 24 * rem);
       const xs = [W - inset, inset];
       const bounds = els.map((el) => el.getBoundingClientRect().bottom - base);
       const hero = bounds[0];
@@ -45,7 +49,7 @@ export default function SnakeLine() {
       const ey = Number.isFinite(fy) ? fy : bounds[bounds.length - 1] - 200;
       const dir = x > W / 2 ? -1 : 1;
       d += ` V ${(ey - R).toFixed(1)} Q ${x} ${ey.toFixed(1)} ${(x + dir * R).toFixed(1)} ${ey.toFixed(1)} H ${dir > 0 ? W + 40 : -40}`;
-      setGeo({ W, H, d, stroke: small ? 7 : 12 });
+      setGeo({ W, H, d, stroke: (small ? 7 : 12) * rem });
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(build); };
     const ro = new ResizeObserver(schedule);
@@ -61,6 +65,13 @@ export default function SnakeLine() {
     const p = path.current;
     if (!geo || !p) return;
     const len = p.getTotalLength();
+    if (!p.style.strokeDasharray) {
+      // primeira vez: começa escondida, sem animar o "recolher"
+      p.style.transition = "none";
+      p.style.strokeDashoffset = `${len}`;
+      p.getBoundingClientRect();
+      p.style.transition = "";
+    }
     p.style.strokeDasharray = `${len}`;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { p.style.strokeDashoffset = "0"; return; }
     const N = 400;
@@ -69,6 +80,8 @@ export default function SnakeLine() {
     let raf = 0;
     const update = () => {
       raf = 0;
+      // antes da abertura do hero terminar, a linha fica escondida; depois "corre" até a posição (transição no CSS)
+      if (!document.documentElement.classList.contains("intro-done")) { p.style.strokeDashoffset = `${len}`; return; }
       const target = window.scrollY + window.innerHeight * 0.95 - base;
       let k = 0;
       while (k < N && ys[k + 1] <= target + 1) k++;
