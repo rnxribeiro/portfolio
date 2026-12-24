@@ -19,7 +19,7 @@ export default function Arsenal() {
           </header>
           <ul className="arsenal__list">
             {g.items.map((item, i) => (
-              <li key={item} className="module" style={{ "--i": i }}>
+              <li key={item} className="module" data-tool={item} style={{ "--i": i }}>
                 <span className="module__icon"><ToolIcon name={item} size={20} /></span>
                 <span className="module__name">{item}</span>
                 <span className="module__id" aria-hidden="true">{code(g.label)}/{String(i + 1).padStart(2, "0")}</span>

@@ -1,9 +1,11 @@
+import { useEffect, useRef } from "react";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Rich from "./Rich.jsx";
 import SectionLink from "./SectionLink.jsx";
 import { toolIcon } from "./ToolIcon.jsx";
+import TechIcon from "./TechIcon.jsx";
 import stipple from "../assets/images/renan-stipple.webp";
 
 // Posições dos ícones (em % da área da arte) e inclinação. "back" = atrás da cabeça, saindo do buraco.
@@ -28,6 +30,22 @@ export default function Hero() {
   const { t, L } = useLang();
   const h = site.hero;
   const d = (ms) => ({ "--d": `${ms}ms` });
+  const art = useRef(null);
+
+  // Os ícones acompanham levemente o mouse (cada um com uma profundidade). Só com mouse e sem "reduzir movimento".
+  useEffect(() => {
+    const el = art.current;
+    if (!el || !window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, mx = 0, my = 0;
+    const apply = () => { raf = 0; el.style.setProperty("--mx", mx.toFixed(3)); el.style.setProperty("--my", my.toFixed(3)); };
+    const onMove = (e) => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => { window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); };
+  }, []);
 
   return (
     <section className="hero hero--center" aria-labelledby="hero-title">
@@ -41,7 +59,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="head-art" aria-hidden="true">
+      <div className="head-art" ref={art} aria-hidden="true">
         <img className="head-art__img" src={stipple} alt="" width="540" height="645" decoding="async" fetchpriority="high" />
         {techs.map((tc, i) => {
           const icon = toolIcon(tc.name);
@@ -49,15 +67,9 @@ export default function Hero() {
           const style = {
             left: `${tc.x}%`, top: `${tc.y}%`, "--r": `${tc.r}deg`, "--c": `#${icon.hex}`,
             "--dx": `${(HOLE.x - tc.x).toFixed(1)}cqw`, "--dy": `${((HOLE.y - tc.y) * RATIO).toFixed(1)}cqw`,
-            "--d": `${520 + i * 70}ms`, "--f": `${(i % 3) * -1.3}s`,
+            "--d": `${520 + i * 70}ms`, "--f": `${(i % 3) * -1.3}s`, "--z": (0.6 + (i % 4) * 0.35).toFixed(2),
           };
-          return (
-            <span key={tc.name} className={`tech${tc.back ? " tech--back" : ""}`} style={style}>
-              <span className="tech__tile">
-                <svg viewBox="0 0 24 24" focusable="false"><path d={icon.path} /></svg>
-              </span>
-            </span>
-          );
+          return <TechIcon key={tc.name} name={tc.name} icon={icon} style={style} back={tc.back} />;
         })}
       </div>
     </section>
