@@ -3,6 +3,8 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 import { useScrollSteps } from "../hooks/useScrollSteps.js";
 import Steps from "./Steps.jsx";
 import SocialIcon from "./SocialIcon.jsx";
+import Reveal from "./Reveal.jsx";
+import Rich from "./Rich.jsx";
 
 // "Meus projetos": lista à esquerda e um preview grande à direita. Em telas largas a seção fica fixa e a rolagem
 // passa de um projeto para o outro; no celular, a lista funciona como abas.
@@ -15,9 +17,9 @@ export default function Works({ items, titleId }) {
 
   return (
     <Steps steps={steps} n={n} className="works">
-      <div className="container split">
-        <div className="split__side">
-          <h2 id={titleId} className="title">{t("works.title")}</h2>
+      <div className="container split" data-exit>
+        <Reveal className="split__side">
+          <h2 id={titleId} className="title"><Rich text={t("works.title")} words /></h2>
           <p className="split__sub">{t("works.sub")}</p>
           <ul className="picker">
             {items.map((it, i) => (
@@ -29,9 +31,9 @@ export default function Works({ items, titleId }) {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="split__main">
+        <Reveal className="split__main" delay={150}>
           <div className="shot">
             {items.map((it, i) => (
               <div key={it.id} className={`shot__img${i === steps.active ? " is-on" : ""}${it.imageInvert ? " is-inverted" : ""}`} aria-hidden={i !== steps.active}>
@@ -40,7 +42,7 @@ export default function Works({ items, titleId }) {
             ))}
           </div>
           <div className="shot__foot" aria-live="polite">
-            <div>
+            <div key={p.id} className="swap">
               <h3 className="shot__title">{p.title}</h3>
               <p className="shot__desc">{L(p.description)}</p>
             </div>
@@ -53,7 +55,7 @@ export default function Works({ items, titleId }) {
               {p.github && <a className="round" href={p.github} {...ext} aria-label={`GitHub — ${p.title} ${t("links.external")}`}><SocialIcon name="github" size={15} /></a>}
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </Steps>
   );

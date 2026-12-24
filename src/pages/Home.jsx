@@ -28,16 +28,16 @@ export default function Home() {
 
       {/* SOBRE · trajetória */}
       <section className="section" id="about" aria-labelledby="about-title" data-snake>
-        <div className="container journey">
-          <Reveal className="journey__photo">
+        <div className="container journey" data-exit>
+          <Reveal className="journey__photo rise">
             <img src={site.portrait.src} alt={t("links.avatarAlt")} loading="lazy" decoding="async" width="645" height="909" />
             <span className="journey__badge"><span className="live" aria-hidden="true" />{L(site.portrait.place)}</span>
           </Reveal>
           <Reveal className="journey__body" delay={100}>
-            <h2 id="about-title" className="title">{t("journey.title")}</h2>
-            <p className="journey__sub"><Rich text={t("journey.sub")} /></p>
-            <p className="journey__text">{L(site.about.intro)}</p>
-            <p className="journey__text">{L(site.about.preview)}</p>
+            <h2 id="about-title" className="title"><Rich text={t("journey.title")} words /></h2>
+            <p className="journey__sub"><Rich text={t("journey.sub")} words /></p>
+            <p className="journey__text typing"><Rich text={L(site.about.intro)} words /></p>
+            <p className="journey__text typing typing--2"><Rich text={L(site.about.preview)} words /></p>
             <p className="kicker">{t("journey.where")}</p>
             <ul className="journey__list">
               {experience.map((e) => (

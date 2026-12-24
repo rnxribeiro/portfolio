@@ -3,6 +3,8 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 import { useScrollSteps } from "../hooks/useScrollSteps.js";
 import Steps from "./Steps.jsx";
 import ToolIcon, { toolIcon } from "./ToolIcon.jsx";
+import Reveal from "./Reveal.jsx";
+import Rich from "./Rich.jsx";
 
 // "O que eu faço": as camadas em que trabalho (site.services), uma por vez, no mesmo esquema de etapas dos projetos.
 export default function Services({ titleId }) {
@@ -15,9 +17,9 @@ export default function Services({ titleId }) {
 
   return (
     <Steps steps={steps} n={n}>
-      <div className="container split">
-        <div className="split__side">
-          <h2 id={titleId} className="title">{t("home.servicesLabel")}</h2>
+      <div className="container split" data-exit>
+        <Reveal className="split__side">
+          <h2 id={titleId} className="title"><Rich text={t("home.servicesLabel")} words /></h2>
           <p className="split__sub">{t("home.systemsSub")}</p>
           <ul className="picker picker--compact">
             {items.map((it, i) => (
@@ -28,12 +30,12 @@ export default function Services({ titleId }) {
               </li>
             ))}
           </ul>
-        </div>
-        <div className="split__main layer" aria-live="polite">
-          <div key={steps.active} className="layer__text">
+        </Reveal>
+        <Reveal className="split__main layer" delay={150} aria-live="polite">
+          <div key={steps.active} className="layer__text swap">
             <p className="kicker">{t("services.layer")} {steps.active + 1} {t("common.of")} {n}</p>
-            <h3 className="layer__title">{L(s.title)}</h3>
-            <p className="layer__desc">{L(s.text)}</p>
+            <h3 className="layer__title"><Rich text={L(s.title)} words /></h3>
+            <p className="layer__desc"><Rich text={L(s.text)} words /></p>
           </div>
           <ul key={`t${steps.active}`} className="layer__tiles" aria-label={t("card.stack")}>
             {names.map((name, i) => (
@@ -42,7 +44,7 @@ export default function Services({ titleId }) {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </Steps>
   );
