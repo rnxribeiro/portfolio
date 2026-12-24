@@ -7,6 +7,7 @@ import Reveal from "./Reveal.jsx";
 import Rich from "./Rich.jsx";
 import SocialIcon from "./SocialIcon.jsx";
 import Decode from "./Decode.jsx";
+import Skyline from "./Skyline.jsx";
 
 const channels = socials.filter((s) => !s.placeholder && s.name !== "Email");
 
@@ -66,6 +67,7 @@ export default function ContactSection({ page = false }) {
           ))}
         </Reveal>
       </div>
+      <Skyline />
     </section>
   );
 }
