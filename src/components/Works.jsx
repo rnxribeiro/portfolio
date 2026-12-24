@@ -4,7 +4,6 @@ import { scrollToTarget } from "../lib/smoothScroll.js";
 import ProjectCard from "./ProjectCard.jsx";
 import SectionHead from "./SectionHead.jsx";
 import Rich from "./Rich.jsx";
-import Decode from "./Decode.jsx";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -75,7 +74,7 @@ export default function Works({ items, titleId }) {
   if (!pinned) {
     return (
       <div className="container">
-        <SectionHead id={titleId} index="02" label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} />
+        <SectionHead id={titleId} label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} />
         <div className="works">
           {items.map((p, i) => <ProjectCard key={p.id} project={p} index={i} total={n} variant="feature" />)}
         </div>
@@ -88,7 +87,7 @@ export default function Works({ items, titleId }) {
       <div className="hs__sticky">
         <div className="container hs__head">
           <div>
-            <p className="shead__label"><span className="shead__index">02</span><span><Decode text={t("home.worksLabel")} /></span></p>
+            <p className="badge"><span className="badge__dot" aria-hidden="true" />{t("home.worksLabel")}</p>
             <h2 id={titleId} className="h2 hs__title"><Rich text={t("home.worksTitle")} /></h2>
           </div>
           <div className="hs__tabs" role="group" aria-label={t("home.worksLabel")}>

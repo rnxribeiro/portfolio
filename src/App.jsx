@@ -3,7 +3,6 @@ import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Splash from "./components/Splash.jsx";
-import Spotlight from "./components/Spotlight.jsx";
 import ScrollFx from "./components/ScrollFx.jsx";
 import Home from "./pages/Home.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -35,7 +34,6 @@ export default function App() {
       <a className="skip-link" href="#main">{t("a11y.skip")}</a>
       <Splash />
       <ScrollManager />
-      <Spotlight />
       <ScrollFx />
       <div className="sheet">
         <Navbar />

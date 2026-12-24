@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { stack } from "../data/stack.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import ToolIcon, { hasToolIcon } from "./ToolIcon.jsx";
 
-// Faixa inclinada e contínua com as tecnologias reais de src/data/stack.js. Anda sozinha e acelera com a
-// velocidade da rolagem (inverte o sentido quando você rola para cima), inclinando as letras com o embalo.
+// Faixa contínua e discreta com as tecnologias reais de src/data/stack.js (logo + nome, em tom apagado).
+// Anda sozinha e acelera com a velocidade da rolagem (inverte o sentido quando você rola para cima).
 // A lista é duplicada só visualmente (aria-hidden) para o loop não ter emenda. Com "reduzir movimento", fica parada.
 export default function Marquee() {
   const { t } = useLang();
@@ -28,7 +29,7 @@ export default function Marquee() {
       v += (Math.max(-60, Math.min(60, dy)) - v) * 0.12;
       x -= (dir * 0.045 * dt) + v * 0.9;
       if (half > 0) { x %= half; if (x > 0) x -= half; }
-      el.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${(-v * 0.35).toFixed(2)}deg)`;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
       raf = requestAnimationFrame(tick);
     }
     raf = requestAnimationFrame(tick);
@@ -37,11 +38,11 @@ export default function Marquee() {
 
   const row = (hidden) => (
     <ul className="marquee__row" aria-hidden={hidden || undefined}>
-      {items.map((it, i) => <li key={it} className={i % 2 ? "is-serif" : undefined}>{it}</li>)}
+      {items.map((it) => <li key={it}>{hasToolIcon(it) && <ToolIcon name={it} size={18} />}{it}</li>)}
     </ul>
   );
   return (
-    <div className="marquee-wrap">
+    <div className="container">
       <div className="marquee" ref={root} role="region" aria-label={t("hero.stackStrip")}>
         <div className="marquee__track" ref={track}>{row(false)}{row(true)}</div>
       </div>

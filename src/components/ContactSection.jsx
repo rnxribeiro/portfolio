@@ -6,8 +6,6 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 import Rich from "./Rich.jsx";
 import SocialIcon from "./SocialIcon.jsx";
-import Decode from "./Decode.jsx";
-import Skyline from "./Skyline.jsx";
 import DropTags from "./DropTags.jsx";
 
 const channels = socials.filter((s) => !s.placeholder && s.name !== "Email");
@@ -35,42 +33,41 @@ export default function ContactSection({ page = false }) {
   };
 
   return (
-    <section className={`contact${page ? " contact--page" : ""}`} id="contact" data-parallax aria-labelledby="contact-title">
-      <div className="contact__light" aria-hidden="true" />
+    <section className={`contact${page ? " contact--page" : ""}`} id="contact" aria-labelledby="contact-title">
       <div className="container">
-        <Reveal>
-          <p className="shead__label"><span className="shead__index">05</span><span><Decode text={t("nav.contact")} /></span><span className="shead__rule" aria-hidden="true" /></p>
+        <Reveal className="contact__head">
+          <p className="badge"><span className="badge__dot" aria-hidden="true" />{t("nav.contact")}</p>
           <Tag id="contact-title" className="contact__title"><Rich text={L(site.contact.cta)} /></Tag>
           <p className="contact__text">{L(site.contact.text)}</p>
         </Reveal>
 
         <Reveal className="contact__mail" delay={100}>
-          <a href={`mailto:${email}?subject=${encodeURIComponent(L(site.contact.subject))}`} className="contact__email">{email}<ArrowUpRight size={22} aria-hidden="true" /></a>
-          <button type="button" className={`btn btn--line btn--sm${copied ? " is-done" : ""}`} onClick={copy}>
+          <a href={`mailto:${email}?subject=${encodeURIComponent(L(site.contact.subject))}`} className="contact__email">{email}<ArrowUpRight size={18} aria-hidden="true" /></a>
+          <button type="button" className={`btn btn--primary btn--sm${copied ? " is-done" : ""}`} onClick={copy}>
             {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
             {copied ? t("contact.copied") : t("contact.copy")}
           </button>
           <p className="sr-only" role="status" aria-live="polite">{copied ? t("contact.copied") : ""}</p>
         </Reveal>
 
-        <Reveal as="ul" className="channels" delay={180}>
-          {channels.map((s, i) => (
-            <li key={s.name} style={{ "--i": i }}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                <span className="channels__i">{String(i + 1).padStart(2, "0")}</span>
-                <SocialIcon name={s.icon} size={16} />
-                <span className="channels__name">{s.name}</span>
-                <span className="channels__user">{s.username}</span>
-                <ArrowUpRight className="channels__arrow" size={16} aria-hidden="true" />
-                <span className="sr-only"> {t("links.external")}</span>
-              </a>
-            </li>
-          ))}
+        <Reveal className="channels-wrap" delay={160}>
+          <p className="channels__title">{t("contact.channels")}</p>
+          <ul className="channels">
+            {channels.map((s) => (
+              <li key={s.name}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  <SocialIcon name={s.icon} size={15} />
+                  <span>{s.name}</span>
+                  <ArrowUpRight className="channels__arrow" size={14} aria-hidden="true" />
+                  <span className="sr-only"> {t("links.external")}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <DropTags />
       </div>
-      <Skyline />
     </section>
   );
 }

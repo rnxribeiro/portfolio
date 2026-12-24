@@ -39,6 +39,9 @@ export const site = {
     ),
   },
 
+  // Ano previsto de conclusão da graduação (mesmo período de src/data/experience.js), mostrado na barra de números.
+  graduation: { year: 2027, label: bi("Conclusão em TI · UNIVESP", "IT degree · UNIVESP") },
+
   // Princípios de engenharia (seção "Sistemas & arquitetura" da Home). tags = tecnologias de cada camada.
   services: [
     { icon: "app", tags: ["React", "TypeScript", "Next.js", "Tailwind CSS"], title: bi("Aplicações web", "Web apps"), text: bi("Interfaces rápidas e caprichadas com React e TypeScript, do layout ao deploy.", "Fast, polished interfaces with React and TypeScript, from layout to deploy.") },
