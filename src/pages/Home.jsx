@@ -39,7 +39,7 @@ export default function Home() {
     <>
       <ScrollHud items={hud} />
       <Hero />
-      <div className="container"><Marquee /></div>
+      <Marquee />
       <IntroCard />
 
       {/* 01 — SOBRE */}
@@ -76,11 +76,8 @@ export default function Home() {
       </section>
 
       {/* 02 — PROJETOS */}
-      <section className="section" id="works" aria-labelledby="works-title">
-        <div className="container">
-          <SectionHead id="works-title" index="02" label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} />
-          <Works items={projects} />
-        </div>
+      <section className="section section--works" id="works" aria-labelledby="works-title">
+        <Works items={projects} titleId="works-title" />
       </section>
 
       {/* 03 — ARSENAL TÉCNICO + atividade no GitHub */}

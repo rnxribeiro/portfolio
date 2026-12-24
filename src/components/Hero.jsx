@@ -29,6 +29,8 @@ const techs = [
 export default function Hero() {
   const { t, L } = useLang();
   const h = site.hero;
+  const [first, ...restName] = site.name.split(" ");
+  const last = restName.join(" ");
   const d = (ms) => ({ "--d": `${ms}ms` });
   const art = useRef(null);
 
@@ -50,8 +52,8 @@ export default function Hero() {
   return (
     <section className="hero hero--center" aria-labelledby="hero-title">
       <div className="container hero__copy">
-        <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{site.name} · {h.label}</p>
-        <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
+        <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{h.label} · São Paulo</p>
+        <h1 id="hero-title" className="hero__title hero__title--name intro" style={d(160)}><Rich text={`${first} ~${last}~`} /></h1>
         <p className="hero__sub intro" style={d(260)}>{L(h.sub)}</p>
         <div className="hero__cta intro" style={d(360)}>
           <SectionLink className="btn btn--primary" id="works">{t("hero.explore")} <ArrowDownRight size={16} aria-hidden="true" /></SectionLink>
