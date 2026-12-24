@@ -14,7 +14,6 @@ npm run build    # produção (pasta dist/)
 | --- | --- |
 | `src/data/site.js` | nome, textos do hero, foto, princípios de engenharia (`services`), caminho do currículo (`cv`), textos do About, e-mail e convite de contato |
 | `src/data/stack.js` | ferramentas por grupo (Arsenal técnico) |
-| `src/data/systems.js` | camadas e conexões do diagrama de arquitetura |
 | `src/data/experience.js` | trajetória (período, cargo e local) mostrada na seção Sobre |
 | `src/data/projects.js` | projetos, todos exibidos na seção Projetos (`imageInvert` inverte imagens de fundo branco no card) |
 | `src/data/socials.js` | redes sociais (`placeholder: true` = link ainda não definido) |
@@ -29,30 +28,29 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Para adicionar um terceiro idioma: inclua o código em `LANGS` (`LanguageContext.jsx`), um bloco em `ui.js` e a opção em `LangSwitch.jsx`.
 
 ## Uma página só
-- O site é uma página única: Hero, Sobre (`#about`), Projetos (`#works`), Stack (`#stack`), Sistemas (`#systems`) e Contato (`#contact`).
+- O site é uma página única: Hero, Sobre (`#about`), Projetos (`#works`), O que eu faço (`#systems`), Stack (`#stack`) e Contato (`#contact`).
 - Links para seções usam `SectionLink.jsx`: na Home rolam até a seção (com o scroll suave) e atualizam o `#`; fora dela (página 404) navegam para `/#seção`.
 - O link ativo da navbar segue a seção que está na tela.
 - Os endereços das antigas páginas (`/about`, `/experience`, `/projects`, `/github`, `/contact`) redirecionam para a seção equivalente: redirect permanente no `vercel.json` e, no próprio app, rotas com `<Navigate>`.
 
 ## Visual
-- Direção: noir técnico — grafite profundo, tipografia precisa, linhas finas e luz controlada. Só tema escuro.
-- Paleta (tokens no começo de `src/styles/index.css`): fundo `#08090B`, fundo secundário `#101216`, superfícies `#171A20`, texto `#F2F2F2` / `#8A8F98`, linhas `#252830`, dourado discreto `#B7A16A` (assinatura, índices, destaques) e azul frio `#7CA9D8` (detalhes técnicos, fluxo do diagrama, heatmap).
-- Fontes: **Outfit** no texto e títulos, **Instrument Serif** (itálico) nos destaques dos títulos, **IBM Plex Mono** em rótulos técnicos, índices e metadados.
+- Direção: clara e minimalista — fundo off-white com grade fina, sans pesada e compacta, preto nas ações e laranja queimado de assinatura.
+- Paleta (tokens no começo de `src/styles/index.css`): fundo `#F3F2EF`, cards `#FFFFFF`, texto `#131313` / `#55534F`, laranja `#C93D0A` (textos e botões) e `#EC5A1C` (linha e detalhes).
+- Fontes: **Outfit** em tudo e **IBM Plex Mono** nos rótulos pequenos.
+- Linha laranja (`SnakeLine.jsx`): serpenteia pela página, desce pelas laterais e atravessa entre as seções (marcadas com `data-snake`), sendo desenhada conforme a rolagem.
 - Home, em ordem:
-  1. Hero (`Hero.jsx`): rótulo `RNX / SOFTWARE ENGINEERING`, título, texto, dois botões e o núcleo geométrico em canvas 2D (`CoreVisual.jsx`, sem Three.js; pausa fora da tela e fica estático com "reduzir movimento"). Embaixo, uma régua com dados reais (agora, base, hora local de São Paulo, função).
-  2. Trabalhos selecionados (`Works.jsx` + `ProjectCard.jsx`): o primeiro projeto em destaque e os demais em par assimétrico, cada preview numa "janela" com o domínio real.
-  3. Arsenal técnico (`Arsenal.jsx`, dados em `stack.js`): ícones monocromáticos, sem níveis ou porcentagens; abaixo, a atividade pública no GitHub.
-  4. Sistemas & arquitetura (`Systems.jsx`, dados em `src/data/systems.js`): diagrama SVG das camadas usadas nos projetos (no celular vira lista) e os princípios de `site.services`.
-  5. Sobre (retrato, texto, trajetória resumida) e Contato (`ContactSection.jsx`).
-- Cabeçalhos de seção: `SectionHead.jsx` (índice, rótulo em mono, título, subtítulo e ação opcional).
-- Microinterações: progresso de leitura na navbar, luz sutil seguindo o cursor (`Spotlight.jsx`, só com mouse), brilho no preview dos projetos, reveal ao rolar.
-- Textos do hero em `site.hero` (`label`, `headline`, `sub`, `now`, `role`).
+  1. Hero (`Hero.jsx`): nome grande, função (`site.hero.roleLine`, com o "&" em laranja) e dois botões.
+  2. Minha trajetória (`#about`): foto em duotom laranja, texto, onde estudo e trabalho (`experience.js`) e currículo.
+  3. Meus projetos (`Works.jsx`) e O que eu faço (`Services.jsx`): seções em etapas (`useScrollSteps.js` + `Steps.jsx`); em telas largas ficam fixas e a rolagem troca o item, no celular viram abas.
+  4. Ferramentas que uso (`Tools.jsx`, dados em `stack.js`): ícones por grupo e um card com a ferramenta escolhida e os projetos em que ela aparece; abaixo, a atividade no GitHub.
+  5. Contato (`ContactSection.jsx`): canais reais e um card de conversa que abre um e-mail com a mensagem digitada.
+  6. Rodapé (`Footer.jsx`) com o nome gigante.
 
 ### Títulos com marcações
 Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `src/data/` e `src/i18n/ui.js`:
-- `[texto]` → palavra-chave com sublinhado fino dourado
-- `*texto*` → palavra em dourado
-- `~texto~` → tom cinza (segunda metade de um título em dois tons)
+- `[texto]` → palavra em laranja
+- `*texto*` → palavra em laranja
+- `~texto~` → trecho em laranja (segunda linha de títulos)
 - `\n` → quebra de linha
 
 ## Contato
@@ -66,10 +64,9 @@ Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `s
 - O componente `src/components/Reveal.jsx` faz o conteúdo aparecer (sobe 18px com fade) quando entra na tela.
 - O topo de cada página entra em sequência com a classe `.intro` + `style={{ "--d": "200ms" }}`.
 - A duração e a curva ficam em `@keyframes rise` em `src/styles/index.css`.
-- Animações de scroll em estilo HUD (`src/components/ScrollFx.jsx` + bloco "HUD · animações de scroll" no CSS): o hero sai com parallax (texto sobe, núcleo recua girando, grade deita), cada seção acende uma varredura de luz na borda, rótulos decodificam (`Decode.jsx`), títulos sobem linha a linha, previews dos projetos são revelados por uma linha de varredura com mira nos cantos, módulos do arsenal "ligam" em sequência, o diagrama desenha as conexões antes do fluxo e o retrato é revelado com os cantos travando.
+- Animações de scroll (`src/components/ScrollFx.jsx`): títulos sobem linha a linha, parallax leve no retrato e nos previews dos projetos.
 - Scroll suave com inércia (Lenis, `src/lib/smoothScroll.js`): só com mouse/trackpad; no toque a rolagem é nativa. A "lentidão" se ajusta em `lerp` (menor = mais macio). Áreas com rolagem própria levam `data-lenis-prevent`.
 - Parallax: qualquer elemento com `data-parallax` recebe `--sp` (-1…1) conforme a posição na tela.
-- Na Home, em telas largas, uma leitura lateral (`ScrollHud.jsx`) mostra a porcentagem rolada e a seção atual.
 - Com "reduzir movimento" ativo no sistema (ou sem JavaScript), nada disso roda e o conteúdo aparece direto.
 
 ## Imagens
