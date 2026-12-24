@@ -1,72 +1,74 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
 import { site } from "../data/site.js";
 import { socials } from "../data/socials.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 import Rich from "./Rich.jsx";
 import SocialIcon from "./SocialIcon.jsx";
-import DropTags from "./DropTags.jsx";
 
-const channels = socials.filter((s) => !s.placeholder && s.name !== "Email");
+const channels = socials.filter((s) => !s.placeholder);
 
-// Fechamento da experiência: título grande com muito espaço negativo, o e-mail em destaque (abre o app de e-mail,
-// com botão de copiar) e os canais reais em linhas. page → versão da página /contact (título como h1).
-export default function ContactSection({ page = false }) {
+// Contato: título em duas linhas (a segunda em laranja), os canais reais em linhas e, ao lado, um card de conversa
+// que monta um e-mail com a mensagem digitada (abre o app de e-mail; nada é enviado pelo site).
+export default function ContactSection() {
   const { t, L } = useLang();
   const { email } = site.contact;
+  const [msg, setMsg] = useState("");
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
-  const Tag = page ? "h1" : "h2";
 
   const copy = async () => {
     try { await navigator.clipboard.writeText(email); } catch {
-      const ta = document.createElement("textarea");
-      ta.value = email; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch { /* ignore */ }
-      ta.remove();
+      const ta = document.createElement("textarea"); ta.value = email; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
     }
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 2000);
+    setCopied(true); clearTimeout(timer.current); timer.current = setTimeout(() => setCopied(false), 2200);
+  };
+  const send = (e) => {
+    e.preventDefault();
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(L(site.contact.subject))}&body=${encodeURIComponent(msg)}`;
   };
 
   return (
-    <section className={`contact${page ? " contact--page" : ""}`} id="contact" aria-labelledby="contact-title">
-      <div className="container">
-        <Reveal className="contact__head">
-          <p className="badge"><span className="badge__dot" aria-hidden="true" />{t("nav.contact")}</p>
-          <Tag id="contact-title" className="contact__title"><Rich text={L(site.contact.cta)} /></Tag>
-          <p className="contact__text">{L(site.contact.text)}</p>
-        </Reveal>
-
-        <Reveal className="contact__mail" delay={100}>
-          <a href={`mailto:${email}?subject=${encodeURIComponent(L(site.contact.subject))}`} className="contact__email">{email}<ArrowUpRight size={18} aria-hidden="true" /></a>
-          <button type="button" className={`btn btn--primary btn--sm${copied ? " is-done" : ""}`} onClick={copy}>
-            {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-            {copied ? t("contact.copied") : t("contact.copy")}
-          </button>
-          <p className="sr-only" role="status" aria-live="polite">{copied ? t("contact.copied") : ""}</p>
-        </Reveal>
-
-        <Reveal className="channels-wrap" delay={160}>
-          <p className="channels__title">{t("contact.channels")}</p>
+    <section className="section contact" id="contact" aria-labelledby="contact-title" data-snake>
+      <div className="container contact__grid">
+        <Reveal className="contact__copy">
+          <p className="kicker">{t("contact.kicker")}</p>
+          <h2 id="contact-title" className="title title--xl"><Rich text={t("contact.title")} /></h2>
+          <p className="split__sub">{L(site.contact.text)}</p>
           <ul className="channels">
             {channels.map((s) => (
               <li key={s.name}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">
-                  <SocialIcon name={s.icon} size={15} />
-                  <span>{s.name}</span>
-                  <ArrowUpRight className="channels__arrow" size={14} aria-hidden="true" />
-                  <span className="sr-only"> {t("links.external")}</span>
+                <a href={s.url} {...(s.icon === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                  <span className="channels__icon"><SocialIcon name={s.icon} size={15} /></span>
+                  <span className="channels__name">{s.name}</span>
+                  <span className="channels__user">{s.username}</span>
+                  <ArrowUpRight className="channels__arrow" size={15} aria-hidden="true" />
+                  {s.icon !== "email" && <span className="sr-only"> {t("links.external")}</span>}
                 </a>
               </li>
             ))}
           </ul>
         </Reveal>
 
-        <DropTags />
+        <Reveal className="chat" delay={120}>
+          <div className="chat__head">
+            <img src={site.portrait.src} alt="" width="40" height="40" loading="lazy" decoding="async" />
+            <div><p className="chat__name">{site.name}</p><p className="chat__mail">{email}</p></div>
+            <button type="button" className="round" onClick={copy} aria-label={copied ? t("contact.copied") : t("contact.copy")}>
+              {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+            </button>
+          </div>
+          <div className="chat__body">
+            <p className="chat__bubble">{t("contact.bubble")}</p>
+          </div>
+          <form className="chat__form" onSubmit={send}>
+            <label htmlFor="chat-msg" className="sr-only">{t("contact.msgLabel")}</label>
+            <textarea id="chat-msg" rows={3} placeholder={t("contact.msgLabel")} value={msg} onChange={(e) => setMsg(e.target.value)} />
+            <button type="submit" className="btn btn--accent"><Send size={15} aria-hidden="true" /> {t("contact.send")}</button>
+          </form>
+          <p className="sr-only" role="status" aria-live="polite">{copied ? t("contact.copied") : ""}</p>
+        </Reveal>
       </div>
     </section>
   );

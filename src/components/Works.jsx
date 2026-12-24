@@ -1,124 +1,60 @@
-import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
-import { scrollToTarget } from "../lib/smoothScroll.js";
-import ProjectCard from "./ProjectCard.jsx";
-import SectionHead from "./SectionHead.jsx";
-import Rich from "./Rich.jsx";
+import { useScrollSteps } from "../hooks/useScrollSteps.js";
+import Steps from "./Steps.jsx";
+import SocialIcon from "./SocialIcon.jsx";
 
-const pad = (n) => String(n).padStart(2, "0");
-
-// Liga a rolagem horizontal fixa só em telas largas e sem "reduzir movimento".
-function usePinned() {
-  const q = "(min-width: 901px) and (prefers-reduced-motion: no-preference)";
-  const [on, setOn] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(q);
-    const f = () => setOn(mq.matches);
-    mq.addEventListener("change", f);
-    return () => mq.removeEventListener("change", f);
-  }, []);
-  return on;
-}
-
-// Projetos. Em telas largas: a seção trava na tela e os projetos passam na horizontal conforme a rolagem,
-// com abas (clicáveis) que se preenchem, contador e barra de progresso. No celular ou com "reduzir movimento":
-// lista vertical comum.
+// "Meus projetos": lista à esquerda e um preview grande à direita. Em telas largas a seção fica fixa e a rolagem
+// passa de um projeto para o outro; no celular, a lista funciona como abas.
 export default function Works({ items, titleId }) {
-  const { t } = useLang();
-  const pinned = usePinned() && items.length > 1;
+  const { t, L } = useLang();
   const n = items.length;
-  const root = useRef(null);
-  const track = useRef(null);
-  const [active, setActive] = useState(0);
-  const fills = useRef([]);
-  const slides = useRef([]);
-  const bar = useRef(null);
-
-  useEffect(() => {
-    if (!pinned) return;
-    const el = root.current;
-    let raf = 0, last = -1;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const span = Math.max(1, r.height - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -r.top / span));
-      if (Math.abs(p - last) < 0.0005) return;
-      last = p;
-      const x = p * (n - 1);
-      track.current.style.transform = `translate3d(${(-x * 100) / n}%, 0, 0)`;
-      slides.current.forEach((s, i) => {
-        if (!s) return;
-        const d = Math.min(1, Math.abs(x - i));
-        s.style.opacity = String(1 - d * 0.65);
-        s.style.setProperty("--dx", (x - i).toFixed(3));
-      });
-      fills.current.forEach((f, i) => { if (f) f.style.transform = `scaleX(${Math.min(1, Math.max(0, x - i + 1)).toFixed(3)})`; });
-      if (bar.current) bar.current.style.transform = `scaleX(${p.toFixed(4)})`;
-      setActive(Math.round(x));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
-  }, [pinned, n]);
-
-  const goTo = (i) => {
-    const el = root.current;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const span = el.offsetHeight - window.innerHeight;
-    scrollToTarget(top + (span * i) / (n - 1) + 2);
-  };
-
-  if (!pinned) {
-    return (
-      <div className="container">
-        <SectionHead id={titleId} label={t("home.worksLabel")} title={t("home.worksTitle")} sub={t("home.worksSub")} />
-        <div className="works">
-          {items.map((p, i) => <ProjectCard key={p.id} project={p} index={i} total={n} variant="feature" />)}
-        </div>
-      </div>
-    );
-  }
+  const steps = useScrollSteps(n);
+  const p = items[steps.active];
+  const ext = { target: "_blank", rel: "noopener noreferrer" };
 
   return (
-    <div className="hs" ref={root} style={{ "--n": n }}>
-      <div className="hs__sticky">
-        <div className="container hs__head">
-          <div>
-            <p className="badge"><span className="badge__dot" aria-hidden="true" />{t("home.worksLabel")}</p>
-            <h2 id={titleId} className="h2 hs__title"><Rich text={t("home.worksTitle")} /></h2>
-          </div>
-          <div className="hs__tabs" role="group" aria-label={t("home.worksLabel")}>
-            {items.map((p, i) => (
-              <button key={p.id} type="button" className={`hs__tab${active === i ? " is-active" : ""}`} aria-current={active === i ? "true" : undefined} onClick={() => goTo(i)}>
-                <span className="hs__tab-line"><i ref={(e) => (fills.current[i] = e)} /></span>
-                <span className="hs__tab-i">{pad(i + 1)}</span>
-                <span className="hs__tab-name">{p.title}</span>
-              </button>
+    <Steps steps={steps} n={n} className="works">
+      <div className="container split">
+        <div className="split__side">
+          <h2 id={titleId} className="title">{t("works.title")}</h2>
+          <p className="split__sub">{t("works.sub")}</p>
+          <ul className="picker">
+            {items.map((it, i) => (
+              <li key={it.id}>
+                <button type="button" className="picker__item" aria-pressed={steps.active === i} onClick={() => steps.goTo(i)}>
+                  <span className="picker__name">{it.title}</span>
+                  <span className="picker__meta">{L(it.category)} · {it.technologies.slice(0, 2).join(" + ")}</span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        <div className="hs__viewport">
-          <div className="hs__track" ref={track} style={{ width: `${n * 100}%` }}>
-            {items.map((p, i) => (
-              <div className="hs__slide" key={p.id} ref={(e) => (slides.current[i] = e)} style={{ width: `${100 / n}%` }} onFocus={() => active !== i && goTo(i)}>
-                <div className="container">
-                  <ProjectCard project={p} index={i} total={n} variant="feature" />
-                </div>
+        <div className="split__main">
+          <div className="shot">
+            {items.map((it, i) => (
+              <div key={it.id} className={`shot__img${i === steps.active ? " is-on" : ""}${it.imageInvert ? " is-inverted" : ""}`} aria-hidden={i !== steps.active}>
+                {it.image ? <img src={it.image} alt={i === steps.active ? `${t("works.preview")} ${it.title}` : ""} loading="lazy" decoding="async" /> : <span>{it.title}</span>}
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="container hs__foot" aria-hidden="true">
-          <span className="hs__count">{pad(active + 1)} / {pad(n)}</span>
-          <span className="hs__progress"><i ref={bar} /></span>
-          <span className="hs__hint">{t("home.worksHint")} →</span>
+          <div className="shot__foot" aria-live="polite">
+            <div>
+              <h3 className="shot__title">{p.title}</h3>
+              <p className="shot__desc">{L(p.description)}</p>
+            </div>
+            <div className="shot__actions">
+              <button type="button" className="round" onClick={() => steps.goTo(steps.active - 1)} aria-label={t("works.prev")}><ArrowLeft size={16} aria-hidden="true" /></button>
+              <button type="button" className="round" onClick={() => steps.goTo(steps.active + 1)} aria-label={t("works.next")}><ArrowRight size={16} aria-hidden="true" /></button>
+              {p.link
+                ? <a className="btn btn--dark btn--sm" href={p.link} {...ext}>{t("works.view")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>
+                : <span className="soon">{t("card.inProgress")}</span>}
+              {p.github && <a className="round" href={p.github} {...ext} aria-label={`GitHub — ${p.title} ${t("links.external")}`}><SocialIcon name="github" size={15} /></a>}
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </Steps>
   );
 }

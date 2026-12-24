@@ -9,6 +9,7 @@ import SectionLink from "./SectionLink.jsx";
 const links = [
   { id: "about", key: "nav.about" },
   { id: "works", key: "nav.projects" },
+  { id: "systems", key: "nav.services" },
   { id: "stack", key: "nav.stack" },
   { id: "contact", key: "nav.contact" },
 ];
@@ -70,8 +71,7 @@ export default function Navbar() {
     <header className={`nav${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="nav__wrap container"><div className="nav__bar">
         <SectionLink className="nav__brand" onNavigate={() => setOpen(false)}>
-          <img className="nav__avatar" src={site.portrait.src} alt="" width="28" height="28" decoding="async" />
-          <span className="nav__handle">{site.name}</span>
+          {site.name}<span className="dot" aria-hidden="true">.</span>
         </SectionLink>
         <nav className="nav__links" aria-label={t("a11y.mainNav")}>
           {links.map((l) => item(l, t(l.key)))}
@@ -79,7 +79,7 @@ export default function Navbar() {
         <div className="nav__tools">
           <LangSwitch />
           {site.cv && (
-            <a className="btn btn--primary btn--sm nav__cv" href={site.cv} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--accent btn--sm nav__cv" href={site.cv} target="_blank" rel="noopener noreferrer">
               {t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span>
             </a>
           )}
@@ -93,7 +93,7 @@ export default function Navbar() {
         {links.map((l, i) => item(l, <><span className="nav__i">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}<ArrowUpRight size={16} aria-hidden="true" /></>))}
         <div className="nav__sheet-lang">
           <LangSwitch />
-          {site.cv && <a className="btn btn--ghost btn--sm" href={site.cv} target="_blank" rel="noopener noreferrer">{t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
+          {site.cv && <a className="btn btn--accent btn--sm" href={site.cv} target="_blank" rel="noopener noreferrer">{t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
         </div>
       </nav>
     </header>

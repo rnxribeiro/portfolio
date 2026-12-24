@@ -34,26 +34,23 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Os endereços das antigas páginas (`/about`, `/experience`, `/projects`, `/github`, `/contact`) redirecionam para a seção equivalente: redirect permanente no `vercel.json` e, no próprio app, rotas com `<Navigate>`.
 
 ## Visual
-- Direção: minimalista e noturna — preto profundo, marfim, latão envelhecido e luz controlada (feixes de luz quentes, sem símbolos). Só tema escuro.
-- Paleta (tokens no começo de `src/styles/index.css`): fundo `#070707`, texto `#EFEAE1` / `#A9A59D`, linhas brancas translúcidas e latão `#C9AA72` (selos, destaques, luzes).
-- Fontes: **Outfit** no texto e títulos, **Instrument Serif** (itálico) nos destaques dos títulos, **IBM Plex Mono** em índices e metadados.
-- Superfícies: painéis bem arredondados com brilho quente no topo; botões e selos em pílula.
+- Direção: clara e minimalista — fundo off-white com grade fina, sans pesada e compacta, preto nas ações e laranja queimado de assinatura.
+- Paleta (tokens no começo de `src/styles/index.css`): fundo `#F3F2EF`, cards `#FFFFFF`, texto `#131313` / `#55534F`, laranja `#C93D0A` (textos e botões) e `#EC5A1C` (linha e detalhes).
+- Fontes: **Outfit** em tudo e **IBM Plex Mono** nos rótulos pequenos.
+- Linha laranja (`SnakeLine.jsx`): serpenteia pela página, desce pelas laterais e atravessa entre as seções (marcadas com `data-snake`), sendo desenhada conforme a rolagem.
 - Home, em ordem:
-  1. Hero (`Hero.jsx`): selo, nome com a foto num chip entre nome e sobrenome, frase curta, botões e um "palco" iluminado com o retrato pontilhado e as ferramentas saindo da cabeça (arrastáveis; clique leva à Stack). Uma etiqueta no topo do palco mostra o que estou fazendo agora (`site.hero.now`).
-  2. Faixa de tecnologias (`Marquee.jsx`) e barra de números (`Facts.jsx`), com dados reais: projetos, ferramentas, ano de conclusão (`site.graduation`) e hora em São Paulo.
-  3. Sobre: retrato, texto e trajetória em linhas.
-  4. Trabalhos selecionados (`Works.jsx` + `ProjectCard.jsx`): rolagem horizontal fixa em telas largas; lista nas demais.
-  5. O que eu faço (`Services.jsx`): sanfona com `site.services`.
-  6. Arsenal técnico (`Arsenal.jsx`, dados em `stack.js`) e atividade pública no GitHub.
-  7. Contato (`ContactSection.jsx`) com etiquetas com física (`DropTags.jsx`), e o rodapé em painel com a cidade à noite e feixes de luz (`Footer.jsx` + `Skyline.jsx`).
-- Cabeçalhos de seção: `SectionHead.jsx` (selo em pílula, título e subtítulo; centralizado ou à esquerda).
-- Textos do hero em `site.hero` (`label`, `sub`, `now`).
+  1. Hero (`Hero.jsx`): nome grande, função (`site.hero.roleLine`, com o "&" em laranja) e dois botões.
+  2. Minha trajetória (`#about`): foto em duotom laranja, texto, onde estudo e trabalho (`experience.js`) e currículo.
+  3. Meus projetos (`Works.jsx`) e O que eu faço (`Services.jsx`): seções em etapas (`useScrollSteps.js` + `Steps.jsx`); em telas largas ficam fixas e a rolagem troca o item, no celular viram abas.
+  4. Ferramentas que uso (`Tools.jsx`, dados em `stack.js`): ícones por grupo e um card com a ferramenta escolhida e os projetos em que ela aparece; abaixo, a atividade no GitHub.
+  5. Contato (`ContactSection.jsx`): canais reais e um card de conversa que abre um e-mail com a mensagem digitada.
+  6. Rodapé (`Footer.jsx`) com o nome gigante.
 
 ### Títulos com marcações
 Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `src/data/` e `src/i18n/ui.js`:
-- `[texto]` → palavra em serifa itálica com um pequeno chip ✦ antes
-- `*texto*` → palavra em dourado
-- `~texto~` → tom cinza (segunda metade de um título em dois tons)
+- `[texto]` → palavra em laranja
+- `*texto*` → palavra em laranja
+- `~texto~` → trecho em laranja (segunda linha de títulos)
 - `\n` → quebra de linha
 
 ## Contato
