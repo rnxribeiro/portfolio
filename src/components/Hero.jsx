@@ -1,48 +1,64 @@
-import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Rich from "./Rich.jsx";
-import CoreVisual from "./CoreVisual.jsx";
 import SectionLink from "./SectionLink.jsx";
+import { toolIcon } from "./ToolIcon.jsx";
+import stipple from "../assets/images/renan-stipple.webp";
 
-// Relógio de São Paulo (dado real, atualizado a cada segundo) para o painel técnico do hero.
-function useSaoPauloTime() {
-  const fmt = () => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
-  const [now, setNow] = useState(fmt);
-  useEffect(() => { const id = setInterval(() => setNow(fmt()), 1000); return () => clearInterval(id); }, []);
-  return now;
-}
+// Posições dos ícones (em % da área da arte) e inclinação. "back" = atrás da cabeça, saindo do buraco.
+// O buraco fica em (50%, 30.7%) — é de lá que os ícones sobem na entrada.
+const HOLE = { x: 50, y: 30.7 };
+const RATIO = 672 / 760; // altura / largura da área da arte
+const techs = [
+  { name: "React", x: 13, y: 38.8, r: -10 },
+  { name: "TypeScript", x: 23, y: 17.8, r: 8 },
+  { name: "JavaScript", x: 36, y: 6.1, r: -6 },
+  { name: "Supabase", x: 42, y: 26, r: -4, back: true },
+  { name: "Next.js", x: 51, y: 4.9, r: 4 },
+  { name: "Vite", x: 59, y: 24.8, r: 9, back: true },
+  { name: "Node.js", x: 65, y: 8.4, r: -8 },
+  { name: "PostgreSQL", x: 77, y: 18.9, r: 10 },
+  { name: "Tailwind CSS", x: 88, y: 37.6, r: -7 },
+];
 
-// Hero: composição assimétrica. À esquerda, identificador, título, texto e ações; à direita, o núcleo geométrico
-// dentro de um quadro técnico (marcas de canto, eixos e coordenadas). Embaixo, uma régua com dados reais.
+// Hero centralizado: rótulo, título, texto e ações; embaixo, o retrato pontilhado com a "cabeça aberta"
+// e as ferramentas que eu uso flutuando para fora dela. A arte é decorativa (as techs estão listadas na faixa logo abaixo).
 export default function Hero() {
   const { t, L } = useLang();
   const h = site.hero;
-  const time = useSaoPauloTime();
   const d = (ms) => ({ "--d": `${ms}ms` });
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero__grid-bg" aria-hidden="true" />
-      <div className="container hero__inner">
-        <div className="hero__copy">
-          <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{site.name} · {h.label}</p>
-          <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
-          <p className="hero__sub intro" style={d(260)}>{L(h.sub)}</p>
-          <div className="hero__cta intro" style={d(360)}>
-            <SectionLink className="btn btn--primary" id="works">{t("hero.explore")} <ArrowDownRight size={16} aria-hidden="true" /></SectionLink>
-            <SectionLink className="btn btn--line" id="about">{t("hero.aboutMe")} <ArrowRight size={16} aria-hidden="true" /></SectionLink>
-          </div>
+    <section className="hero hero--center" aria-labelledby="hero-title">
+      <div className="container hero__copy">
+        <p className="mono-label intro" style={d(80)}><span className="mono-label__dot" aria-hidden="true" />{site.name} · {h.label}</p>
+        <h1 id="hero-title" className="hero__title intro" style={d(160)}><Rich text={L(h.headline)} /></h1>
+        <p className="hero__sub intro" style={d(260)}>{L(h.sub)}</p>
+        <div className="hero__cta intro" style={d(360)}>
+          <SectionLink className="btn btn--primary" id="works">{t("hero.explore")} <ArrowDownRight size={16} aria-hidden="true" /></SectionLink>
+          <SectionLink className="btn btn--line" id="about">{t("hero.aboutMe")} <ArrowRight size={16} aria-hidden="true" /></SectionLink>
         </div>
+      </div>
 
-        <div className="core chrome intro" style={d(220)} aria-hidden="true">
-          <CoreVisual />
-          <div className="core__caption">
-            <span className="core__name">RNX Core</span>
-            <span className="core__meta">São Paulo · <time>{time}</time> UTC−3</span>
-          </div>
-        </div>
+      <div className="head-art" aria-hidden="true">
+        <img className="head-art__img" src={stipple} alt="" width="540" height="645" decoding="async" fetchpriority="high" />
+        {techs.map((tc, i) => {
+          const icon = toolIcon(tc.name);
+          if (!icon) return null;
+          const style = {
+            left: `${tc.x}%`, top: `${tc.y}%`, "--r": `${tc.r}deg`, "--c": `#${icon.hex}`,
+            "--dx": `${(HOLE.x - tc.x).toFixed(1)}cqw`, "--dy": `${((HOLE.y - tc.y) * RATIO).toFixed(1)}cqw`,
+            "--d": `${520 + i * 70}ms`, "--f": `${(i % 3) * -1.3}s`,
+          };
+          return (
+            <span key={tc.name} className={`tech${tc.back ? " tech--back" : ""}`} style={style}>
+              <span className="tech__tile">
+                <svg viewBox="0 0 24 24" focusable="false"><path d={icon.path} /></svg>
+              </span>
+            </span>
+          );
+        })}
       </div>
     </section>
   );

@@ -10,6 +10,7 @@ const icons = {
   Git: siGit, GitHub: siGithub, Supabase: siSupabase,
 };
 
+export const toolIcon = (name) => icons[name];
 export const hasToolIcon = (name) => Boolean(icons[name]);
 
 export default function ToolIcon({ name, size = 20 }) {
