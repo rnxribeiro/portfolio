@@ -28,12 +28,13 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Para adicionar um terceiro idioma: inclua o código em `LANGS` (`LanguageContext.jsx`), um bloco em `ui.js` e a opção em `LangSwitch.jsx`.
 
 ## Uma página só
-- O site é uma página única: Hero, Sobre (`#about`), Projetos (`#works`), O que eu faço (`#systems`), Stack (`#stack`) e Contato (`#contact`).
+- O site é uma página única: Hero, Sobre (`#about`), Projetos (`#works`), Stack (`#stack`), Trajetória (`#journey`), GitHub (`#github`) e Contato (`#contact`).
 - Links para seções usam `SectionLink.jsx`: na Home levam à seção (no computador, trocando de tela) e atualizam o `#`; fora dela (página 404) navegam para `/#seção`.
 - O link ativo da navbar segue a seção que está na tela.
 - Os endereços das antigas páginas (`/about`, `/experience`, `/projects`, `/github`, `/contact`) redirecionam para a seção equivalente: redirect permanente no `vercel.json` e, no próprio app, rotas com `<Navigate>`.
 
 ## Visual
+- Temas claro e escuro (botão na navbar, `ThemeToggle.jsx`; salvo no navegador, e na primeira visita segue o sistema).
 - Direção: clara e minimalista — fundo off-white com grade fina, sans pesada e compacta, preto nas ações e vermelho de assinatura.
 - Paleta (tokens no começo de `src/styles/index.css`): fundo `#F3F2EF`, cards `#FFFFFF`, texto `#131313` / `#55534F`, vermelho `#C8102E` (textos e botões) e `#E3262F` (linha e detalhes).
 - Fontes: **Outfit** em tudo e **IBM Plex Mono** nos rótulos pequenos.
@@ -41,17 +42,19 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Linha vermelha (`Line.jsx`): cada tela tem o seu traçado, desenhado quando ela entra.
 - Home, em ordem:
   1. Hero (`Hero.jsx`): nome grande, função (`site.hero.roleLine`, com o "&" em vermelho) e dois botões.
-  2. Minha trajetória (`#about`): foto, texto, onde estudo e trabalho (`experience.js`) e currículo.
-  3. Meus projetos (`Works.jsx`) e O que eu faço (`Services.jsx`): seções em etapas (`useSteps.js`); no modo telas a rolagem passa item a item antes da próxima seção; a lista também funciona como abas.
-  4. Ferramentas que uso (`Tools.jsx`, dados em `stack.js`): ícones por grupo e um card com a ferramenta escolhida e os projetos em que ela aparece; abaixo, a atividade no GitHub.
-  5. Contato (`ContactSection.jsx`): canais reais e um card de conversa que abre um e-mail com a mensagem digitada.
-  6. Rodapé (`Footer.jsx`) com o nome gigante.
+  2. Sobre (`#about`): foto, texto digitado e currículo.
+  3. Meus projetos (`Works.jsx`): seção em etapas (`useSteps.js`); no modo telas a rolagem passa projeto a projeto antes da próxima seção; a lista também funciona como abas.
+  4. Ferramentas que uso (`Tools.jsx`, dados em `stack.js`): ícones por grupo e um card com a ferramenta escolhida e os projetos em que ela aparece.
+  5. Trajetória (`#journey`): linha do tempo com onde estudo e trabalho (`experience.js`).
+  6. Atividade no GitHub (`#github`).
+  7. Contato (`ContactSection.jsx`): canais reais e um card de conversa que abre um e-mail com a mensagem digitada.
+  8. Rodapé (`Footer.jsx`) com o nome gigante.
 
 ### Títulos com marcações
 Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `src/data/` e `src/i18n/ui.js`:
-- `[texto]` → palavra em laranja
-- `*texto*` → palavra em laranja
-- `~texto~` → trecho em laranja (segunda linha de títulos)
+- `[texto]` → palavra em vermelho
+- `*texto*` → palavra em vermelho
+- `~texto~` → trecho em vermelho (segunda linha de títulos)
 - `\n` → quebra de linha
 
 ## Contato

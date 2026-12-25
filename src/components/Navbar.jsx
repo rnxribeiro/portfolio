@@ -4,17 +4,19 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import LangSwitch from "./LangSwitch.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import SectionLink from "./SectionLink.jsx";
 
 const links = [
   { id: "about", key: "nav.about" },
   { id: "works", key: "nav.projects" },
-  { id: "systems", key: "nav.services" },
   { id: "stack", key: "nav.stack" },
+  { id: "journey", key: "nav.experience" },
+  { id: "github", key: "nav.github" },
   { id: "contact", key: "nav.contact" },
 ];
 
-// Navbar: assinatura RNX, quatro links para as seções da página (site de uma página só), idioma e currículo.
+// Navbar: nome, links para as seções da página (site de uma página só), idioma, tema e currículo.
 // O link ativo segue a seção que está na tela (scroll spy). Transparente no topo; ao rolar ganha fundo escuro com blur
 // discreto. Uma linha fina na base mostra o progresso de leitura da página. No celular, os links abrem num painel.
 export default function Navbar() {
@@ -54,7 +56,7 @@ export default function Navbar() {
     const onDeck = (e) => {
       const { index, n, id } = e.detail;
       setScrolled(false);
-      setActive(id === "github" ? "stack" : links.some((l) => l.id === id) ? id : "");
+      setActive(links.some((l) => l.id === id) ? id : "");
       if (bar.current) bar.current.style.transform = `scaleX(${(index / Math.max(1, n - 1)).toFixed(4)})`;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -86,6 +88,7 @@ export default function Navbar() {
         </nav>
         <div className="nav__tools">
           <LangSwitch />
+          <ThemeToggle />
           {site.cv && (
             <a className="btn btn--accent btn--sm nav__cv" href={site.cv} target="_blank" rel="noopener noreferrer">
               {t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span>

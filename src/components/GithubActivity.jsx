@@ -53,8 +53,8 @@ export default function GithubActivity({ showRepos = true, showGrid = true, week
   return (
     <div>
       <dl className="stats">
-        {stats.map((s) => (
-          <div className="stat" key={s.label}>
+        {stats.map((s, i) => (
+          <div className="stat st" key={s.label} style={{ "--i": i, "--d0": "350ms" }}>
             <dt className="label">{s.label}</dt>
             <dd className="stat__value"><CountUp value={s.value} /></dd>
           </div>

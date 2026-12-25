@@ -8,7 +8,7 @@
     },
     {
       "source": "/experience",
-      "destination": "/#about",
+      "destination": "/#journey",
       "permanent": true
     },
     {
@@ -18,7 +18,7 @@
     },
     {
       "source": "/github",
-      "destination": "/#stack",
+      "destination": "/#github",
       "permanent": true
     },
     {

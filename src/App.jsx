@@ -4,13 +4,14 @@ import Footer from "./components/Footer.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Splash from "./components/Splash.jsx";
 import Deck from "./components/Deck.jsx";
+import Tilt from "./components/Tilt.jsx";
 import Home from "./pages/Home.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { useLang } from "./i18n/LanguageContext.jsx";
 
 const legacy = [
-  ["/about", "/#about"], ["/experience", "/#about"], ["/projects", "/#works"],
-  ["/github", "/#stack"], ["/contact", "/#contact"],
+  ["/about", "/#about"], ["/experience", "/#journey"], ["/projects", "/#works"],
+  ["/github", "/#github"], ["/contact", "/#contact"],
 ];
 
 export default function App() {
@@ -40,6 +41,7 @@ export default function App() {
         <Footer />
       </div>
       <Deck />
+      <Tilt />
     </>
   );
 }

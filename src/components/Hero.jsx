@@ -3,7 +3,6 @@ import { ArrowDown } from "lucide-react";
 import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import SectionLink from "./SectionLink.jsx";
-import Rich from "./Rich.jsx";
 import Line from "./Line.jsx";
 
 const reduced = () => typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,7 +31,14 @@ export default function Hero() {
         <span className="guide guide--v" aria-hidden="true" />
         <span className="guide guide--h" aria-hidden="true" />
         <span className="guide guide--h2" aria-hidden="true" />
-        <h1 id="hero-title" className="hero__title"><Rich text={`${site.name}`} words /><span className="dot" aria-hidden="true">.</span></h1>
+        <h1 id="hero-title" className="hero__title">
+          <span className="sr-only">{site.name}</span>
+          <span aria-hidden="true">{site.name.split(" ").map((word, wi, all) => {
+            const start = all.slice(0, wi).join("").length;
+            return <span key={wi}>{wi > 0 && " "}<span className="hero__word">{[...word].map((ch, ci) => <span key={ci} className="w" style={{ "--w": start + ci }}>{ch}</span>)}</span></span>;
+          })}</span>
+          <span className="dot" aria-hidden="true">.</span>
+        </h1>
         <p className="hero__role">{a}{b !== undefined && <><span className="amp">&amp;</span>{b}</>}</p>
         <div className="hero__cta">
           <SectionLink className="btn btn--dark" id="works">{t("works.title")}</SectionLink>

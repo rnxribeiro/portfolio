@@ -62,6 +62,7 @@ function deckMode(slides) {
   const go = (k) => {
     if (k < 0 || k >= slides.length || k === index) return;
     const prev = slides[index];
+    root.dataset.dir = k > index ? "down" : "up"; // direção: as entradas e a saída seguem o sentido da rolagem
     index = k;
     const next = slides[index];
     lock = performance.now() + LOCK_MS;
@@ -165,6 +166,7 @@ function deckMode(slides) {
     window.removeEventListener("touchend", onTouchEnd);
     document.removeEventListener("focusin", onFocus);
     root.classList.remove("deck");
+    delete root.dataset.dir;
     slides.forEach((s) => s.classList.remove("is-active", "is-leaving"));
     const k = index;
     requestAnimationFrame(() => slides[k]?.scrollIntoView({ block: "start" }));

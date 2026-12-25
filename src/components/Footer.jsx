@@ -10,8 +10,9 @@ import { scrollToTarget } from "../lib/smoothScroll.js";
 const sections = [
   { id: "about", key: "nav.about" },
   { id: "works", key: "nav.projects" },
-  { id: "systems", key: "home.servicesLabel" },
   { id: "stack", key: "nav.stack" },
+  { id: "journey", key: "nav.experience" },
+  { id: "github", key: "nav.github" },
   { id: "contact", key: "nav.contact" },
 ];
 
@@ -25,15 +26,15 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <p className="footer__sign"><Rich text={t("footer.sign")} words /></p>
-          <nav className="footer__col a" style={{ "--d": "500ms" }} aria-label={t("footer.pages")}>
+          <nav className="footer__col" aria-label={t("footer.pages")}>
             <p className="kicker">{t("footer.menu")}</p>
-            <ul>{sections.map((p) => <li key={p.id}><SectionLink id={p.id}>{t(p.key)}</SectionLink></li>)}</ul>
+            <ul>{sections.map((p, i) => <li key={p.id} className="st" style={{ "--i": i, "--d0": "500ms" }}><SectionLink id={p.id}>{t(p.key)}</SectionLink></li>)}</ul>
           </nav>
-          <nav className="footer__col a" style={{ "--d": "600ms" }} aria-label={t("a11y.external")}>
+          <nav className="footer__col" aria-label={t("a11y.external")}>
             <p className="kicker">{t("footer.contact")}</p>
             <ul>
-              <li><a href={`mailto:${site.contact.email}`}>{t("common.email")}</a></li>
-              {links.map((s) => <li key={s.name}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}<span className="sr-only"> {t("links.external")}</span></a></li>)}
+              <li className="st" style={{ "--i": 0, "--d0": "600ms" }}><a href={`mailto:${site.contact.email}`}>{t("common.email")}</a></li>
+              {links.map((s, i) => <li key={s.name} className="st" style={{ "--i": i + 1, "--d0": "600ms" }}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}<span className="sr-only"> {t("links.external")}</span></a></li>)}
             </ul>
           </nav>
         </div>

@@ -24,3 +24,12 @@ export default function ToolIcon({ name, size = 20 }) {
     </svg>
   );
 }
+
+// Cor da marca para o ícone; marcas pretas/quase pretas (Next.js, GitHub, Vercel…) usam a cor do texto,
+// para aparecer nos dois temas.
+export const toolColor = (name) => {
+  const hex = icons[name]?.hex;
+  if (!hex) return undefined;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 60 ? "var(--text)" : `#${hex}`;
+};
