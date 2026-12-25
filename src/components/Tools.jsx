@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { stack } from "../data/stack.js";
 import { projects } from "../data/projects.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
-import ToolIcon, { toolIcon } from "./ToolIcon.jsx";
+import ToolIcon, { toolColor } from "./ToolIcon.jsx";
 import Rich from "./Rich.jsx";
 import { useSlideIn } from "../hooks/useSlideIn.js";
 
-const color = (name) => (toolIcon(name) ? `#${toolIcon(name).hex}` : undefined);
+const color = toolColor;
 // projetos do portfólio que usam a ferramenta ("Tailwind" e "Tailwind CSS" contam como a mesma)
 const usedIn = (name) => projects.filter((p) => p.technologies.some((x) => x === name || `${x} CSS` === name)).map((p) => p.title);
 
@@ -41,13 +41,13 @@ export default function Tools({ titleId }) {
         <p className="split__sub a" style={{ "--d": "200ms" }}>{t("tools.sub")}</p>
       </div>
       <div className="tools__body">
-        <div className="tools__rows a" style={{ "--d": "300ms" }}>
+        <div className="tools__rows">
           {stack.groups.map((g, gi) => (
-            <div className="tools__row" key={g.label["en-US"]}>
+            <div className="tools__row" key={g.label["en-US"]} style={{ "--r": gi }}>
               <p className="tools__label">{L(g.label)}</p>
               <ul>
-                {g.items.map((name) => (
-                  <li key={name}>
+                {g.items.map((name, k) => (
+                  <li key={name} className="pop" style={{ "--i": k }}>
                     <button type="button" className="tile" aria-pressed={sel.name === name} aria-label={name} style={{ color: color(name) }}
                       onClick={() => pick({ g: gi, name })} onFocus={() => pick({ g: gi, name })}
                       onPointerEnter={(e) => e.pointerType === "mouse" && pick({ g: gi, name })}>
@@ -59,7 +59,7 @@ export default function Tools({ titleId }) {
             </div>
           ))}
         </div>
-        <div className="tools__card a a--zoom" style={{ "--d": "450ms" }}>
+        <div className="tools__card a a--zoom" style={{ "--d": "450ms" }} data-tilt>
           <div key={sel.name} className="tools__swap">
           <span className="tile tile--xl" style={{ color: color(sel.name) }}><ToolIcon name={sel.name} size={44} /></span>
           <span className="tag">{L(group.label)}</span>

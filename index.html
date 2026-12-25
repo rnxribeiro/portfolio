@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f2ef" />
+    <script>
+      // tema salvo (ou o do sistema na primeira visita), aplicado antes de desenhar a página para não piscar
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0e0e0f" : "#f3f2ef";
+        } catch (e) {}
+      })();
+    </script>
     <meta name="description" content="Portfólio de Renan Ribeiro, desenvolvedor de software. Projetos com React, TypeScript, Node.js e PostgreSQL, trajetória e contato." />
     <meta name="author" content="Renan Ribeiro" />
     <meta name="robots" content="index, follow" />

@@ -9,6 +9,7 @@ export const ui = {
     "nav.home": "Início", "nav.about": "Sobre", "nav.projects": "Projetos",     "nav.github": "GitHub", "nav.contact": "Contato",
 
     "a11y.skip": "Pular para o conteúdo", "a11y.brand": "RNX — página inicial", "a11y.mainNav": "Principal",
+    "theme.toDark": "Ativar tema escuro", "theme.toLight": "Ativar tema claro",
     "a11y.openMenu": "Abrir menu", "a11y.closeMenu": "Fechar menu", "a11y.mobileNav": "Menu mobile",
     "a11y.external": "Links externos", "a11y.toLight": "Mudar para o modo claro", "a11y.toDark": "Mudar para o modo escuro",
     "a11y.langGroup": "Idioma", "a11y.langPt": "Português (Brasil)", "a11y.langEn": "English (US)",
@@ -76,6 +77,7 @@ export const ui = {
     "nav.github": "GitHub", "nav.contact": "Contact",
 
     "a11y.skip": "Skip to content", "a11y.brand": "RNX — home page", "a11y.mainNav": "Main",
+    "theme.toDark": "Switch to dark theme", "theme.toLight": "Switch to light theme",
     "a11y.openMenu": "Open menu", "a11y.closeMenu": "Close menu", "a11y.mobileNav": "Mobile menu",
     "a11y.external": "External links", "a11y.toLight": "Switch to light mode", "a11y.toDark": "Switch to dark mode",
     "a11y.langGroup": "Language", "a11y.langPt": "Português (Brasil)", "a11y.langEn": "English (US)",
@@ -132,7 +134,7 @@ export const ui = {
     "home.systemsLabel": "Systems & architecture", "home.systemsTitle": "Thinking in systems, not just [screens].", "home.systemsSub": "The layers I work on, from interface to database — always thinking about how the pieces connect.",
     "home.aboutLabel": "About",
     "contact.online": "Find me online",
-    "nav.experience": "Experience",
+    "nav.experience": "Journey",
     "home.expLabel": "Experience", "home.expTitle": "Experience", "home.expSub": "Work, study and what I learned from each.", "home.expMore": "See full experience",
     "contact.dropHint": "Grab, drag and toss the tags", "contact.copy": "Copy email", "contact.copied": "Copied!", "contact.send": "Send an email",
     "splash.loading": "Loading", "links.external": "(opens in a new tab)", "links.avatarAlt": "Avatar of Renan Ribeiro",

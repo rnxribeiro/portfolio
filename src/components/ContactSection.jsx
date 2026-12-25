@@ -54,9 +54,9 @@ export default function ContactSection() {
           <p className="kicker a">{t("contact.kicker")}</p>
           <h2 id="contact-title" className="title title--xl"><Rich text={t("contact.title")} words /></h2>
           <p className="split__sub a" style={{ "--d": "650ms" }}>{L(site.contact.text)}</p>
-          <ul className="channels a" style={{ "--d": "800ms" }}>
-            {channels.map((s) => (
-              <li key={s.name}>
+          <ul className="channels">
+            {channels.map((s, i) => (
+              <li key={s.name} className="st" style={{ "--i": i, "--d0": "800ms" }}>
                 <a href={s.url} {...(s.icon === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
                   <span className="channels__icon"><SocialIcon name={s.icon} size={15} /></span>
                   <span className="channels__name">{s.name}</span>
