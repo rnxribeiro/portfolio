@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-// Linha laranja de cada seção. Os traçados são desenhados numa tela de referência de 1440×900 e esticados para o
+// Linha vermelha de cada seção. Os traçados são desenhados numa tela de referência de 1440×900 e esticados para o
 // tamanho real da seção (recalculados ao redimensionar). Ela se desenha quando a seção entra (classe is-in).
 const shapes = {
   hero: ["M -40 790 C 220 760 330 800 400 960"],

@@ -9,7 +9,7 @@ import Line from "./Line.jsx";
 const reduced = () => typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Hero com abertura: "Bem-vindo!" aparece saindo do desfoque, some do mesmo jeito e no lugar entra o nome,
-// palavra por palavra; depois a função, os botões e as linhas-guia. Ao fim, avisa a linha laranja (classe
+// palavra por palavra; depois a função, os botões e as linhas-guia. Ao fim, avisa a linha vermelha (classe
 // "intro-done" no <html>) para ser desenhada. Com "reduzir movimento", tudo aparece direto.
 export default function Hero() {
   const { t, L } = useLang();

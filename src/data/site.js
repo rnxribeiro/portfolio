@@ -33,7 +33,7 @@ export const site = {
     // Linha "Agora" (situação atual, real) mostrada no painel técnico do hero
     now: bi("Estagiando no SESI · cursando TI na UNIVESP", "Interning at SESI · studying IT at UNIVESP"),
     role: bi("Desenvolvedor de Software Jr.", "Jr. Software Developer"),
-    // Linha abaixo do nome no hero; o "&" aparece em laranja.
+    // Linha abaixo do nome no hero; o "&" aparece em vermelho.
     roleLine: bi("Desenvolvedor de Software & Estudante de TI", "Software Developer & IT Student"),
     tagline: bi(
       "Curto pegar uma ideia solta e transformar em algo que funciona de verdade.",
