@@ -29,7 +29,7 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 
 ## Uma página só
 - O site é uma página única: Hero, Sobre (`#about`), Projetos (`#works`), O que eu faço (`#systems`), Stack (`#stack`) e Contato (`#contact`).
-- Links para seções usam `SectionLink.jsx`: na Home rolam até a seção (com o scroll suave) e atualizam o `#`; fora dela (página 404) navegam para `/#seção`.
+- Links para seções usam `SectionLink.jsx`: na Home levam à seção (no computador, trocando de tela) e atualizam o `#`; fora dela (página 404) navegam para `/#seção`.
 - O link ativo da navbar segue a seção que está na tela.
 - Os endereços das antigas páginas (`/about`, `/experience`, `/projects`, `/github`, `/contact`) redirecionam para a seção equivalente: redirect permanente no `vercel.json` e, no próprio app, rotas com `<Navigate>`.
 
@@ -37,11 +37,12 @@ Procure por `TODO` nos arquivos de dados para ver o que ainda precisa do seu con
 - Direção: clara e minimalista — fundo off-white com grade fina, sans pesada e compacta, preto nas ações e laranja queimado de assinatura.
 - Paleta (tokens no começo de `src/styles/index.css`): fundo `#F3F2EF`, cards `#FFFFFF`, texto `#131313` / `#55534F`, laranja `#C93D0A` (textos e botões) e `#EC5A1C` (linha e detalhes).
 - Fontes: **Outfit** em tudo e **IBM Plex Mono** nos rótulos pequenos.
-- Linha laranja (`SnakeLine.jsx`): serpenteia pela página, desce pelas laterais e atravessa entre as seções (marcadas com `data-snake`), sendo desenhada conforme a rolagem.
+- Site em telas (`Deck.jsx`): no computador, cada seção `[data-slide]` ocupa a tela inteira e a rolagem (mouse, trackpad, teclado ou toque) troca de tela: a que sai cresce e desfoca, a que entra assenta saindo do desfoque. Nada é animado a cada frame de rolagem, por isso não trava. No celular, em janelas baixas ou com "reduzir movimento", vira uma página normal com rolagem.
+- Linha laranja (`Line.jsx`): cada tela tem o seu traçado, desenhado quando ela entra.
 - Home, em ordem:
   1. Hero (`Hero.jsx`): nome grande, função (`site.hero.roleLine`, com o "&" em laranja) e dois botões.
   2. Minha trajetória (`#about`): foto em duotom laranja, texto, onde estudo e trabalho (`experience.js`) e currículo.
-  3. Meus projetos (`Works.jsx`) e O que eu faço (`Services.jsx`): seções em etapas (`useScrollSteps.js` + `Steps.jsx`); em telas largas ficam fixas e a rolagem troca o item, no celular viram abas.
+  3. Meus projetos (`Works.jsx`) e O que eu faço (`Services.jsx`): seções em etapas (`useSteps.js`); no modo telas a rolagem passa item a item antes da próxima seção; a lista também funciona como abas.
   4. Ferramentas que uso (`Tools.jsx`, dados em `stack.js`): ícones por grupo e um card com a ferramenta escolhida e os projetos em que ela aparece; abaixo, a atividade no GitHub.
   5. Contato (`ContactSection.jsx`): canais reais e um card de conversa que abre um e-mail com a mensagem digitada.
   6. Rodapé (`Footer.jsx`) com o nome gigante.
@@ -64,8 +65,7 @@ Títulos aceitam marcações leves (componente `src/components/Rich.jsx`), em `s
 - O componente `src/components/Reveal.jsx` faz o conteúdo aparecer (sobe 18px com fade) quando entra na tela.
 - O topo de cada página entra em sequência com a classe `.intro` + `style={{ "--d": "200ms" }}`.
 - A duração e a curva ficam em `@keyframes rise` em `src/styles/index.css`.
-- Animações de scroll (`src/components/ScrollFx.jsx`): títulos sobem linha a linha, parallax leve no retrato e nos previews dos projetos.
-- Scroll suave com inércia (Lenis, `src/lib/smoothScroll.js`): só com mouse/trackpad; no toque a rolagem é nativa. A "lentidão" se ajusta em `lerp` (menor = mais macio). Áreas com rolagem própria levam `data-lenis-prevent`.
+- Animações de entrada (CSS em `index.css`, classe `is-in` da tela): títulos palavra por palavra, texto digitado na trajetória (`Typewriter.jsx`), troca de projeto com desfoque.
 - Parallax: qualquer elemento com `data-parallax` recebe `--sp` (-1…1) conforme a posição na tela.
 - Com "reduzir movimento" ativo no sistema (ou sem JavaScript), nada disso roda e o conteúdo aparece direto.
 

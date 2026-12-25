@@ -67,11 +67,7 @@ ol, ul { padding: 0; list-style: none; }
   -webkit-mask-image: radial-gradient(120% 60% at 50% 0%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
   mask-image: radial-gradient(120% 60% at 50% 0%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
 }
-.snake { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
-.snake path { fill: none; stroke: var(--accent-2); stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.25, 1, 0.5, 1); }
 main { flex: 1; }
-.route { animation: fade 0.45s var(--ease) both; }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 .container { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { position: relative; padding-block: clamp(5.5rem, 11vw, 9.375rem); }
@@ -147,7 +143,7 @@ main { flex: 1; }
 .lang-switch button:hover .flag, .lang-switch button[aria-pressed="true"] .flag { opacity: 1; }
 
 /* ─── hero ─── */
-.hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding-block: calc(var(--nav-h) + 1.5rem) 7.5rem; text-align: center; }
+.hero { min-height: 100svh; display: grid; place-items: center; padding-block: calc(var(--nav-h) + 1.5rem) 7.5rem; text-align: center; }
 .hero__in { display: flex; flex-direction: column; align-items: center; }
 .hero__title { font-size: clamp(3.2rem, 13vw, 9.2rem); letter-spacing: -0.06em; line-height: 0.95; }
 .hero__role { margin-top: 1.625rem; font-size: clamp(1.05rem, 1.9vw, 1.4rem); font-weight: 500; letter-spacing: -0.02em; color: var(--text); }
@@ -157,11 +153,7 @@ main { flex: 1; }
 .hero__scroll svg { animation: bob 2s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(0.25rem); } }
 
-/* ─── seções em etapas (projetos, serviços) ─── */
-.section--steps { padding-block: 0; }
-.steps[data-pinned="true"] { height: calc(var(--n) * 75svh + 25svh); }
-.steps__sticky { padding-block: clamp(5.5rem, 11vw, 9.375rem); }
-.steps[data-pinned="true"] .steps__sticky { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--nav-h) + 1.5rem) 2rem; }
+/* ─── projetos e serviços (lista + destaque) ─── */
 .split { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .split__sub { margin-top: 1rem; max-width: 40ch; color: var(--text-2); line-height: 1.65; }
 
@@ -178,8 +170,7 @@ main { flex: 1; }
 
 /* preview dos projetos */
 .shot { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; background: #111; box-shadow: 0 1.875rem 3.75rem -30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.08); }
-.shot__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
-.shot__img.is-on { opacity: 1; transform: none; }
+.shot__img { position: absolute; inset: 0; opacity: 0; z-index: 0; }
 .shot__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .shot__img.is-inverted img { filter: invert(1) hue-rotate(180deg); }
 .shot__img span { display: grid; place-items: center; height: 100%; color: #fff; font-size: 1.4rem; font-weight: 600; }
@@ -191,12 +182,11 @@ main { flex: 1; }
 .soon::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--accent-2); }
 
 /* serviços */
-.layer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2.5rem; min-height: 21.25rem; }
-.layer__title { margin-top: 0.75rem; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.layer { display: grid; min-height: 21.25rem; align-items: center; }
+.layer__item { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2.5rem; }
+.layer__title { margin-top: 0.75rem; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; transform-origin: 0 100%; }
 .layer__desc { margin-top: 1.125rem; max-width: 40ch; color: var(--text-2); font-size: 1.05rem; line-height: 1.7; }
 .layer__tiles { display: grid; grid-template-columns: repeat(2, auto); gap: 0.75rem; }
-.layer__tiles .tile { animation: pop 0.6s var(--spring) both; animation-delay: calc(var(--i) * 70ms); }
-@keyframes swap { from { opacity: 0; translate: 0 0.875rem; } to { opacity: 1; translate: 0 0; } }
 @keyframes pop { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
 
 /* ícones em "pastilha" branca */
@@ -237,7 +227,6 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: 0 
 .tools__name { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
 .tools__note { font-size: 0.875rem; color: var(--text-2); line-height: 1.6; }
 
-.activity { margin-top: clamp(4.5rem, 9vw, 7rem); }
 .activity__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
 .stat { display: flex; flex-direction: column; padding: 1.125rem 1.25rem; border-radius: 1rem; background: var(--card); border: 1px solid var(--line); }
@@ -280,7 +269,7 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: 0 
 .chat__name { font-weight: 600; letter-spacing: -0.01em; }
 .chat__mail { font-size: 0.7812rem; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; }
 .chat__body { padding: 1.375rem 1.125rem; min-height: 9.375rem; background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px); background-size: 1rem 1rem; }
-.chat__bubble { max-width: 85%; padding: 0.75rem 1rem; border-radius: 1.125rem 1.125rem 1.125rem 0.375rem; background: var(--bg); font-size: 0.9062rem; line-height: 1.55; animation: swap 0.6s var(--ease) both; }
+.chat__bubble { max-width: 85%; padding: 0.75rem 1rem; border-radius: 1.125rem 1.125rem 1.125rem 0.375rem; background: var(--bg); font-size: 0.9062rem; line-height: 1.55; animation: swap-in 0.6s var(--ease) both; }
 .chat__form { display: grid; gap: 0.625rem; padding: 0.875rem 1.125rem 1.125rem; border-top: 1px solid var(--line); }
 .chat__form textarea { width: 100%; resize: vertical; min-height: 5.25rem; padding: 0.75rem 0.875rem; border-radius: 0.875rem; border: 1px solid var(--line-2); background: var(--bg); line-height: 1.5; }
 .chat__form textarea::placeholder { color: var(--text-3); }
@@ -302,7 +291,7 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: 0 
 /* ─── splash ─── */
 .splash { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: var(--bg); transition: opacity 0.5s var(--ease), visibility 0.5s; }
 .splash.is-hiding { opacity: 0; visibility: hidden; }
-.splash__mark { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 600; letter-spacing: -0.05em; animation: swap 0.6s var(--ease) both; }
+.splash__mark { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 600; letter-spacing: -0.05em; animation: swap-in 0.6s var(--ease) both; }
 
 /* ─── 404 ─── */
 .not-found { min-height: 80vh; display: grid; align-items: center; text-align: center; }
@@ -310,40 +299,82 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: 0 
 .not-found__code { font-size: clamp(5rem, 18vw, 11rem); font-weight: 700; line-height: 1; letter-spacing: -0.07em; }
 .not-found__code span { color: var(--accent-2); }
 
-/* ─── entradas ─── */
-.intro { animation: rise 0.9s var(--ease) var(--d, 0ms) both; }
-@keyframes rise { from { opacity: 0; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
-html.is-loading .intro { animation-play-state: paused; }
+/* ─── telas (Deck.jsx) ───
+   No computador cada seção [data-slide] é uma tela fixa; só a ativa aparece. A que sai cresce, desfoca e some;
+   a que entra desenha a linha laranja e os elementos assentam saindo do desfoque. Tudo com transform/opacity e
+   animações curtas (nada roda a cada frame de rolagem), por isso não trava. */
+[data-slide] { position: relative; isolation: isolate; }
+html.deck, html.deck body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.deck { font-size: max(87.5%, min(calc(5.7px + 0.714vw), 1.85vh)); }
+html.deck .sheet { height: 100vh; height: 100dvh; min-height: 0; }
+html.deck [data-slide] {
+  position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column;
+  padding-block: calc(var(--nav-h) + 0.75rem) 1.5rem; min-height: 0;
+  overflow: hidden auto; scrollbar-width: none; opacity: 0; pointer-events: none;
+}
+html.deck [data-slide]::-webkit-scrollbar { display: none; }
+html.deck [data-slide] > .container { margin-block: auto; }
+html.deck [data-slide].is-active { opacity: 1; pointer-events: auto; z-index: 3; }
+html.deck [data-slide].is-leaving { opacity: 1; z-index: 2; animation: slide-out 0.65s cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes slide-out { to { opacity: 0; scale: 1.12; filter: blur(10px); } }
+html.deck .hero { padding-block: calc(var(--nav-h) + 0.75rem) 4rem; }
+html.deck .footer { padding-top: calc(var(--nav-h) + 0.75rem); }
+html.deck .footer > .container { margin-block: auto 0; }
 
-/* ─── animações (no estilo "desfoque que assenta") ─── */
-/* entrada padrão: sobe um pouco saindo do desfoque */
-.reveal { opacity: 0; translate: 0 1.875rem; filter: blur(0.75rem); transition: opacity 1s var(--ease) var(--reveal-delay, 0ms), translate 1s var(--ease) var(--reveal-delay, 0ms), filter 1s var(--ease) var(--reveal-delay, 0ms); }
-.reveal.is-visible { opacity: 1; translate: 0 0; filter: blur(0); }
-.reveal.is-visible:not(.journey__photo):not(.chat):not(.tools__card) { filter: none; }
+/* linha laranja de cada tela */
+.line { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
+.line path { fill: none; stroke: var(--accent-2); stroke-width: 0.75rem; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1px; }
+/* fora do modo "telas" (celular), as seções têm alturas livres: a linha fica só no hero */
+html:not(.deck) [data-slide]:not(.hero) .line { display: none; }
+[data-slide].is-in .line path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--li, 0) * 0.45s); }
+.hero.is-in[data-phase="welcome"] .line path { stroke-dashoffset: 1; transition: none; }
+.hero.is-in[data-phase="name"] .line path { transition-delay: 0.9s; }
 
-/* palavras: cada uma assenta em sequência */
+/* entrada dos blocos: sobem um pouco saindo do desfoque (--d = atraso) */
+[data-slide] .a { opacity: 0; translate: 0 1.25rem; filter: blur(8px); }
+[data-slide] .a--zoom { translate: 0 2rem; scale: 0.96; }
+[data-slide].is-in .a { opacity: 1; translate: 0 0; scale: 1; filter: none; transition: opacity 0.9s var(--ease) var(--d, 0ms), translate 1s var(--ease) var(--d, 0ms), scale 1s var(--ease) var(--d, 0ms), filter 0.9s var(--ease) var(--d, 0ms); }
+
+/* títulos palavra por palavra */
 .w { display: inline-block; }
-.fx .reveal .w, .fx .swap .w { opacity: 0; filter: blur(0.625rem); translate: 0 0.35em; }
-.fx .reveal.is-visible .w, .fx .swap .w { animation: word 0.9s var(--ease) both; animation-delay: calc(var(--reveal-delay, 0ms) + 80ms + var(--w) * 70ms); }
-@keyframes word { from { opacity: 0; filter: blur(10px); translate: 0 0.35em; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
-/* parágrafos "digitados": palavra a palavra, mais rápido */
-.fx .reveal.is-visible .typing .w { animation: type 0.35s linear both; animation-delay: calc(500ms + var(--w) * 32ms); }
-.fx .reveal.is-visible .typing--2 .w { animation-delay: calc(2100ms + var(--w) * 32ms); }
-@keyframes type { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
+[data-slide] .w { opacity: 0; }
+[data-slide].is-in .w { animation: word 0.9s var(--ease) both; animation-delay: calc(80ms + var(--w) * 70ms); }
+@keyframes word { from { opacity: 0; filter: blur(10px); translate: 0 0.35em; } to { opacity: 1; filter: none; translate: 0 0; } }
+[data-slide].is-in :is(.journey__sub, .contact .title .rt-soft) .w { animation-delay: calc(450ms + var(--w) * 80ms); }
+[data-slide].is-in .footer__sign .w { animation-delay: calc(200ms + var(--w) * 45ms); }
 
-/* troca de item (projetos, serviços, ferramentas) */
+/* troca de item (legenda dos projetos, card das ferramentas) */
 .swap { animation: swap-in 0.8s var(--ease) both; }
-@keyframes swap-in { from { opacity: 0; filter: blur(12px); translate: 0 18px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
-.tools__swap { display: grid; justify-items: start; gap: 0.75rem; animation: swap-in 0.6s var(--ease) both; }
-.tools__swap .tile--xl { animation: pop 0.6s var(--spring) both; }
-.shot__img { filter: blur(1rem); transform: translateX(6%) scale(1.02); transition: opacity 0.8s var(--ease), transform 1s var(--ease), filter 0.8s var(--ease); }
-.shot__img.is-on { opacity: 1; filter: blur(0); transform: none; }
-.shot__img.is-on ~ .shot__img:not(.is-on), .shot__img:not(.is-on) { z-index: 0; }
-.shot__img.is-on { z-index: 1; }
+@keyframes swap-in { from { opacity: 0; filter: blur(12px); translate: 0 1.125rem; } to { opacity: 1; filter: none; translate: 0 0; } }
+.tools__swap { display: grid; justify-items: start; gap: 0.75rem; animation: swap-in 0.55s var(--ease) both; }
+.tools__swap .tile--xl { animation: pop 0.55s var(--spring) both; }
 
-/* card da foto: sobe girando de leve */
-.reveal.rise { translate: -40px 8.75rem; rotate: -7deg; filter: none; transition: opacity 0.8s var(--ease), translate 1.2s var(--spring), rotate 1.2s var(--spring); }
-.reveal.rise.is-visible { translate: 0 0; rotate: 0deg; }
+/* projetos: a tela nova entra deslizando e desfocada; a anterior fica atrás, desfoca e some */
+.shot__img.is-prev { z-index: 1; animation: shot-out 0.8s var(--ease) both; }
+@keyframes shot-out { 0% { opacity: 1; filter: none; } 35% { opacity: 1; } 100% { opacity: 0; filter: blur(14px); scale: 0.97; } }
+.shot__img.is-on { z-index: 2; opacity: 1; animation: shot-in 0.9s var(--ease) both; }
+.shot[data-dir="-1"] .shot__img.is-on { animation-name: shot-in-back; }
+@keyframes shot-in { from { opacity: 0; filter: blur(16px); translate: 16% 0; } to { opacity: 1; filter: none; translate: 0 0; } }
+@keyframes shot-in-back { from { opacity: 0; filter: blur(16px); translate: -16% 0; } to { opacity: 1; filter: none; translate: 0 0; } }
+
+/* serviços: o título antigo sobe desfocando; o novo "estica" no lugar e o texto vai preenchendo */
+.layer__item.is-out { pointer-events: none; }
+.layer__item.is-out .layer__title { animation: title-out 0.6s var(--ease) both; }
+.layer__item.is-out :is(.kicker, .layer__desc, .layer__tiles) { animation: fade-out 0.35s var(--ease) both; }
+[data-slide].is-in .layer__item.is-enter .layer__title { animation: title-in 0.85s var(--ease) 0.12s both; }
+[data-slide].is-in .layer__item.is-enter .kicker { animation: swap-in 0.6s var(--ease) both; }
+[data-slide].is-in .layer__item.is-enter .tile { animation: pop 0.6s var(--spring) both; animation-delay: calc(250ms + var(--i) * 70ms); }
+[data-slide].is-in .fill .w { animation: fill 0.5s linear both; animation-delay: calc(350ms + var(--w) * 45ms); }
+@keyframes title-in { from { opacity: 0; filter: blur(10px); transform: translateY(0.45em) scaleX(1.3); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes title-out { to { opacity: 0; filter: blur(10px); transform: translateY(-0.6em); } }
+@keyframes fade-out { to { opacity: 0; filter: blur(6px); } }
+@keyframes fill { from { opacity: 0.15; } to { opacity: 1; } }
+
+/* trajetória: o card da foto sobe girando; o texto vai sendo digitado */
+[data-slide] .journey__photo { opacity: 0; transform: translate(-2.5rem, 45%) rotate(-7deg); }
+[data-slide].is-in .journey__photo { opacity: 1; transform: none; transition: opacity 0.5s var(--ease) 0.25s, transform 1.25s var(--spring) 0.25s; }
+.tw-rest { color: transparent; }
+.caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -0.18em; background: var(--accent-2); }
 
 /* chat: mensagem de exemplo sendo digitada e enviada */
 .chat__form textarea[data-typing]::placeholder { color: var(--text); }
@@ -352,39 +383,49 @@ html.is-loading .intro { animation-play-state: paused; }
 
 /* rodapé: o nome sobe letra por letra */
 .footer__name { overflow: hidden; padding-bottom: 0.04em; }
-.footer__name.reveal { opacity: 1; translate: none; filter: none; }
 .footer__name .ch { display: inline-block; }
-.fx .footer__name .ch { translate: 0 105%; }
-.fx .footer__name.is-visible .ch { animation: rise-ch 1s var(--ease) both; animation-delay: calc(var(--c) * 45ms); }
+[data-slide] .footer__name .ch { translate: 0 105%; }
+[data-slide].is-in .footer__name .ch { animation: rise-ch 1s var(--ease) both; animation-delay: calc(350ms + var(--c) * 45ms); }
 @keyframes rise-ch { from { translate: 0 105%; } to { translate: 0 0; } }
 
-/* hero: "Bem-vindo!" → nome */
+/* hero: "Bem-vindo!" → nome → função, botões e linhas-guia */
 .hero__in { position: relative; }
 .hero__welcome { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 600; letter-spacing: -0.05em; pointer-events: none; opacity: 0; }
-.hero.is-welcome .hero__welcome { animation: blur-in 0.8s var(--ease) 0.15s both; }
-.hero.is-name .hero__welcome { animation: blur-out 0.5s var(--ease) both; }
-@keyframes blur-in { from { opacity: 0; filter: blur(16px); scale: 0.96; } to { opacity: 1; filter: blur(0); scale: 1; } }
-@keyframes blur-out { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(16px); scale: 1.04; } }
-.hero.is-welcome :is(.hero__title .w, .hero__title .dot, .hero__role, .hero__cta, .hero__scroll, .guide) { opacity: 0; }
-.hero:not(.is-welcome) .hero__title .w { animation: word 0.9s var(--ease) both; animation-delay: calc(250ms + var(--w) * 110ms); }
-.hero:not(.is-welcome) .hero__title .dot { display: inline-block; animation: pop 0.6s var(--spring) 0.75s both; }
-.hero:not(.is-welcome) .hero__role { animation: swap-in 0.9s var(--ease) 0.6s both; }
-.hero:not(.is-welcome) .hero__cta { animation: swap-in 0.9s var(--ease) 0.8s both; }
-.hero:not(.is-welcome) .hero__scroll { animation: fade 0.8s var(--ease) 1.3s both; }
-/* linhas-guia finas, como num rascunho */
+.hero[data-phase="welcome"] .hero__welcome { animation: blur-in 0.8s var(--ease) 0.15s both; }
+.hero[data-phase="name"] .hero__welcome { animation: blur-out 0.5s var(--ease) both; }
+@keyframes blur-in { from { opacity: 0; filter: blur(16px); scale: 0.96; } to { opacity: 1; filter: none; scale: 1; } }
+@keyframes blur-out { from { opacity: 1; filter: none; } to { opacity: 0; filter: blur(16px); scale: 1.04; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.hero :is(.hero__title .dot, .hero__role, .hero__cta, .hero__scroll, .guide) { opacity: 0; }
+.hero[data-phase="welcome"] .hero__title .w { opacity: 0; animation: none; }
+.hero.is-in:not([data-phase="welcome"]) .hero__title .w { animation: word 0.9s var(--ease) both; animation-delay: calc(250ms + var(--w) * 110ms); }
+.hero.is-in:not([data-phase="welcome"]) .hero__title .dot { display: inline-block; animation: pop 0.6s var(--spring) 0.75s both; }
+.hero.is-in:not([data-phase="welcome"]) .hero__role { animation: swap-in 0.9s var(--ease) 0.6s both; }
+.hero.is-in:not([data-phase="welcome"]) .hero__cta { animation: swap-in 0.9s var(--ease) 0.8s both; }
+.hero.is-in:not([data-phase="welcome"]) .hero__scroll { animation: fade 0.8s var(--ease) 1.3s both; }
 .guide { position: absolute; background: rgba(0, 0, 0, 0.14); pointer-events: none; }
 .guide--v { left: 6%; top: 8%; width: 1px; height: 42%; transform-origin: top; }
 .guide--h { left: 0; top: 64%; width: 18%; height: 1px; transform-origin: left; }
 .guide--h2 { right: 4%; top: 30%; width: 12%; height: 1px; transform-origin: right; }
-.hero:not(.is-welcome) .guide--v { animation: draw-y 1.2s var(--ease) 0.9s both; }
-.hero:not(.is-welcome) :is(.guide--h, .guide--h2) { animation: draw-x 1.2s var(--ease) 1s both; }
-@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-[data-exit] { transform-origin: 50% 70%; will-change: auto; }
+.hero.is-in:not([data-phase="welcome"]) .guide--v { animation: draw-y 1.2s var(--ease) 0.9s both; }
+.hero.is-in:not([data-phase="welcome"]) :is(.guide--h, .guide--h2) { animation: draw-x 1.2s var(--ease) 1s both; }
+@keyframes draw-y { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes draw-x { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+
+/* telas mais compactas no modo "telas" para tudo caber de uma vez */
+html.deck .journey__photo { width: min(100%, 50vh); justify-self: center; }
+html.deck .journey__text { font-size: 0.95rem; line-height: 1.65; }
+html.deck .journey__list li { padding: 0.625rem 1rem; }
+html.deck .journey__body .kicker { margin-top: 1.25rem; }
+html.deck .journey__actions { margin-top: 1.25rem; }
+html.deck .shot { max-height: 58vh; }
+html.deck .activity { margin-top: 0; }
+html.deck .footer__name { margin-top: clamp(2.5rem, 7vh, 6rem); }
 
 /* ─── responsivo ─── */
 @media (max-width: 1000px) {
-  .layer { grid-template-columns: 1fr; min-height: 0; }
+  .layer { min-height: 0; }
+  .layer__item { grid-template-columns: 1fr; }
   .layer__tiles { grid-template-columns: repeat(4, auto); justify-content: start; }
   .tools__body { grid-template-columns: 1fr; }
 }
@@ -428,14 +469,15 @@ html.is-loading .intro { animation-play-state: paused; }
 /* ─── acessibilidade ─── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-  .reveal, .intro { opacity: 1; translate: none; rotate: none; filter: none; animation: none !important; }
-  .w, .ch { opacity: 1 !important; filter: none !important; translate: none !important; }
-  .snake path { transition: none; }
+  [data-slide] :is(.a, .w, .ch, .journey__photo, .hero__welcome) { opacity: 1 !important; filter: none !important; translate: none !important; transform: none !important; scale: none !important; }
+  .hero__welcome { display: none; }
+  .line path { stroke-dashoffset: 0 !important; }
+  .layer__item.is-out { display: none; }
 }
 
 @media (forced-colors: active) {
   .btn, .round, .tile, .lang-switch, .chat, .tools__card, .stat, .heat, .journey__list li { border: 1px solid CanvasText; }
-  .snake, .sheet::before { display: none; }
+  .line, .sheet::before { display: none; }
   .heat__cell[data-l] { forced-color-adjust: none; }
 }
 .footer__top-btn { width: 2.75rem; height: 2.75rem; justify-content: center; padding: 0; border: 0; background: var(--text); color: var(--accent-2); transition: transform 0.3s var(--spring); }

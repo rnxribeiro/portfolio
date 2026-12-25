@@ -4,12 +4,13 @@ import { site } from "../data/site.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import SectionLink from "./SectionLink.jsx";
 import Rich from "./Rich.jsx";
+import Line from "./Line.jsx";
 
 const reduced = () => typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Hero com abertura: "Bem-vindo!" aparece saindo do desfoque, some do mesmo jeito e no lugar entra o nome,
 // palavra por palavra; depois a função, os botões e as linhas-guia. Ao fim, avisa a linha laranja (classe
-// "intro-done" no <html>) para começar a ser desenhada. Com "reduzir movimento", tudo aparece direto.
+// "intro-done" no <html>) para ser desenhada. Com "reduzir movimento", tudo aparece direto.
 export default function Hero() {
   const { t, L } = useLang();
   const [phase, setPhase] = useState(() => (reduced() ? "done" : "welcome"));
@@ -17,15 +18,16 @@ export default function Hero() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (phase === "done") { root.classList.add("intro-done"); window.dispatchEvent(new Event("scroll")); return; }
+    if (phase === "done") { root.classList.add("intro-done"); return; }
     const t1 = setTimeout(() => setPhase("name"), 1500);
     const t2 = setTimeout(() => setPhase("done"), 2900);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [phase]);
 
   return (
-    <section className={`hero is-${phase}`} aria-labelledby="hero-title" data-snake>
-      <div className="container hero__in" data-exit>
+    <section className="hero" data-phase={phase} aria-labelledby="hero-title" data-slide>
+      <Line shape="hero" />
+      <div className="container hero__in">
         <p className="hero__welcome" aria-hidden="true">{t("splash.welcome")}</p>
         <span className="guide guide--v" aria-hidden="true" />
         <span className="guide guide--h" aria-hidden="true" />

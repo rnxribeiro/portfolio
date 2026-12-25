@@ -3,8 +3,7 @@ import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Splash from "./components/Splash.jsx";
-import ScrollFx from "./components/ScrollFx.jsx";
-import SnakeLine from "./components/SnakeLine.jsx";
+import Deck from "./components/Deck.jsx";
 import Home from "./pages/Home.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { useLang } from "./i18n/LanguageContext.jsx";
@@ -35,13 +34,12 @@ export default function App() {
       <a className="skip-link" href="#main">{t("a11y.skip")}</a>
       <Splash />
       <ScrollManager />
-      <ScrollFx />
       <div className="sheet">
-        <SnakeLine />
         <Navbar />
         <main id="main">{routes}</main>
         <Footer />
       </div>
+      <Deck />
     </>
   );
 }

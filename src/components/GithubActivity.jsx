@@ -3,7 +3,6 @@ import { ArrowUpRight, Star, GitFork } from "lucide-react";
 import { useGithub } from "../hooks/useGithub.js";
 import { githubConfig } from "../data/github.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
-import Reveal from "./Reveal.jsx";
 import CountUp from "./CountUp.jsx";
 
 const dayKey = (d) => d.toISOString().slice(0, 10);
@@ -54,17 +53,17 @@ export default function GithubActivity({ showRepos = true, showGrid = true, week
   return (
     <div>
       <dl className="stats">
-        {stats.map((s, n) => (
-          <Reveal className="stat" key={s.label} delay={n * 80}>
+        {stats.map((s) => (
+          <div className="stat" key={s.label}>
             <dt className="label">{s.label}</dt>
             <dd className="stat__value"><CountUp value={s.value} /></dd>
-          </Reveal>
+          </div>
         ))}
       </dl>
 
       {showGrid && (
-        <Reveal className="heat">
-          <div className="heat__scroll" ref={scrollRef} data-lenis-prevent tabIndex={0} role="region" aria-label={t("gh.gridLabel")}>
+        <div className="heat">
+          <div className="heat__scroll" ref={scrollRef} tabIndex={0} role="region" aria-label={t("gh.gridLabel")}>
             <div className="heat__grid" role="img" aria-label={t("gh.gridLabel")}>
               {cells.map((c, i) => (
                 <span key={c.key} className="heat__cell" data-l={level(c.n)} title={`${c.key}: ${c.n}`} style={{ "--c": Math.floor(i / 7) }} />
@@ -79,15 +78,15 @@ export default function GithubActivity({ showRepos = true, showGrid = true, week
               {t("gh.less")} {[0, 1, 2, 3, 4].map((l) => <span key={l} className="heat__cell" data-l={l} />)} {t("gh.more")}
             </span>
           </div>
-        </Reveal>
+        </div>
       )}
 
       {showRepos && (
         <div className="repos">
           <h2 className="repos__title">{t("gh.featured")}</h2>
           <div className="repos__grid">
-            {featured.map((r, n) => (
-              <Reveal as="a" key={r.name} className="repo-card" href={r.url} target="_blank" rel="noopener noreferrer" delay={n * 80}>
+            {featured.map((r) => (
+              <a key={r.name} className="repo-card" href={r.url} target="_blank" rel="noopener noreferrer">
                 <span className="repo-card__name">{r.name}</span>
                 <span className="repo-card__desc">{r.description}</span>
                 <span className="repo-card__meta">
@@ -100,7 +99,7 @@ export default function GithubActivity({ showRepos = true, showGrid = true, week
                     <span>{t("gh.viewOn")} <ArrowUpRight size={13} aria-hidden="true" /></span>
                   )}
                 </span>
-              </Reveal>
+              </a>
             ))}
           </div>
         </div>
