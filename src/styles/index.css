@@ -67,11 +67,21 @@
 :root[data-theme="dark"] .flag { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); }
 html.theme-swap *, html.theme-swap *::before, html.theme-swap *::after { transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease) !important; }
 
+/* troca de tema: círculo que se espalha a partir do botão (ThemeToggle.jsx) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+html.theme-vt::view-transition-group(root) { animation-duration: 0.9s; }
+.theme-btn { position: relative; overflow: visible; }
+.theme-btn__wave { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--accent-2); pointer-events: none; opacity: 0; }
+.theme-btn.is-spun .theme-btn__wave { animation: wave 0.9s var(--ease) both; }
+@keyframes wave { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+.theme-btn.is-spun svg { animation: theme-spin 0.9s var(--spring) both; }
+@keyframes theme-spin { from { opacity: 0; transform: rotate(-180deg) scale(0.3); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+
 /* botão de tema */
-.theme-btn { display: inline-grid; place-items: center; width: 2.375rem; height: 2.375rem; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card); color: var(--text); overflow: hidden; transition: border-color 0.2s var(--ease), transform 0.3s var(--spring); }
+.theme-btn { display: inline-grid; place-items: center; width: 2.375rem; height: 2.375rem; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card); color: var(--text); transition: border-color 0.2s var(--ease), transform 0.3s var(--spring); }
 .theme-btn:hover { border-color: var(--text-3); transform: rotate(-12deg); }
-.theme-btn svg { animation: theme-in 0.5s var(--spring) both; }
-@keyframes theme-in { from { opacity: 0; transform: translateY(0.75rem) rotate(-90deg); } to { opacity: 1; transform: none; } }
 
 /* ─── base ─── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -486,7 +496,7 @@ html.deck .footer__name { margin-top: clamp(2.5rem, 7vh, 6rem); }
 .path__org { color: var(--text-2); font-size: 0.9375rem; }
 [data-slide] .path__item.st { translate: 0 1.5rem; }
 [data-slide].is-in .path__item.st { translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .path__list::after { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .path__list::after { transform: none !important; } .theme-btn__wave { display: none; } }
 
 /* ─── mais movimento: direção, cascatas, inclinação, brilho ─── */
 /* subindo (voltando), a tela que sai encolhe e as entradas vêm de cima */
