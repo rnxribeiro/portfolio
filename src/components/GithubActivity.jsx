@@ -62,7 +62,7 @@ export default function GithubActivity({ showRepos = true, showGrid = true, week
       </dl>
 
       {showGrid && (
-        <div className="heat">
+        <div className="heat a" style={{ "--d": "550ms" }}>
           <div className="heat__scroll" ref={scrollRef} tabIndex={0} role="region" aria-label={t("gh.gridLabel")}>
             <div className="heat__grid" role="img" aria-label={t("gh.gridLabel")}>
               {cells.map((c, i) => (
