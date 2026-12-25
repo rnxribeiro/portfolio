@@ -3,9 +3,10 @@ import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
 import { site } from "../data/site.js";
 import { socials } from "../data/socials.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
-import Reveal from "./Reveal.jsx";
 import Rich from "./Rich.jsx";
 import SocialIcon from "./SocialIcon.jsx";
+import Line from "./Line.jsx";
+import { useSlideIn } from "../hooks/useSlideIn.js";
 
 const channels = socials.filter((s) => !s.placeholder);
 
@@ -23,18 +24,16 @@ export default function ContactSection() {
   const [demo, setDemo] = useState({ typed: "", sent: false });
   const demoText = t("contact.demo");
 
+  const inView = useSlideIn(card);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timers = [];
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      [...demoText].forEach((_, i) => timers.push(setTimeout(() => setDemo({ typed: demoText.slice(0, i + 1), sent: false }), 900 + i * 38)));
-      timers.push(setTimeout(() => setDemo({ typed: "", sent: true }), 900 + demoText.length * 38 + 700));
-    }, { threshold: 0.5 });
-    io.observe(card.current);
-    return () => { io.disconnect(); timers.forEach(clearTimeout); timers = []; };
-  }, [demoText]);
+    if (!inView) { setDemo({ typed: "", sent: false }); return; }
+    const timers = [];
+    const start = 1400;
+    [...demoText].forEach((_, i) => timers.push(setTimeout(() => setDemo({ typed: demoText.slice(0, i + 1), sent: false }), start + i * 38)));
+    timers.push(setTimeout(() => setDemo({ typed: "", sent: true }), start + demoText.length * 38 + 600));
+    return () => timers.forEach(clearTimeout);
+  }, [inView, demoText]);
 
   const copy = async () => {
     try { await navigator.clipboard.writeText(email); } catch {
@@ -48,13 +47,14 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title" data-snake>
-      <div className="container contact__grid" data-exit>
-        <Reveal className="contact__copy">
-          <p className="kicker">{t("contact.kicker")}</p>
+    <section className="section contact" id="contact" aria-labelledby="contact-title" data-slide>
+      <Line shape="contact" />
+      <div className="container contact__grid">
+        <div className="contact__copy">
+          <p className="kicker a">{t("contact.kicker")}</p>
           <h2 id="contact-title" className="title title--xl"><Rich text={t("contact.title")} words /></h2>
-          <p className="split__sub">{L(site.contact.text)}</p>
-          <ul className="channels">
+          <p className="split__sub a" style={{ "--d": "650ms" }}>{L(site.contact.text)}</p>
+          <ul className="channels a" style={{ "--d": "800ms" }}>
             {channels.map((s) => (
               <li key={s.name}>
                 <a href={s.url} {...(s.icon === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
@@ -67,9 +67,9 @@ export default function ContactSection() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
 
-        <Reveal className="chat" delay={120}><div ref={card}>
+        <div className="chat a a--zoom" style={{ "--d": "500ms" }} ref={card}>
           <div className="chat__head">
             <img src={site.portrait.src} alt="" width="40" height="40" loading="lazy" decoding="async" />
             <div><p className="chat__name">{site.name}</p><p className="chat__mail">{email}</p></div>
@@ -87,7 +87,7 @@ export default function ContactSection() {
             <button type="submit" className="btn btn--accent"><Send size={15} aria-hidden="true" /> {t("contact.send")}</button>
           </form>
           <p className="sr-only" role="status" aria-live="polite">{copied ? t("contact.copied") : ""}</p>
-        </div></Reveal>
+        </div>
       </div>
     </section>
   );

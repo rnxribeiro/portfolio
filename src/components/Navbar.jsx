@@ -38,6 +38,7 @@ export default function Navbar() {
     };
     const update = () => {
       raf = 0;
+      if (root.classList.contains("deck")) return; // no modo "telas" quem informa é o evento deck:change
       const y = window.scrollY;
       setScrolled(y > 8);
       const line = y + window.innerHeight * 0.4;
@@ -50,9 +51,16 @@ export default function Navbar() {
     const ro = new ResizeObserver(measure);
     ro.observe(document.body);
     measure();
+    const onDeck = (e) => {
+      const { index, n, id } = e.detail;
+      setScrolled(false);
+      setActive(id === "github" ? "stack" : links.some((l) => l.id === id) ? id : "");
+      if (bar.current) bar.current.style.transform = `scaleX(${(index / Math.max(1, n - 1)).toFixed(4)})`;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
-    return () => { ro.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", measure); cancelAnimationFrame(raf); };
+    window.addEventListener("deck:change", onDeck);
+    return () => { ro.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", measure); window.removeEventListener("deck:change", onDeck); cancelAnimationFrame(raf); };
   }, [pathname]);
 
   useEffect(() => setOpen(false), [pathname, hash]);
