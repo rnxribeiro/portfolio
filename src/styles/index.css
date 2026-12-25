@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    Renan Ribeiro · design system
    Claro e minimalista: papel off-white com grade fina, tipografia sem serifa pesada e compacta,
-   preto para ações e um laranja queimado de assinatura (inclusive na linha que serpenteia a página).
+   preto para ações e um vermelho de assinatura (inclusive na linha que serpenteia a página).
    ═══════════════════════════════════════════════════════════ */
 
 :root {
@@ -14,9 +14,9 @@
   --text-3: #6b6863;
   --line: rgba(0, 0, 0, 0.07);
   --line-2: rgba(0, 0, 0, 0.12);
-  --accent: #c93d0a;      /* texto e botões (contraste AA) */
-  --accent-2: #ec5a1c;    /* linha decorativa e detalhes grandes */
-  --accent-rgb: 236, 90, 28;
+  --accent: #c8102e;      /* texto e botões (contraste AA) */
+  --accent-2: #e3262f;    /* linha decorativa e detalhes grandes */
+  --accent-rgb: 227, 38, 47;
 
   --font: "Outfit Variable", "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -58,7 +58,7 @@ ol, ul { padding: 0; list-style: none; }
 }
 .skip-link:focus { transform: none; }
 
-/* página: grade fina de fundo; a linha laranja fica entre a grade e o conteúdo */
+/* página: grade fina de fundo; a linha vermelha fica entre a grade e o conteúdo */
 .sheet { position: relative; isolation: isolate; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
 .sheet::before {
   content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
@@ -101,7 +101,7 @@ main { flex: 1; }
 .btn--light { background: var(--card); color: var(--text); border-color: var(--line-2); box-shadow: var(--shadow); }
 .btn--light:hover { border-color: rgba(0, 0, 0, 0.25); }
 .btn--accent { background: var(--accent); color: #fff; box-shadow: 0 0.625rem 1.5rem -12px rgba(var(--accent-rgb), 0.8); }
-.btn--accent:hover { background: #b33507; }
+.btn--accent:hover { background: #a50d25; }
 .btn--sm { min-height: 2.375rem; padding: 0 1rem; font-size: 0.8438rem; gap: 0.4375rem; }
 .btn--primary { background: var(--text); color: #fff; }
 .btn--line { border-color: var(--line-2); background: var(--card); }
@@ -301,7 +301,7 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: 0 
 
 /* ─── telas (Deck.jsx) ───
    No computador cada seção [data-slide] é uma tela fixa; só a ativa aparece. A que sai cresce, desfoca e some;
-   a que entra desenha a linha laranja e os elementos assentam saindo do desfoque. Tudo com transform/opacity e
+   a que entra desenha a linha vermelha e os elementos assentam saindo do desfoque. Tudo com transform/opacity e
    animações curtas (nada roda a cada frame de rolagem), por isso não trava. */
 [data-slide] { position: relative; isolation: isolate; }
 html.deck, html.deck body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -321,7 +321,7 @@ html.deck .hero { padding-block: calc(var(--nav-h) + 0.75rem) 4rem; }
 html.deck .footer { padding-top: calc(var(--nav-h) + 0.75rem); }
 html.deck .footer > .container { margin-block: auto 0; }
 
-/* linha laranja de cada tela */
+/* linha vermelha de cada tela */
 .line { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
 .line path { fill: none; stroke: var(--accent-2); stroke-width: 0.75rem; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1px; }
 /* fora do modo "telas" (celular), as seções têm alturas livres: a linha fica só no hero */

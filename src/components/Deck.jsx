@@ -9,7 +9,7 @@ const STEP_LOCK_MS = 750;
 
 // Site em "telas" (como no reel de referência): no computador, cada seção [data-slide] ocupa a tela inteira e a
 // rolagem (roda do mouse, trackpad, teclado ou toque) troca de tela. A tela que sai cresce e desfoca; a que entra
-// desenha a sua linha laranja e os elementos assentam saindo do desfoque. Seções com etapas (projetos, serviços)
+// desenha a sua linha vermelha e os elementos assentam saindo do desfoque. Seções com etapas (projetos, serviços)
 // avançam item a item antes de passar para a próxima.
 // No celular, em janelas baixas ou com "reduzir movimento": página normal com rolagem, e cada seção anima ao aparecer.
 // O foco do teclado (Tab) leva junto: focar algo de outra tela abre essa tela.

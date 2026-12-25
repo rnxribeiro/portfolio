@@ -10,7 +10,7 @@ import { useSlideIn } from "../hooks/useSlideIn.js";
 
 const channels = socials.filter((s) => !s.placeholder);
 
-// Contato: título em duas linhas (a segunda em laranja), os canais reais em linhas e, ao lado, um card de conversa
+// Contato: título em duas linhas (a segunda em vermelho), os canais reais em linhas e, ao lado, um card de conversa
 // que monta um e-mail com a mensagem digitada (abre o app de e-mail; nada é enviado pelo site).
 // Quando o card entra na tela, uma demonstração digita uma mensagem de exemplo no campo e a "envia" para a conversa
 // (só enquanto você não estiver escrevendo; desligada com "reduzir movimento").
