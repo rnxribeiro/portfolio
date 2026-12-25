@@ -15,7 +15,7 @@ export const site = {
   // Tela de carregamento antiga (desligada: o "Bem-vindo!" agora acontece dentro do hero, em Hero.jsx).
   // enabled: false desliga | minMs: tempo mínimo na tela | maxMs: limite caso o carregamento demore
   // excludePaths: rotas que não mostram a tela
-  splash: { enabled: false, minMs: 650, maxMs: 2200, excludePaths: [] },
+  splash: { enabled: true, minMs: 2600, maxMs: 4500, excludePaths: [] },
 
   // Currículo em PDF: coloque o arquivo em /public (ex.: "/curriculo-renan.pdf") e preencha aqui.
   // Enquanto estiver vazio, o botão "Ver currículo" do hero fica inativo.

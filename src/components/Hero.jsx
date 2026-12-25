@@ -12,12 +12,19 @@ const reduced = () => typeof window === "undefined" || window.matchMedia("(prefe
 // "intro-done" no <html>) para ser desenhada. Com "reduzir movimento", tudo aparece direto.
 export default function Hero() {
   const { t, L } = useLang();
-  const [phase, setPhase] = useState(() => (reduced() ? "done" : "welcome"));
+  // "wait": a tela de carregamento ainda está aberta (html.is-loading); a abertura começa quando ela sai
+  const [phase, setPhase] = useState(() => (reduced() ? "done" : site.splash.enabled ? "wait" : "welcome"));
   const [a, b] = L(site.hero.roleLine).split("&");
 
   useEffect(() => {
     const root = document.documentElement;
     if (phase === "done") { root.classList.add("intro-done"); return; }
+    if (phase === "wait") {
+      const go = () => setPhase("welcome");
+      if (!root.classList.contains("is-loading")) { go(); return; }
+      window.addEventListener("splash:done", go, { once: true });
+      return () => window.removeEventListener("splash:done", go);
+    }
     const t1 = setTimeout(() => setPhase("name"), 1500);
     const t2 = setTimeout(() => setPhase("done"), 2900);
     return () => { clearTimeout(t1); clearTimeout(t2); };
