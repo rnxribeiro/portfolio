@@ -341,9 +341,35 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: 0 
 .footer__top-btn:hover { border-color: var(--text); }
 
 /* ─── splash ─── */
-.splash { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: var(--bg); transition: opacity 0.5s var(--ease), visibility 0.5s; }
+.splash { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; align-content: center; gap: 1.25rem; padding: var(--gutter); background: var(--bg); transition: opacity 0.6s var(--ease) 0.15s, visibility 0.75s; }
+.splash::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 4.5rem 4.5rem; }
 .splash.is-hiding { opacity: 0; visibility: hidden; }
-.splash__mark { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 600; letter-spacing: -0.05em; animation: swap-in 0.6s var(--ease) both; }
+.term { width: min(40rem, 100%); border-radius: 0.875rem; overflow: hidden; background: #0d0d0e; color: #e8e6e1; font-family: var(--mono); font-size: clamp(0.72rem, 1.6vw, 0.875rem); line-height: 1.75; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2.5rem 6rem -2rem rgba(0, 0, 0, 0.55), 0 0 5rem -1rem rgba(var(--accent-rgb), 0.3); animation: term-in 0.7s var(--spring) both; }
+.splash.is-hiding .term { animation: term-out 0.6s cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes term-in { from { opacity: 0; transform: translateY(1.5rem) scale(0.94); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes term-out { to { opacity: 0; transform: scale(1.25); filter: blur(12px); } }
+.term__bar { display: flex; align-items: center; gap: 0.4375rem; padding: 0.75rem 1rem; background: #1a1a1c; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.term__bar i { width: 0.6875rem; height: 0.6875rem; border-radius: 50%; background: #ff5f57; }
+.term__bar i:nth-child(2) { background: #febc2e; }
+.term__bar i:nth-child(3) { background: #28c840; }
+.term__bar span { flex: 1; margin-right: 3.25rem; text-align: center; font-size: 0.75rem; color: #8f8c86; }
+.term__body { padding: 1.125rem 1.25rem 1.375rem; min-height: 15rem; }
+.term__l { white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0; animation: term-line 0.01s linear both; animation-delay: calc(250ms + var(--l) * 330ms); }
+@keyframes term-line { to { opacity: 1; } }
+.term__cmd { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 0; animation: type-cmd 0.55s steps(11) both; animation-delay: 650ms; }
+@keyframes type-cmd { to { width: 11ch; } }
+.term__path { color: #5ac8fa; font-weight: 500; }
+.term__git { color: #ff5a64; }
+.term__ps { color: #28c840; font-weight: 500; }
+.term__dim { color: #8f8c86; }
+.term__vite { padding: 0.0625rem 0.4375rem; border-radius: 0.25rem; background: #8b5cf6; color: #fff; font-weight: 600; }
+.term__ok { color: #28c840; }
+.term__url { color: #5ac8fa; text-decoration: underline; text-underline-offset: 0.2em; }
+.term__fill { color: #ff5a64; }
+.term__caret { display: inline-block; width: 0.55em; height: 1.1em; vertical-align: -0.2em; background: #e8e6e1; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.splash__skip { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--text-3); opacity: 0; animation: term-line 0.01s linear 1.6s both; }
+@media (hover: none) { .splash__skip { display: none; } }
 
 /* ─── 404 ─── */
 .not-found { min-height: 80vh; display: grid; align-items: center; text-align: center; }
@@ -379,7 +405,7 @@ html.deck .footer > .container { margin-block: auto 0; }
 /* fora do modo "telas" (celular), as seções têm alturas livres: a linha fica só no hero */
 html:not(.deck) [data-slide]:not(.hero) .line { display: none; }
 [data-slide].is-in .line path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--li, 0) * 0.45s); }
-.hero.is-in[data-phase="welcome"] .line path { stroke-dashoffset: 1; transition: none; }
+.hero.is-in:is([data-phase="welcome"], [data-phase="wait"]) .line path { stroke-dashoffset: 1; transition: none; }
 .hero.is-in[data-phase="name"] .line path { transition-delay: 0.9s; }
 
 /* entrada dos blocos: sobem um pouco saindo do desfoque (--d = atraso) */
@@ -453,23 +479,23 @@ html:not(.deck) [data-slide]:not(.hero) .line { display: none; }
 @keyframes blur-out { from { opacity: 1; filter: none; } to { opacity: 0; filter: blur(16px); scale: 1.04; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .hero :is(.hero__title .dot, .hero__role, .hero__cta, .hero__scroll, .guide) { opacity: 0; }
-.hero[data-phase="welcome"] .hero__title .w { opacity: 0; animation: none; }
+.hero:is([data-phase="welcome"], [data-phase="wait"]) .hero__title .w { opacity: 0; animation: none; }
 .hero__word { display: inline-block; white-space: nowrap; }
 /* o nome gira para frente (também ao voltar para o hero) */
-.hero.is-in:not([data-phase="welcome"]) .hero__title { animation: cube-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) .hero__title { animation: cube-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
 @keyframes cube-in { from { opacity: 0; transform: rotateX(-90deg); } to { opacity: 1; transform: rotateX(0deg); } }
-.hero.is-in:not([data-phase="welcome"]) .hero__title .w { animation: none; opacity: 1; }
-.hero.is-in:not([data-phase="welcome"]) .hero__title .dot { display: inline-block; animation: dot-drop 0.9s var(--spring) 0.8s both; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) .hero__title .w { animation: none; opacity: 1; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) .hero__title .dot { display: inline-block; animation: dot-drop 0.9s var(--spring) 0.8s both; }
 @keyframes dot-drop { from { opacity: 0; transform: translateY(-1.2em) scale(0.4); } to { opacity: 1; transform: none; } }
-.hero.is-in:not([data-phase="welcome"]) .hero__role { animation: swap-in 0.9s var(--ease) 0.6s both; }
-.hero.is-in:not([data-phase="welcome"]) .hero__cta { animation: swap-in 0.9s var(--ease) 0.8s both; }
-.hero.is-in:not([data-phase="welcome"]) .hero__scroll { animation: fade 0.8s var(--ease) 1.3s both; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) .hero__role { animation: swap-in 0.9s var(--ease) 0.6s both; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) .hero__cta { animation: swap-in 0.9s var(--ease) 0.8s both; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) .hero__scroll { animation: fade 0.8s var(--ease) 1.3s both; }
 .guide { position: absolute; background: var(--guide); pointer-events: none; }
 .guide--v { left: 6%; top: 8%; width: 1px; height: 42%; transform-origin: top; }
 .guide--h { left: 0; top: 64%; width: 18%; height: 1px; transform-origin: left; }
 .guide--h2 { right: 4%; top: 30%; width: 12%; height: 1px; transform-origin: right; }
-.hero.is-in:not([data-phase="welcome"]) .guide--v { animation: draw-y 1.2s var(--ease) 0.9s both; }
-.hero.is-in:not([data-phase="welcome"]) :is(.guide--h, .guide--h2) { animation: draw-x 1.2s var(--ease) 1s both; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) .guide--v { animation: draw-y 1.2s var(--ease) 0.9s both; }
+.hero.is-in:not([data-phase="welcome"]):not([data-phase="wait"]) :is(.guide--h, .guide--h2) { animation: draw-x 1.2s var(--ease) 1s both; }
 @keyframes draw-y { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
 @keyframes draw-x { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
 

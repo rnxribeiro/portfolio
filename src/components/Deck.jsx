@@ -94,6 +94,7 @@ function deckMode(slides) {
 
   const onWheel = (e) => {
     if (e.ctrlKey) return; // zoom do navegador
+    if (root.classList.contains("is-loading")) { e.preventDefault(); return; } // tela de carregamento aberta
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // rolagem lateral (ex.: gráfico do GitHub)
     const now = performance.now();
     const dy = e.deltaY;
@@ -114,6 +115,7 @@ function deckMode(slides) {
   };
 
   const onKey = (e) => {
+    if (root.classList.contains("is-loading")) return;
     const t = e.target;
     if (t.closest?.("input, textarea, select, [contenteditable='true']")) return;
     if (performance.now() < lock && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(e.key)) { e.preventDefault(); return; }
