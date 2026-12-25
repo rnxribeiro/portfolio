@@ -5,6 +5,7 @@ import ScrollManager from "./components/ScrollManager.jsx";
 import Splash from "./components/Splash.jsx";
 import Deck from "./components/Deck.jsx";
 import Tilt from "./components/Tilt.jsx";
+import Cursor from "./components/Cursor.jsx";
 import Home from "./pages/Home.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { useLang } from "./i18n/LanguageContext.jsx";
@@ -42,6 +43,7 @@ export default function App() {
       </div>
       <Deck />
       <Tilt />
+      <Cursor />
     </>
   );
 }

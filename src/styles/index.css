@@ -586,6 +586,24 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); }
   button.tile[aria-pressed="true"], .live, .shot__img.is-on img { animation: none !important; }
 }
 
+/* ─── cursor personalizado (Cursor.jsx) ─── */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(input, textarea, select) { cursor: text !important; }
+.cursor { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
+.cursor__dot, .cursor__ring { position: fixed; left: 0; top: 0; opacity: 0; transition: opacity 0.3s var(--ease); will-change: transform; }
+html.cursor-on .cursor__dot, html.cursor-on .cursor__ring { opacity: 1; }
+.cursor__dot::before { content: ""; position: absolute; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0 0 -0.25rem; border-radius: 50%; background: var(--accent-2); transition: scale 0.25s var(--spring); }
+.cursor__ring::before { content: ""; position: absolute; width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; border-radius: 50%; border: 1.5px solid rgba(var(--accent-rgb), 0.55); transition: scale 0.35s var(--spring), background 0.3s var(--ease), border-color 0.3s var(--ease); }
+.cursor__ring span { position: absolute; translate: -50% -50%; font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; opacity: 0; scale: 0.5; transition: opacity 0.25s var(--ease), scale 0.35s var(--spring); }
+.cursor__ring[data-state="link"]::before { scale: 1.6; background: rgba(var(--accent-rgb), 0.1); border-color: var(--accent-2); }
+.cursor__dot[data-state="link"]::before { scale: 0.6; }
+.cursor__ring[data-state="view"]::before { scale: 2.6; background: var(--accent-btn); border-color: transparent; }
+.cursor__ring[data-state="view"] span { opacity: 1; scale: 1; }
+.cursor__dot[data-state="view"]::before, .cursor__dot[data-state="text"]::before, .cursor__ring[data-state="text"]::before { scale: 0; }
+html.cursor-down .cursor__ring::before { scale: 0.8; }
+html.cursor-down .cursor__ring[data-state="link"]::before { scale: 1.3; }
+@media (forced-colors: active) { html.has-cursor, html.has-cursor * { cursor: auto !important; } .cursor { display: none; } }
+
 /* ─── responsivo ─── */
 @media (max-width: 1000px) {
   .layer { min-height: 0; }
