@@ -201,8 +201,8 @@ button.tile[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: 0 
 
 /* ─── trajetória (sobre) ─── */
 .journey { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.journey__photo { position: relative; border-radius: 2rem; overflow: hidden; background: var(--accent-2); box-shadow: 0 2.5rem 5rem -40px rgba(var(--accent-rgb), 0.7); }
-.journey__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.25) brightness(1.7); mix-blend-mode: multiply; }
+.journey__photo { position: relative; border-radius: 2rem; overflow: hidden; background: var(--card); box-shadow: 0 2.5rem 5rem -40px rgba(0, 0, 0, 0.45); }
+.journey__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 .journey__badge { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem; border-radius: 62.4375rem; background: var(--card); font-size: 0.8125rem; font-weight: 500; box-shadow: var(--shadow); }
 .live { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 0.1875rem rgba(31, 157, 85, 0.2); }
 .journey__sub { margin-top: 0.5rem; font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 500; letter-spacing: -0.03em; }
