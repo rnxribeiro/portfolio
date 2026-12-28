@@ -20,7 +20,8 @@ const links = [
 // O link ativo segue a seção que está na tela (scroll spy). Transparente no topo; ao rolar ganha fundo escuro com blur
 // discreto. Uma linha fina na base mostra o progresso de leitura da página. No celular, os links abrem num painel.
 export default function Navbar() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const cv = site.cv && (site.cv[lang] || site.cv["pt-BR"]);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -89,8 +90,8 @@ export default function Navbar() {
         <div className="nav__tools">
           <LangSwitch />
           <ThemeToggle />
-          {site.cv && (
-            <a className="btn btn--accent btn--sm nav__cv" href={site.cv} target="_blank" rel="noopener noreferrer">
+          {cv && (
+            <a className="btn btn--accent btn--sm nav__cv" href={cv} target="_blank" rel="noopener noreferrer">
               {t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span>
             </a>
           )}
@@ -104,7 +105,7 @@ export default function Navbar() {
         {links.map((l, i) => item(l, <><span className="nav__i">{String(i + 1).padStart(2, "0")}</span>{t(l.key)}<ArrowUpRight size={16} aria-hidden="true" /></>))}
         <div className="nav__sheet-lang">
           <LangSwitch />
-          {site.cv && <a className="btn btn--accent btn--sm" href={site.cv} target="_blank" rel="noopener noreferrer">{t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
+          {cv && <a className="btn btn--accent btn--sm" href={cv} target="_blank" rel="noopener noreferrer">{t("nav.cv")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
         </div>
       </nav>
     </header>

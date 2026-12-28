@@ -19,7 +19,8 @@ import Typewriter from "../components/Typewriter.jsx";
 // Home (página única): hero → sobre → projetos → ferramentas → trajetória → GitHub → contato.
 // Cada seção [data-slide] é uma "tela" no computador (ver Deck.jsx).
 export default function Home() {
-  const { t, L } = useLang();
+  const { t, L, lang } = useLang();
+  const cv = site.cv && (site.cv[lang] || site.cv["pt-BR"]);
   useDocumentMeta({ title: L(seo.home.title), description: L(seo.home.description) });
   const ghUrl = `https://github.com/${githubConfig.username}`;
 
@@ -41,7 +42,7 @@ export default function Home() {
             <Typewriter className="journey__text" text={L(site.about.intro)} delay={900} />
             <Typewriter className="journey__text" text={L(site.about.preview)} delay={900 + L(site.about.intro).length * 14 + 200} />
             <div className="journey__actions a" style={{ "--d": "1200ms" }}>
-              {site.cv && <a className="btn btn--dark" href={site.cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
+              {cv && <a className="btn btn--dark" href={cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>}
               <SectionLink id="contact" className="btn btn--light">{t("hero.chat")}</SectionLink>
             </div>
           </div>
@@ -76,7 +77,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          {site.cv && <div className="a" style={{ "--d": "900ms" }}><a className="btn btn--dark" href={site.cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a></div>}
+          {cv && <div className="a" style={{ "--d": "900ms" }}><a className="btn btn--dark" href={cv} target="_blank" rel="noopener noreferrer">{t("hero.cv")} <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a></div>}
         </div>
       </section>
 

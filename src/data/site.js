@@ -19,7 +19,7 @@ export const site = {
 
   // Currículo em PDF: coloque o arquivo em /public (ex.: "/curriculo-renan.pdf") e preencha aqui.
   // Enquanto estiver vazio, o botão "Ver currículo" do hero fica inativo.
-  cv: "/curriculo-renan-ribeiro.pdf",
+  cv: { "pt-BR": "/curriculo-renan-ribeiro.pdf", "en-US": "/resume-renan-ribeiro.pdf" }, // um PDF por idioma
 
   hero: {
     // Identificador pequeno acima do título (monospace)
