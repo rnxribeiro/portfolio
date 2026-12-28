@@ -44,12 +44,15 @@ export default function Works({ items, titleId }) {
             <p className="shot__desc">{L(p.description)}</p>
           </div>
           <div className="shot__actions">
-            <button type="button" className="round" onClick={() => s.goTo(s.active - 1)} aria-label={t("works.prev")}><ArrowLeft size={16} aria-hidden="true" /></button>
-            <button type="button" className="round" onClick={() => s.goTo(s.active + 1)} aria-label={t("works.next")}><ArrowRight size={16} aria-hidden="true" /></button>
             {p.link
               ? <a className="btn btn--dark btn--sm" href={p.link} {...ext}>{t("works.view")} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> {t("links.external")}</span></a>
               : <span className="soon">{t("card.inProgress")}</span>}
             {p.github && <a className="round" href={p.github} {...ext} aria-label={`GitHub — ${p.title} ${t("links.external")}`}><SocialIcon name="github" size={15} /></a>}
+            {/* setas sempre no mesmo lugar (canto direito), não importa quais links o projeto tem */}
+            <div className="shot__arrows">
+              <button type="button" className="round" onClick={() => s.goTo(s.active - 1)} aria-label={t("works.prev")}><ArrowLeft size={16} aria-hidden="true" /></button>
+              <button type="button" className="round" onClick={() => s.goTo(s.active + 1)} aria-label={t("works.next")}><ArrowRight size={16} aria-hidden="true" /></button>
+            </div>
           </div>
         </div>
       </div>
