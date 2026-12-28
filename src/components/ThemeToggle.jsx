@@ -4,8 +4,8 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 
 const current = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
-// Alterna entre tema claro e escuro. A escolha fica salva (localStorage); na primeira visita vale o tema do
-// sistema (script no index.html, que aplica antes de desenhar a página).
+// Alterna entre tema claro e escuro. A escolha fica salva (localStorage); na primeira visita vale o escuro
+// (padrão, aplicado pelo script no index.html, que aplica antes de desenhar a página).
 export default function ThemeToggle({ className = "" }) {
   const { t } = useLang();
   const [theme, setTheme] = useState(current);
@@ -21,7 +21,7 @@ export default function ThemeToggle({ className = "" }) {
   const apply = (next) => {
     const root = document.documentElement;
     root.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#0e0e0f" : "#f3f2ef");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#08080d" : "#f4f4fb");
     try { localStorage.setItem("theme", next); } catch { /* sem armazenamento: vale só nesta visita */ }
     window.dispatchEvent(new Event("themechange"));
   };
