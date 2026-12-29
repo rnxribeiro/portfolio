@@ -68,7 +68,7 @@ export const ui = {
     "contact.online": "Me encontre online",
     "nav.experience": "Trajetória",
     "home.expLabel": "Trajetória", "home.expTitle": "Trajetória", "home.expSub": "Trabalho, estudo e o que aprendi em cada um.", "home.expMore": "Ver trajetória completa",
-    "contact.dropHint": "Pegue, arraste e arremesse as etiquetas", "contact.copy": "Copiar e-mail", "contact.copied": "Copiado!", "contact.send": "Mandar e-mail",
+    "contact.dropHint": "Pegue, arraste e arremesse as etiquetas", "contact.copy": "Copiar e-mail", "contact.copied": "Copiado!", "contact.profile": "Ver perfil", "contact.write": "Escrever", "contact.send": "Mandar e-mail",
     "splash.loading": "Carregando", "cursor.view": "ver", "splash.compiling": "compilando componentes…", "splash.ready": "pronto — abrindo o portfólio", "splash.skip": "clique ou aperte qualquer tecla para pular", "links.external": "(abre em nova aba)", "links.avatarAlt": "Avatar de Renan Ribeiro",
   },
 
@@ -136,7 +136,7 @@ export const ui = {
     "contact.online": "Find me online",
     "nav.experience": "Journey",
     "home.expLabel": "Experience", "home.expTitle": "Experience", "home.expSub": "Work, study and what I learned from each.", "home.expMore": "See full experience",
-    "contact.dropHint": "Grab, drag and toss the tags", "contact.copy": "Copy email", "contact.copied": "Copied!", "contact.send": "Send an email",
+    "contact.dropHint": "Grab, drag and toss the tags", "contact.copy": "Copy email", "contact.copied": "Copied!", "contact.profile": "View profile", "contact.write": "Write", "contact.send": "Send an email",
     "splash.loading": "Loading", "cursor.view": "view", "splash.compiling": "compiling components…", "splash.ready": "ready — opening the portfolio", "splash.skip": "click or press any key to skip", "links.external": "(opens in a new tab)", "links.avatarAlt": "Avatar of Renan Ribeiro",
   },
 };
