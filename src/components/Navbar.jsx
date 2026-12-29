@@ -82,7 +82,9 @@ export default function Navbar() {
     <header className={`nav${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="nav__wrap container"><div className="nav__bar">
         <SectionLink className="nav__brand" onNavigate={() => setOpen(false)}>
-          {site.name}<span className="dot" aria-hidden="true">.</span>
+          <img className="nav__avatar" src={site.portrait.src} alt="" width="34" height="34" decoding="async" />
+          <span className="nav__handle">@rnxribeiro</span>
+          <span className="sr-only"> — {site.name}</span>
         </SectionLink>
         <nav className="nav__links" aria-label={t("a11y.mainNav")}>
           {links.map((l) => item(l, t(l.key)))}
