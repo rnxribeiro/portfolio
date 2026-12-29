@@ -8,7 +8,8 @@ import SocialIcon from "./SocialIcon.jsx";
 import Line from "./Line.jsx";
 import { useSlideIn } from "../hooks/useSlideIn.js";
 
-const channels = socials.filter((s) => !s.placeholder);
+// No contato ficam só os canais profissionais, nesta ordem.
+const channels = ["github", "linkedin", "email"].map((k) => socials.find((s) => s.icon === k && !s.placeholder)).filter(Boolean);
 
 // Contato: título em duas linhas (a segunda em vermelho), os canais reais em linhas e, ao lado, um card de conversa
 // que monta um e-mail com a mensagem digitada (abre o app de e-mail; nada é enviado pelo site).
@@ -58,10 +59,10 @@ export default function ContactSection() {
             {channels.map((s, i) => (
               <li key={s.name} className="st" style={{ "--i": i, "--d0": "800ms" }}>
                 <a href={s.url} {...(s.icon === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
-                  <span className="channels__icon"><SocialIcon name={s.icon} size={15} /></span>
-                  <span className="channels__name">{s.name}</span>
+                  <span className="channels__icon"><SocialIcon name={s.icon} size={20} /></span>
+                  <span className="channels__name">{s.icon === "email" ? "E-mail" : s.name}</span>
                   <span className="channels__user">{s.username}</span>
-                  <ArrowUpRight className="channels__arrow" size={15} aria-hidden="true" />
+                  <span className="channels__cta">{s.icon === "email" ? t("contact.write") : t("contact.profile")} <ArrowUpRight className="channels__arrow" size={14} aria-hidden="true" /></span>
                   {s.icon !== "email" && <span className="sr-only"> {t("links.external")}</span>}
                 </a>
               </li>
