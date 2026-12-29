@@ -9,7 +9,7 @@ import { bi } from "../i18n/bi.js";
 export const experience = [
   {
     role: bi("Estagiário de TI", "IT Intern"),
-    location: "SESI Alumínio · Alumínio, SP",
+    location: "SESI-SP · Alumínio, SP",
     period: bi("mar. de 2025 — dez. de 2026", "Mar 2025 — Dec 2026"),
     summary: bi(
       "Atuo em projetos voltados à inovação, suporte tecnológico e desenvolvimento de equipes de robótica.",
